@@ -27,6 +27,7 @@ android {
 
     androidResources {
         generateLocaleConfig = true
+        localeFilters += ["en", "ar", "de", "es", "fr", "hi", "in", "pt", "ru", "tr"]
     }
 
     signingConfigs {
