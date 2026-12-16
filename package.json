@@ -1,6 +1,6 @@
 {
   "name": "find-phone-country",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "description": "Find the country, area, carrier and local time behind any phone number, offline.",
   "license": "MIT",
   "private": true,
