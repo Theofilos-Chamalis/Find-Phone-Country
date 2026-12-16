@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image } from 'react-native';
+import {Image} from 'react-native';
 
 export type IconName =
   | 'chevron_down'
@@ -18,11 +18,11 @@ type Props = {
   size?: number;
 };
 
-export const Icon = ({ name, color, size = 22 }: Props) => (
+export const Icon = ({name, color, size = 22}: Props) => (
   <Image
-    source={{ uri: `ic_${name}` }}
+    source={{uri: `ic_${name}`}}
     tintColor={color}
-    style={{ width: size, height: size }}
+    style={{width: size, height: size}}
     fadeDuration={0}
     accessible={false}
   />

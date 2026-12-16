@@ -1,4 +1,4 @@
-import type { CodeData } from '../../lib/prefixes';
+import type {CodeData} from '../../lib/prefixes';
 
 declare const require: (path: string) => CodeData;
 

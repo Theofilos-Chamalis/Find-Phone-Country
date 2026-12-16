@@ -1,5 +1,5 @@
-import { lookup } from '../src/lib/lookup';
-import { nextText } from '../src/lib/typing';
+import {lookup} from '../src/lib/lookup';
+import {nextText} from '../src/lib/typing';
 
 const type = (keys: string, home?: string) =>
   [...keys].reduce((text, key) => nextText(text, text + key, home), '');
@@ -8,14 +8,14 @@ describe('lookup', () => {
   test('finds the area of a landline', () => {
     expect(lookup('+302310123456', undefined)).toMatchObject({
       status: 'valid',
-      country: { id: 'GR', name: 'Greece' },
+      country: {id: 'GR', name: 'Greece'},
       area: 'Thessaloniki',
       lineType: 'Landline',
       timeZones: ['Europe/Athens'],
       segments: [
-        { kind: 'country', digits: '30' },
-        { kind: 'area', digits: '231' },
-        { kind: 'line', digits: '0123456' },
+        {kind: 'country', digits: '30', text: '+30'},
+        {kind: 'area', digits: '231', text: '231'},
+        {kind: 'line', digits: '0123456', text: '012 3456'},
       ],
     });
   });
@@ -25,8 +25,8 @@ describe('lookup', () => {
       status: 'valid',
       carrier: 'Cosmote',
       lineType: 'Mobile',
-      country: { portable: true },
-      segments: [{ kind: 'country' }, { kind: 'carrier' }, { kind: 'line' }],
+      country: {portable: true},
+      segments: [{kind: 'country'}, {kind: 'carrier'}, {kind: 'line'}],
     });
   });
 
@@ -35,11 +35,12 @@ describe('lookup', () => {
       status: 'valid',
       e164: '+14155552671',
     });
-    expect(lookup('2310123456', 'GR')).toMatchObject({ area: 'Thessaloniki' });
-    expect(lookup('4155552671', 'US')?.segments[1]).toEqual({
-      kind: 'area',
-      digits: '415',
-    });
+    expect(lookup('2310123456', 'GR')).toMatchObject({area: 'Thessaloniki'});
+    expect(lookup('4155552671', 'US')?.segments.map(({text}) => text)).toEqual([
+      '+1',
+      '415',
+      '555 2671',
+    ]);
   });
 
   test('accepts 00, a missing plus, tel links and full-width digits', () => {
@@ -62,7 +63,7 @@ describe('lookup', () => {
   test('explains what is wrong', () => {
     expect(lookup('+3069712', undefined)).toMatchObject({
       status: 'incomplete',
-      country: { id: 'GR' },
+      country: {id: 'GR'},
     });
     expect(lookup('+302310123456789', undefined)?.status).toBe('too-long');
     expect(lookup('+300000000000', undefined)?.status).toBe('invalid');

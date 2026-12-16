@@ -1,9 +1,9 @@
 import React from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import {Linking, Pressable, ScrollView, StyleSheet, Text} from 'react-native';
 
-import { version } from '../../package.json';
-import { fonts, useTheme } from '../theme';
-import { Sheet } from './Sheet';
+import {version} from '../../package.json';
+import {fonts, useTheme} from '../theme';
+import {Sheet} from './Sheet';
 
 type Props = {
   visible: boolean;
@@ -27,32 +27,30 @@ const LINKS = [
   },
 ];
 
-export const AboutSheet = ({ visible, onClose }: Props) => {
+export const AboutSheet = ({visible, onClose}: Props) => {
   const theme = useTheme();
   return (
     <Sheet title="About" visible={visible} onClose={onClose}>
       <ScrollView contentContainerStyle={styles.content}>
         {PARAGRAPHS.map(text => (
-          <Text key={text} style={[styles.text, { color: theme.ink }]}>
+          <Text key={text} style={[styles.text, {color: theme.ink}]}>
             {text}
           </Text>
         ))}
-        {LINKS.map(({ label, url }) => (
+        {LINKS.map(({label, url}) => (
           <Pressable
             key={url}
             accessibilityRole="link"
             onPress={() => Linking.openURL(url).catch(() => undefined)}
-            style={({ pressed }) => [
+            style={({pressed}) => [
               styles.link,
-              pressed && { backgroundColor: theme.pressed },
+              pressed && {backgroundColor: theme.pressed},
             ]}
           >
-            <Text style={[styles.linkText, { color: theme.area }]}>
-              {label}
-            </Text>
+            <Text style={[styles.linkText, {color: theme.area}]}>{label}</Text>
           </Pressable>
         ))}
-        <Text style={[styles.version, { color: theme.muted }]}>
+        <Text style={[styles.version, {color: theme.muted}]}>
           Version {version}, by Theofilos Chamalis
         </Text>
       </ScrollView>

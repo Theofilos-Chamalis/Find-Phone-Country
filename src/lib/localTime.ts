@@ -28,8 +28,8 @@ export const localTime = (
     if (!times.length || times.some(time => time.text !== times[0].text)) {
       return undefined;
     }
-    const { text, hour } = times[0];
-    return { text, isNight: hour >= 22 || hour < 7 };
+    const {text, hour} = times[0];
+    return {text, isNight: hour >= 22 || hour < 7};
   } catch {
     return undefined;
   }

@@ -1,11 +1,11 @@
-import React, { memo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import {Pressable, StyleSheet, Text, View} from 'react-native';
 
-import { flagOf } from '../lib/countries';
-import type { HistoryEntry } from '../lib/history';
-import { lookup } from '../lib/lookup';
-import { fonts, useTheme } from '../theme';
-import { Icon } from './Icon';
+import {flagOf} from '../lib/countries';
+import type {HistoryEntry} from '../lib/history';
+import {lookup} from '../lib/lookup';
+import {fonts, useTheme} from '../theme';
+import {Icon} from './Icon';
 
 type Props = {
   entry: HistoryEntry;
@@ -35,7 +35,7 @@ const whenSeen = (at: number): string => {
   });
 };
 
-export const HistoryRow = memo(({ entry, onOpen, onRemove }: Props) => {
+export const HistoryRow = ({entry, onOpen, onRemove}: Props) => {
   const theme = useTheme();
   const result = lookup(entry.number, undefined);
   const place = [result?.area, result?.country?.name]
@@ -47,9 +47,9 @@ export const HistoryRow = memo(({ entry, onOpen, onRemove }: Props) => {
         accessibilityRole="button"
         accessibilityHint="Shows the details again"
         onPress={() => onOpen(entry.number)}
-        style={({ pressed }) => [
+        style={({pressed}) => [
           styles.main,
-          pressed && { backgroundColor: theme.pressed },
+          pressed && {backgroundColor: theme.pressed},
         ]}
       >
         <Text style={styles.flag}>
@@ -57,20 +57,14 @@ export const HistoryRow = memo(({ entry, onOpen, onRemove }: Props) => {
         </Text>
         <View style={styles.texts}>
           <View style={styles.top}>
-            <Text
-              numberOfLines={1}
-              style={[styles.number, { color: theme.ink }]}
-            >
+            <Text numberOfLines={1} style={[styles.number, {color: theme.ink}]}>
               {result?.international ?? entry.number}
             </Text>
-            <Text style={[styles.place, { color: theme.muted }]}>
+            <Text style={[styles.place, {color: theme.muted}]}>
               {whenSeen(entry.at)}
             </Text>
           </View>
-          <Text
-            numberOfLines={1}
-            style={[styles.place, { color: theme.muted }]}
-          >
+          <Text numberOfLines={1} style={[styles.place, {color: theme.muted}]}>
             {[place, result?.carrier].filter(Boolean).join(' · ')}
           </Text>
         </View>
@@ -79,16 +73,16 @@ export const HistoryRow = memo(({ entry, onOpen, onRemove }: Props) => {
         accessibilityRole="button"
         accessibilityLabel={`Remove ${entry.number} from recent`}
         onPress={() => onRemove(entry.number)}
-        style={({ pressed }) => [
+        style={({pressed}) => [
           styles.remove,
-          pressed && { backgroundColor: theme.pressed },
+          pressed && {backgroundColor: theme.pressed},
         ]}
       >
         <Icon name="x" color={theme.muted} size={18} />
       </Pressable>
     </View>
   );
-});
+};
 
 const styles = StyleSheet.create({
   row: {

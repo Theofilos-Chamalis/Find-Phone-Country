@@ -1,10 +1,4 @@
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import React, {useEffect, useEffectEvent, useRef, useState} from 'react';
 import {
   Alert,
   FlatList,
@@ -24,17 +18,17 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 
-import { AboutSheet } from './components/AboutSheet';
-import { CountrySheet } from './components/CountrySheet';
-import { HistoryRow } from './components/HistoryRow';
-import { NumberPanel } from './components/NumberPanel';
-import { Result, type Action } from './components/Result';
-import { getCountry } from './lib/countries';
-import { formatTyped, lookup } from './lib/lookup';
-import { nextText } from './lib/typing';
+import {AboutSheet} from './components/AboutSheet';
+import {CountrySheet} from './components/CountrySheet';
+import {HistoryRow} from './components/HistoryRow';
+import {NumberPanel} from './components/NumberPanel';
+import {Result, type Action} from './components/Result';
+import {getCountry} from './lib/countries';
+import {formatTyped, lookup} from './lib/lookup';
+import {nextText} from './lib/typing';
 import PhoneTools from './native/NativePhoneTools';
-import { fonts, useTheme } from './theme';
-import { useHistory } from './useHistory';
+import {fonts, useTheme} from './theme';
+import {useHistory} from './useHistory';
 
 const REMEMBER_AFTER = 1500;
 
@@ -51,43 +45,45 @@ const Home = () => {
   const insets = useSafeAreaInsets();
   const input = useRef<TextInputInstance>(null);
   const list = useRef<FlatList>(null);
-  const { home, entries, chooseHome, remember, forget, forgetAll } =
-    useHistory();
+  const {home, entries, chooseHome, remember, forget, forgetAll} = useHistory();
   const [text, setText] = useState('');
   const [sheet, setSheet] = useState<'country' | 'about'>();
-  const result = useMemo(() => lookup(text, home), [text, home]);
+  const result = lookup(text, home);
   const found = result?.status === 'valid' ? result.e164 : undefined;
+
+  const rememberFound = useEffectEvent(remember);
 
   useEffect(() => {
     if (!found) {
       return undefined;
     }
-    const timer = setTimeout(() => remember(found), REMEMBER_AFTER);
+    const timer = setTimeout(() => rememberFound(found), REMEMBER_AFTER);
     return () => clearTimeout(timer);
-  }, [found, remember]);
+  }, [found]);
 
-  const show = useCallback(
-    (number: string) => {
-      Keyboard.dismiss();
-      setText(formatTyped(number, home));
-      list.current?.scrollToOffset({ offset: 0, animated: true });
-    },
-    [home],
-  );
+  const show = (number: string) => {
+    Keyboard.dismiss();
+    setText(formatTyped(number, home));
+    list.current?.scrollToOffset({offset: 0, animated: true});
+  };
+
+  const openLink = useEffectEvent((url: string | null | undefined) => {
+    const number = numberFromLink(url);
+    if (number) {
+      show(number);
+    }
+  });
 
   useEffect(() => {
-    const open = (url: string | null | undefined) => {
-      const number = numberFromLink(url);
-      if (number) {
-        show(number);
-      }
-    };
-    Linking.getInitialURL().then(open, () => undefined);
-    const subscription = Linking.addEventListener('url', ({ url }) =>
-      open(url),
+    Linking.getInitialURL().then(
+      url => openLink(url),
+      () => undefined,
+    );
+    const subscription = Linking.addEventListener('url', ({url}) =>
+      openLink(url),
     );
     return () => subscription.remove();
-  }, [show]);
+  }, []);
 
   const paste = () => {
     const pasted = PhoneTools.readClipboard();
@@ -134,8 +130,8 @@ const Home = () => {
 
   const confirmForgetAll = () =>
     Alert.alert('Clear recent numbers?', undefined, [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Clear', style: 'destructive', onPress: forgetAll },
+      {text: 'Cancel', style: 'cancel'},
+      {text: 'Clear', style: 'destructive', onPress: forgetAll},
     ]);
 
   const clear = () => {
@@ -144,7 +140,7 @@ const Home = () => {
   };
 
   return (
-    <View style={[styles.page, { backgroundColor: theme.page }]}>
+    <View style={[styles.page, {backgroundColor: theme.page}]}>
       <StatusBar barStyle={theme.dark ? 'light-content' : 'dark-content'} />
       <NumberPanel
         ref={input}
@@ -162,18 +158,18 @@ const Home = () => {
       <FlatList
         ref={list}
         data={entries}
-        keyExtractor={({ number }) => number}
+        keyExtractor={({number}) => number}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
-        contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}
-        renderItem={({ item }) => (
+        contentContainerStyle={{paddingBottom: insets.bottom + 16}}
+        renderItem={({item}) => (
           <HistoryRow entry={item} onOpen={show} onRemove={forget} />
         )}
         ListHeaderComponent={
           <>
             {result && <Result result={result} onAction={act} />}
             {!result && !entries.length && (
-              <Text style={[styles.hint, { color: theme.muted }]}>
+              <Text style={[styles.hint, {color: theme.muted}]}>
                 Who called? Type or paste the number to see its country, area,
                 carrier and local time. It works offline.
               </Text>
@@ -182,7 +178,7 @@ const Home = () => {
               <View style={styles.recent}>
                 <Text
                   accessibilityRole="header"
-                  style={[styles.recentTitle, { color: theme.ink }]}
+                  style={[styles.recentTitle, {color: theme.ink}]}
                 >
                   Recent
                 </Text>
@@ -190,12 +186,12 @@ const Home = () => {
                   accessibilityRole="button"
                   accessibilityLabel="Clear recent numbers"
                   onPress={confirmForgetAll}
-                  style={({ pressed }) => [
+                  style={({pressed}) => [
                     styles.clear,
-                    pressed && { backgroundColor: theme.pressed },
+                    pressed && {backgroundColor: theme.pressed},
                   ]}
                 >
-                  <Text style={[styles.clearLabel, { color: theme.muted }]}>
+                  <Text style={[styles.clearLabel, {color: theme.muted}]}>
                     Clear
                   </Text>
                 </Pressable>

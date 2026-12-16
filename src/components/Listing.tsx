@@ -1,7 +1,7 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import {StyleSheet, Text, View} from 'react-native';
 
-import { fonts, useTheme } from '../theme';
+import {fonts, useTheme} from '../theme';
 
 const LEADER = ' .'.repeat(120);
 
@@ -11,7 +11,7 @@ type Props = {
   note?: string;
 };
 
-export const Listing = ({ label, value, note }: Props) => {
+export const Listing = ({label, value, note}: Props) => {
   const theme = useTheme();
   return (
     <View
@@ -20,19 +20,18 @@ export const Listing = ({ label, value, note }: Props) => {
       style={styles.row}
     >
       <View style={styles.line}>
-        <Text style={[styles.label, { color: theme.muted }]}>{label}</Text>
+        <Text style={[styles.label, {color: theme.muted}]}>{label}</Text>
         <Text
           numberOfLines={1}
           ellipsizeMode="clip"
-          style={[styles.leader, { color: theme.leader }]}
+          importantForAccessibility="no"
+          style={[styles.leader, {color: theme.leader}]}
         >
           {LEADER}
         </Text>
-        <Text style={[styles.value, { color: theme.ink }]}>{value}</Text>
+        <Text style={[styles.value, {color: theme.ink}]}>{value}</Text>
       </View>
-      {note && (
-        <Text style={[styles.note, { color: theme.muted }]}>{note}</Text>
-      )}
+      {note && <Text style={[styles.note, {color: theme.muted}]}>{note}</Text>}
     </View>
   );
 };

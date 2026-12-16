@@ -1,4 +1,4 @@
-import { cleanNumber, formatTyped } from './lookup';
+import {cleanNumber, formatTyped} from './lookup';
 
 const MAX_DIGITS = 17;
 

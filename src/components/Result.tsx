@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {Pressable, StyleSheet, Text, View} from 'react-native';
 
-import { flagOf } from '../lib/countries';
-import { localTime } from '../lib/localTime';
-import type { Lookup, LookupStatus } from '../lib/lookup';
-import { fonts, useTheme } from '../theme';
-import { Icon, type IconName } from './Icon';
-import { Listing } from './Listing';
-import { NumberParts } from './NumberParts';
+import {flagOf} from '../lib/countries';
+import {localTime} from '../lib/localTime';
+import type {Lookup, LookupStatus} from '../lib/lookup';
+import {fonts, useTheme} from '../theme';
+import {Icon, type IconName} from './Icon';
+import {Listing} from './Listing';
+import {NumberParts} from './NumberParts';
 
 export type Action = 'call' | 'message' | 'copy' | 'search';
 
@@ -16,15 +16,15 @@ type Props = {
   onAction: (action: Action) => void;
 };
 
-const ACTIONS: { id: Action; icon: IconName; label: string; hint: string }[] = [
-  { id: 'call', icon: 'phone', label: 'Call', hint: 'Opens your phone app' },
+const ACTIONS: {id: Action; icon: IconName; label: string; hint: string}[] = [
+  {id: 'call', icon: 'phone', label: 'Call', hint: 'Opens your phone app'},
   {
     id: 'message',
     icon: 'message_square',
     label: 'Message',
     hint: 'Opens your messages app',
   },
-  { id: 'copy', icon: 'copy', label: 'Copy', hint: 'Copies the full number' },
+  {id: 'copy', icon: 'copy', label: 'Copy', hint: 'Copies the full number'},
   {
     id: 'search',
     icon: 'search',
@@ -48,7 +48,7 @@ const useMinute = () => {
   return now;
 };
 
-const TimeListing = ({ zones }: { zones: string[] }) => {
+const TimeListing = ({zones}: {zones: string[]}) => {
   const time = localTime(zones, useMinute());
   return time ? (
     <Listing
@@ -59,9 +59,9 @@ const TimeListing = ({ zones }: { zones: string[] }) => {
   ) : null;
 };
 
-export const Result = ({ result, onAction }: Props) => {
+export const Result = ({result, onAction}: Props) => {
   const theme = useTheme();
-  const { status, country, area, carrier, lineType, timeZones, segments } =
+  const {status, country, area, carrier, lineType, timeZones, segments} =
     result;
   return (
     <View style={styles.container}>
@@ -69,7 +69,7 @@ export const Result = ({ result, onAction }: Props) => {
         <Text style={styles.flag}>{country ? flagOf(country.id) : '🌐'}</Text>
         <Text
           accessibilityRole="header"
-          style={[styles.country, { color: theme.ink }]}
+          style={[styles.country, {color: theme.ink}]}
         >
           {country?.name ??
             (status === 'valid' ? 'International' : `+${result.callingCode}`)}
@@ -80,7 +80,7 @@ export const Result = ({ result, onAction }: Props) => {
         <Text
           style={[
             styles.status,
-            { color: status === 'incomplete' ? theme.muted : theme.area },
+            {color: status === 'incomplete' ? theme.muted : theme.area},
           ]}
         >
           {STATUS[status]}
@@ -99,22 +99,22 @@ export const Result = ({ result, onAction }: Props) => {
           )}
           <TimeListing zones={timeZones} />
           <Listing label="Dialled locally" value={result.national} />
-          <View style={[styles.actions, { borderColor: theme.rule }]}>
-            {ACTIONS.map(({ id, icon, label, hint }) => (
+          <View style={[styles.actions, {borderColor: theme.rule}]}>
+            {ACTIONS.map(({id, icon, label, hint}) => (
               <Pressable
                 key={id}
                 accessibilityRole="button"
                 accessibilityHint={hint}
                 onPress={() => onAction(id)}
-                style={({ pressed }) => [
+                style={({pressed}) => [
                   styles.action,
-                  pressed && { backgroundColor: theme.pressed },
+                  pressed && {backgroundColor: theme.pressed},
                 ]}
               >
                 <Icon name={icon} color={theme.ink} />
                 <Text
                   maxFontSizeMultiplier={1.4}
-                  style={[styles.actionLabel, { color: theme.ink }]}
+                  style={[styles.actionLabel, {color: theme.ink}]}
                 >
                   {label}
                 </Text>

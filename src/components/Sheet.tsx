@@ -1,4 +1,4 @@
-import React, { type ReactNode } from 'react';
+import React, {type ReactNode} from 'react';
 import {
   Modal,
   Pressable,
@@ -7,10 +7,10 @@ import {
   Text,
   View,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
-import { fonts, useTheme } from '../theme';
-import { Icon } from './Icon';
+import {fonts, useTheme} from '../theme';
+import {Icon} from './Icon';
 
 type Props = {
   title: string;
@@ -19,7 +19,7 @@ type Props = {
   children: ReactNode;
 };
 
-export const Sheet = ({ title, visible, onClose, children }: Props) => {
+export const Sheet = ({title, visible, onClose, children}: Props) => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   return (
@@ -34,13 +34,13 @@ export const Sheet = ({ title, visible, onClose, children }: Props) => {
       <View
         style={[
           styles.page,
-          { backgroundColor: theme.page, paddingTop: insets.top + 8 },
+          {backgroundColor: theme.page, paddingTop: insets.top + 8},
         ]}
       >
         <View style={styles.header}>
           <Text
             accessibilityRole="header"
-            style={[styles.title, { color: theme.ink }]}
+            style={[styles.title, {color: theme.ink}]}
           >
             {title}
           </Text>
@@ -48,9 +48,9 @@ export const Sheet = ({ title, visible, onClose, children }: Props) => {
             accessibilityRole="button"
             accessibilityLabel="Close"
             onPress={onClose}
-            style={({ pressed }) => [
+            style={({pressed}) => [
               styles.close,
-              pressed && { backgroundColor: theme.pressed },
+              pressed && {backgroundColor: theme.pressed},
             ]}
           >
             <Icon name="x" color={theme.ink} />

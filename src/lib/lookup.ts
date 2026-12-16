@@ -6,14 +6,15 @@ import {
   type NumberType,
 } from 'libphonenumber-js/max';
 
-import { codes } from '../data/codes';
+import {codes} from '../data/codes';
 import timezones from '../data/timezones.json';
-import { getCountry, type Country } from './countries';
-import { findPrefix, type PrefixMatch, type PrefixTable } from './prefixes';
+import {getCountry, type Country} from './countries';
+import {findPrefix, type PrefixMatch, type PrefixTable} from './prefixes';
 
 export type Segment = {
   kind: 'country' | 'area' | 'carrier' | 'line';
   digits: string;
+  text: string;
 };
 
 export type LookupStatus = 'incomplete' | 'too-long' | 'invalid' | 'valid';
@@ -101,13 +102,35 @@ const findTimeZones = (
   return findPrefix(timezones, known)?.name.split('&') ?? [];
 };
 
+const takeDigits = (formatted: string, from: number, to: number): string => {
+  let seen = 0;
+  let text = '';
+  for (const char of formatted) {
+    const isDigit = char >= '0' && char <= '9';
+    if (seen >= from && (seen < to || !isDigit)) {
+      text += char;
+    }
+    if (isDigit) {
+      seen += 1;
+    }
+    if (seen >= to) {
+      break;
+    }
+  }
+  return text.replace(/^\D+/, '');
+};
+
 const splitNumber = (
   callingCode: string,
   digits: string,
+  formatted: string,
   area: PrefixMatch | undefined,
   carrier: PrefixMatch | undefined,
 ): Segment[] => {
-  const segments: Segment[] = [{ kind: 'country', digits: callingCode }];
+  const segments: Segment[] = [
+    {kind: 'country', digits: callingCode, text: `+${callingCode}`},
+  ];
+  const start = callingCode.length;
   const match = area ?? carrier;
   const matched = match
     ? digits.indexOf(match.prefix) + match.prefix.length
@@ -117,10 +140,15 @@ const splitNumber = (
     segments.push({
       kind: area ? 'area' : 'carrier',
       digits: digits.slice(0, end),
+      text: takeDigits(formatted, start, start + end),
     });
   }
   if (digits.length > end) {
-    segments.push({ kind: 'line', digits: digits.slice(end) });
+    segments.push({
+      kind: 'line',
+      digits: digits.slice(end),
+      text: takeDigits(formatted, start + end, start + digits.length),
+    });
   }
   return segments;
 };
@@ -174,10 +202,16 @@ const read = (
       ? findPrefix(data?.carriers, digits)
       : undefined;
 
+  const international = parsed?.formatInternational() ?? typed.getChars();
+  const formatted =
+    international.replace(/\D/g, '') === callingCode + digits
+      ? international
+      : callingCode + digits;
+
   return {
     status: readStatus(cleaned, home, valid),
     e164: parsed?.number ?? `+${callingCode}${digits}`,
-    international: parsed?.formatInternational() ?? typed.getChars(),
+    international,
     national: parsed?.formatNational() ?? cleaned,
     callingCode,
     country,
@@ -185,7 +219,7 @@ const read = (
     carrier: carrier?.name,
     lineType: type && LINE_TYPES[type],
     timeZones: valid ? findTimeZones(type, callingCode, digits) : [],
-    segments: splitNumber(callingCode, digits, area, carrier),
+    segments: splitNumber(callingCode, digits, formatted, area, carrier),
   };
 };
 

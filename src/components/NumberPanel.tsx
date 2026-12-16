@@ -1,4 +1,4 @@
-import React, { type Ref } from 'react';
+import React, {type Ref} from 'react';
 import {
   Pressable,
   StyleSheet,
@@ -9,9 +9,9 @@ import {
   type TextInputInstance,
 } from 'react-native';
 
-import { flagOf, type Country } from '../lib/countries';
-import { fonts, useTheme } from '../theme';
-import { Icon, type IconName } from './Icon';
+import {flagOf, type Country} from '../lib/countries';
+import {fonts, useTheme} from '../theme';
+import {Icon, type IconName} from './Icon';
 
 type Props = {
   ref?: Ref<TextInputInstance>;
@@ -38,7 +38,7 @@ const SPACE_AROUND_NUMBER = 124;
 const DIGIT_WIDTH = 0.5;
 
 const useNumberSize = (text: string) => {
-  const { width, fontScale } = useWindowDimensions();
+  const {width, fontScale} = useWindowDimensions();
   const scale = Math.min(fontScale, MAX_FONT_SCALE);
   const fitting =
     (width - SPACE_AROUND_NUMBER) /
@@ -48,22 +48,20 @@ const useNumberSize = (text: string) => {
   return Math.floor(Math.max(20, Math.min(32, fitting)));
 };
 
-const PanelButton = ({ icon, label, onPress }: PanelButtonProps) => {
+const PanelButton = ({icon, label, onPress}: PanelButtonProps) => {
   const theme = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      style={({ pressed }) => [
+      style={({pressed}) => [
         styles.button,
-        { borderColor: theme.panelInk },
-        pressed && { backgroundColor: theme.panelPressed },
+        {borderColor: theme.panelInk},
+        pressed && {backgroundColor: theme.panelPressed},
       ]}
     >
       <Icon name={icon} color={theme.panelInk} size={20} />
-      <Text style={[styles.buttonLabel, { color: theme.panelInk }]}>
-        {label}
-      </Text>
+      <Text style={[styles.buttonLabel, {color: theme.panelInk}]}>{label}</Text>
     </Pressable>
   );
 };
@@ -87,13 +85,13 @@ export const NumberPanel = ({
     <View
       style={[
         styles.panel,
-        { backgroundColor: theme.panel, paddingTop: top + 8 },
+        {backgroundColor: theme.panel, paddingTop: top + 8},
       ]}
     >
       <View style={styles.titleRow}>
         <Text
           accessibilityRole="header"
-          style={[styles.title, { color: theme.panelInk }]}
+          style={[styles.title, {color: theme.panelInk}]}
         >
           Find Phone Country
         </Text>
@@ -101,23 +99,23 @@ export const NumberPanel = ({
           accessibilityRole="button"
           accessibilityLabel="About this app"
           onPress={onAbout}
-          style={({ pressed }) => [
+          style={({pressed}) => [
             styles.round,
-            pressed && { backgroundColor: theme.panelPressed },
+            pressed && {backgroundColor: theme.panelPressed},
           ]}
         >
           <Icon name="info" color={theme.panelInk} />
         </Pressable>
       </View>
 
-      <View style={[styles.field, { borderColor: theme.panelInk }]}>
+      <View style={[styles.field, {borderColor: theme.panelInk}]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`Country: ${country?.name ?? 'not set'}. Change`}
           onPress={onPickCountry}
-          style={({ pressed }) => [
+          style={({pressed}) => [
             styles.country,
-            pressed && { backgroundColor: theme.panelPressed },
+            pressed && {backgroundColor: theme.panelPressed},
           ]}
         >
           <Text style={styles.flag}>{country ? flagOf(country.id) : '🌐'}</Text>
@@ -139,16 +137,16 @@ export const NumberPanel = ({
           maxFontSizeMultiplier={MAX_FONT_SCALE}
           selectionColor={theme.area}
           cursorColor={theme.area}
-          style={[styles.input, { color: theme.panelInk, fontSize }]}
+          style={[styles.input, {color: theme.panelInk, fontSize}]}
         />
         {text !== '' && (
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Clear number"
             onPress={onClear}
-            style={({ pressed }) => [
+            style={({pressed}) => [
               styles.round,
-              pressed && { backgroundColor: theme.panelPressed },
+              pressed && {backgroundColor: theme.panelPressed},
             ]}
           >
             <Icon name="x" color={theme.panelInk} />

@@ -43,7 +43,7 @@ export const findPrefix = (
       if (found === wanted) {
         const offset = parseInt(records.slice(at + length, at + width), 36);
         const name = nameAt(table.names, offset);
-        return name ? { prefix: wanted, name } : undefined;
+        return name ? {prefix: wanted, name} : undefined;
       }
       if (found < wanted) {
         low = middle + 1;

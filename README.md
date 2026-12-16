@@ -29,12 +29,12 @@ The app asks for no permissions, not even internet access. Lookups use data that
 
 Version 5 is built with React Native 0.89 and TypeScript.
 
-| Part | Where |
-| :-- | :-- |
-| Number parsing and validation | [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js) |
-| Areas, carriers and time zones | Google's [libphonenumber](https://github.com/google/libphonenumber) data, packed by [`scripts/build-data.mjs`](scripts/build-data.mjs) |
-| Lookup | [`src/lib`](src/lib): a binary search over packed text. Only the country you look up is loaded |
-| Contact picker, clipboard and SIM country | A small Kotlin module, [`PhoneToolsModule.kt`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/PhoneToolsModule.kt) |
+| Part                                      | Where                                                                                                                                  |
+| :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| Number parsing and validation             | [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js)                                                               |
+| Areas, carriers and time zones            | Google's [libphonenumber](https://github.com/google/libphonenumber) data, packed by [`scripts/build-data.mjs`](scripts/build-data.mjs) |
+| Lookup                                    | [`src/lib`](src/lib): a binary search over packed text. Only the country you look up is loaded                                         |
+| Contact picker, clipboard and SIM country | A small Kotlin module, [`PhoneToolsModule.kt`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/PhoneToolsModule.kt)  |
 
 ## Run it
 

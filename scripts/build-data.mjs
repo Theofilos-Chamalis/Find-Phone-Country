@@ -6,7 +6,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
-import { join } from 'node:path';
+import {join} from 'node:path';
 
 const source = process.argv[2];
 if (!source || !existsSync(join(source, 'resources/PhoneNumberMetadata.xml'))) {
@@ -51,7 +51,7 @@ const pack = (entries, skip) => {
   }
   let names = '';
   const offsets = new Map();
-  for (const name of [...new Set(kept.map(([, name]) => name))].sort()) {
+  for (const name of [...new Set(kept.map(entry => entry[1]))].sort()) {
     offsets.set(name, names.length.toString(36).padStart(OFFSET_WIDTH, '0'));
     names += `${name}\n`;
   }
@@ -61,7 +61,7 @@ const pack = (entries, skip) => {
     byLength[digits.length] =
       (byLength[digits.length] ?? '') + digits + offsets.get(name);
   }
-  return { names, prefixes: byLength };
+  return {names, prefixes: byLength};
 };
 
 const readFolder = folder => {
@@ -77,8 +77,8 @@ const readFolder = folder => {
 const areas = readFolder('geocoding/en');
 const carriers = readFolder('carrier/en');
 
-rmSync(join(out, 'codes'), { recursive: true, force: true });
-mkdirSync(join(out, 'codes'), { recursive: true });
+rmSync(join(out, 'codes'), {recursive: true, force: true});
+mkdirSync(join(out, 'codes'), {recursive: true});
 
 const codes = [
   ...new Set([...Object.keys(areas), ...Object.keys(carriers)]),
@@ -108,7 +108,7 @@ writeFileSync(
 );
 
 const xml = readFileSync(join(resources, 'PhoneNumberMetadata.xml'), 'utf8');
-const displayNames = new Intl.DisplayNames('en', { type: 'region' });
+const displayNames = new Intl.DisplayNames('en', {type: 'region'});
 const countries = {};
 for (const [tag] of xml.matchAll(/<territory\b[^>]*>/g)) {
   const id = tag.match(/\bid="([A-Z]{2})"/)?.[1];

@@ -1,6 +1,6 @@
 import storage from '@react-native-async-storage/async-storage';
 
-import { lookup } from './lookup';
+import {lookup} from './lookup';
 
 export type HistoryEntry = {
   number: string;
@@ -15,7 +15,7 @@ export const addEntry = (
   entries: HistoryEntry[],
   entry: HistoryEntry,
 ): HistoryEntry[] =>
-  [entry, ...entries.filter(({ number }) => number !== entry.number)].slice(
+  [entry, ...entries.filter(({number}) => number !== entry.number)].slice(
     0,
     LIMIT,
   );
@@ -40,7 +40,7 @@ const readOldNumber = (
   home: string,
 ): string | undefined => {
   try {
-    const { phone } = JSON.parse(json ?? '{}') as { phone?: unknown };
+    const {phone} = JSON.parse(json ?? '{}') as {phone?: unknown};
     if (typeof phone !== 'string') {
       return undefined;
     }
@@ -61,7 +61,7 @@ const importOldHistory = async (home: string): Promise<HistoryEntry[]> => {
   const records = await storage.getMany(oldKeys);
   const entries = oldKeys.sort().reduce<HistoryEntry[]>((list, key) => {
     const number = readOldNumber(records[key], home);
-    return number ? addEntry(list, { number, at: Number(key) }) : list;
+    return number ? addEntry(list, {number, at: Number(key)}) : list;
   }, []);
   await storage.setItem(HISTORY_KEY, JSON.stringify(entries));
   await storage.removeMany(oldKeys);
