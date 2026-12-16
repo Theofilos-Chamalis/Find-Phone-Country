@@ -1,0 +1,128 @@
+import React from 'react';
+import {StyleSheet, Text, View} from 'react-native';
+
+import {joinDetails, joinPlaces, leftToRight, strings} from '../i18n';
+import type {HistoryEntry} from '../lib/history';
+import {whenSeen} from '../lib/localTime';
+import {lookup} from '../lib/lookup';
+import {latinFonts, fonts, radii, useTheme} from '../theme';
+import {Flag} from './Flag';
+import {RoundButton} from './RoundButton';
+import {Touchable} from './Touchable';
+
+type Props = {
+  entry: HistoryEntry;
+  isFirst: boolean;
+  isLast: boolean;
+  onOpen: (number: string) => void;
+  onRemove: (number: string) => void;
+};
+
+const MAX_FONT_SCALE = 1.15;
+
+export const HistoryRow = ({
+  entry,
+  isFirst,
+  isLast,
+  onOpen,
+  onRemove,
+}: Props) => {
+  const theme = useTheme();
+  const result = lookup(entry.number, undefined);
+  const place = joinPlaces(result?.area, result?.country?.name);
+  return (
+    <View
+      style={[
+        styles.row,
+        {backgroundColor: theme.card},
+        isFirst && styles.first,
+        isLast && styles.last,
+      ]}
+    >
+      <Touchable
+        accessibilityHint={strings.showsDetails}
+        pressedScale={0.98}
+        onPress={() => onOpen(entry.number)}
+        style={styles.main}
+      >
+        <Flag country={result?.country?.id} size={26} />
+        <View style={styles.texts}>
+          <View style={styles.top}>
+            <Text
+              numberOfLines={1}
+              maxFontSizeMultiplier={MAX_FONT_SCALE}
+              style={[styles.number, {color: theme.ink}]}
+            >
+              {leftToRight(result?.international ?? entry.number)}
+            </Text>
+            <Text
+              maxFontSizeMultiplier={MAX_FONT_SCALE}
+              style={[styles.place, {color: theme.muted}]}
+            >
+              {whenSeen(entry.at, strings.yesterday)}
+            </Text>
+          </View>
+          <Text numberOfLines={1} style={[styles.place, {color: theme.muted}]}>
+            {joinDetails(place, result?.carrier)}
+          </Text>
+        </View>
+      </Touchable>
+      <RoundButton
+        icon="x"
+        label={strings.removeRecent(entry.number)}
+        onPress={() => onRemove(entry.number)}
+        color={theme.muted}
+        size={52}
+        iconSize={18}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 12,
+    marginBottom: 2,
+    borderRadius: 4,
+  },
+  first: {
+    borderTopLeftRadius: radii.card,
+    borderTopRightRadius: radii.card,
+  },
+  last: {
+    borderBottomLeftRadius: radii.card,
+    borderBottomRightRadius: radii.card,
+  },
+  main: {
+    flex: 1,
+    minHeight: 64,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingStart: 16,
+    paddingVertical: 10,
+    borderRadius: radii.card,
+  },
+  texts: {
+    flex: 1,
+  },
+  top: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 10,
+  },
+  number: {
+    flex: 1,
+    ...latinFonts.bold,
+    fontSize: 19,
+    lineHeight: 25,
+    fontVariant: ['tabular-nums'],
+  },
+  place: {
+    ...fonts.medium,
+    fontSize: 15,
+    lineHeight: 21,
+  },
+});

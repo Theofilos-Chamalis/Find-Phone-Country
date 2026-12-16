@@ -1,64 +1,56 @@
 {
   "name": "find-phone-country",
-  "version": "4.1.2",
+  "version": "5.0.0",
+  "description": "Find the country, area, carrier and local time behind any phone number, offline.",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "android": "react-native run-android",
-    "ios": "react-native run-ios",
-    "lint": "eslint .",
-    "tsc": "tsc",
-    "test": "jest",
     "start": "react-native start",
-    "clean_android": "cd android && rm -rf app/build/* && rm -rf app/release/* && rm -rf app/debug/* && rm -rf build/* && (./gradlew --stop || true) && rm -rf ~/.gradle/caches/ && ./gradlew clean && cd ..",
-    "hard_clean_android": "(watchman watch-del-all || true) && rm -rf node_modules/ && npm i && rm -rf /tmp/metro-* && npm run clean_android && npm run start --reset-cache",
-    "build_android_apk": "cd android && ./gradlew assembleRelease && cd ..",
-    "build_android_aab": "cd android && ./gradlew bundleRelease && cd ..",
-    "analyze_bundle": "npx react-native-bundle-visualizer --platform android",
-    "dev_release": "react-native run-android --variant=release",
-    "dev": "react-native run-android",
-    "dev_linux": "concurrently \"npm run start\" \"npm run dev\""
+    "test": "jest",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc --noEmit",
+    "data": "node scripts/build-data.mjs",
+    "data:us": "node scripts/build-us-voip.mjs",
+    "data:map": "node scripts/build-map.mjs",
+    "build:apk": "cd android && ./gradlew assembleRelease",
+    "build:aab": "cd android && ./gradlew bundleRelease"
   },
   "dependencies": {
-    "@react-native-community/async-storage": "^1.12.1",
-    "@react-native-community/masked-view": "^0.1.10",
-    "dayjs": "^1.10.4",
-    "native-base": "^2.15.2",
-    "react": "17.0.2",
-    "react-native": "0.64.0",
-    "react-native-action-sheet": "^2.2.0",
-    "react-native-gesture-handler": "^1.10.3",
-    "react-native-reanimated": "^1.13.2",
-    "react-native-safe-area-context": "^3.1.9",
-    "react-native-screens": "^2.18.1",
-    "react-native-select-contact": "^1.5.0",
-    "react-native-splash-screen": "^3.2.0",
-    "react-native-timeline-flatlist": "^0.7.3",
-    "react-native-vector-icons": "^8.1.0",
-    "react-navigation": "^4.4.4",
-    "react-navigation-drawer": "^2.7.0",
-    "react-navigation-stack": "^2.10.4",
-    "react-navigation-tabs": "^2.11.0"
+    "@react-native-async-storage/async-storage": "^3.2.1",
+    "libphonenumber-js": "^1.13.18",
+    "react": "19.3.1",
+    "react-native": "0.89.1",
+    "react-native-safe-area-context": "^5.11.1"
   },
   "devDependencies": {
-    "@babel/core": "7.13.15",
-    "@babel/runtime": "7.13.10",
-    "@react-native-community/eslint-config": "^2.0.0",
-    "@types/jest": "^26.0.22",
-    "@types/react": "^17.0.3",
-    "@types/react-native": "^0.64.2",
-    "@types/react-test-renderer": "^17.0.1",
-    "babel-jest": "26.6.3",
-    "concurrently": "^6.0.1",
-    "eslint": "^7.24.0",
-    "eslint-plugin-react": "^7.23.2",
-    "jest": "26.6.3",
-    "metro-config": "^0.65.2",
-    "metro-react-native-babel-preset": "^0.65.2",
-    "react-native-console-time-polyfill": "^1.2.3",
-    "react-test-renderer": "17.0.2",
-    "typescript": "^4.2.4"
+    "@babel/core": "^7.25.2",
+    "@react-native-community/cli": "21.1.2",
+    "@react-native/babel-preset": "0.89.1",
+    "@react-native/community-cli-plugin": "0.89.1",
+    "@react-native/jest-preset": "0.89.1",
+    "@react-native/metro-config": "0.89.1",
+    "@react-native/typescript-config": "0.89.1",
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "^30.0.0",
+    "@types/react": "^19.2.0",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jest": "^30.5.2",
+    "oxlint": "^1.98.0",
+    "prettier": "^3.10.3",
+    "test-renderer": "^1.3.3",
+    "typescript": "^7.0.2"
   },
-  "jest": {
-    "preset": "react-native"
+  "codegenConfig": {
+    "name": "PhoneToolsSpec",
+    "type": "modules",
+    "jsSrcsDir": "src/native",
+    "android": {
+      "javaPackageName": "com.theofilos.chamalis.findphonecountry.specs"
+    }
+  },
+  "engines": {
+    "node": ">= 22.13.0"
   }
 }
