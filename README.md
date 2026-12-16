@@ -67,3 +67,7 @@ The current data is from libphonenumber 9.0.45.
 ## Credits
 
 Phone data © Google, Apache 2.0. Icons by [Lucide](https://lucide.dev), ISC. Typeface: IBM Plex Sans Condensed, SIL Open Font License.
+
+## Licence
+
+[MIT](LICENSE)

@@ -2,6 +2,7 @@
   "name": "find-phone-country",
   "version": "5.0.0",
   "description": "Find the country, area, carrier and local time behind any phone number, offline.",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "android": "react-native run-android",
