@@ -101,9 +101,7 @@ test('pastes numbers and refuses other text', async () => {
   await render(<App />);
   jest.mocked(PhoneTools.readClipboard).mockReturnValueOnce('hello');
   await fireEvent.press(screen.getByText('Paste'));
-  expect(
-    screen.getByText('No number to paste'),
-  ).toBeOnTheScreen();
+  expect(screen.getByText('No number to paste')).toBeOnTheScreen();
   jest.mocked(PhoneTools.readClipboard).mockReturnValueOnce('+4989123456');
   await fireEvent.press(screen.getByText('Paste'));
   expect(screen.getByText('Germany')).toBeOnTheScreen();
@@ -119,9 +117,7 @@ test('looks up the chosen contact', async () => {
 test('removes one recent number, then all of them', async () => {
   await saveHistory('+302310123456', '+4989123456', '+390612345678');
   await render(<App />);
-  await fireEvent.press(
-    await screen.findByLabelText('Remove +4989123456'),
-  );
+  await fireEvent.press(await screen.findByLabelText('Remove +4989123456'));
   expect(await savedNumbers()).toEqual(['+302310123456', '+390612345678']);
   await fireEvent.press(screen.getByLabelText('Clear recent numbers'));
   await fireEvent.press(screen.getAllByText('Clear').at(-1)!);

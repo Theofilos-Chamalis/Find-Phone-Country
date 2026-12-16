@@ -54,9 +54,7 @@ test('hides itself when the caller has no number', async () => {
 test('turns on from the tip, which then goes away', async () => {
   jest.mocked(CallCardModule.turnOn).mockResolvedValueOnce('on');
   await render(<App />);
-  await fireEvent.press(
-    await screen.findByText('See where calls come from'),
-  );
+  await fireEvent.press(await screen.findByText('See where calls come from'));
   await fireEvent.press(screen.getAllByText('Turn on').at(-1)!);
   expect(await screen.findByText('Ready for calls')).toBeOnTheScreen();
   expect(contactCalls()).not.toBeChecked();
@@ -68,9 +66,7 @@ test('turns on from the tip, which then goes away', async () => {
 test('explains what to do when another app was chosen', async () => {
   jest.mocked(CallCardModule.turnOn).mockResolvedValueOnce('off');
   await render(<App />);
-  await fireEvent.press(
-    await screen.findByText('See where calls come from'),
-  );
+  await fireEvent.press(await screen.findByText('See where calls come from'));
   await fireEvent.press(screen.getAllByText('Turn on').at(-1)!);
   expect(await screen.findByText(/^Still off/)).toBeOnTheScreen();
 });
