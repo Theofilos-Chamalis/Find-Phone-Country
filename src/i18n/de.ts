@@ -89,6 +89,7 @@ const de: Strings = {
   selectBody:
     'Markiere eine Nummer in einer anderen App und wähle im Menü „Land der Nummer finden“.',
   sourceCode: 'Quellcode ansehen',
+  privacyPolicy: 'Datenschutzerklärung',
   writeDeveloper: 'Dem Entwickler schreiben',
   version: version => `Version ${version}`,
   madeBy: name => `Entwickelt von ${name}`,

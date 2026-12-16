@@ -33,10 +33,16 @@ const FACTS: Fact[] = [
   {title: strings.dataTitle, body: strings.dataBody},
 ];
 
+const REPOSITORY = 'https://github.com/Theofilos-Chamalis/Find-Phone-Country';
+
 const LINKS: {label: string; url: string}[] = [
   {
+    label: strings.privacyPolicy,
+    url: `${REPOSITORY}/blob/master/PRIVACY.md`,
+  },
+  {
     label: strings.sourceCode,
-    url: 'https://github.com/Theofilos-Chamalis/Find-Phone-Country',
+    url: REPOSITORY,
   },
   {
     label: strings.writeDeveloper,

@@ -88,6 +88,7 @@ const es: Strings = {
   selectBody:
     'Selecciona un número en cualquier otra app y elige “Buscar país del número” en el menú.',
   sourceCode: 'Ver el código fuente',
+  privacyPolicy: 'Política de privacidad',
   writeDeveloper: 'Escribir al desarrollador',
   version: version => `Versión ${version}`,
   madeBy: name => `Creada por ${name}`,

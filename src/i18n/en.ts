@@ -86,6 +86,7 @@ const en = {
   selectBody:
     'Select a number in any other app and choose “Find phone country” from the menu.',
   sourceCode: 'View the source code',
+  privacyPolicy: 'Privacy policy',
   writeDeveloper: 'Write to the developer',
   version: (version: string) => `Version ${version}`,
   madeBy: (name: string) => `Made by ${name}`,

@@ -87,6 +87,7 @@ const ar: Strings = {
   selectTitle: 'يعمل من التطبيقات الأخرى',
   selectBody: 'حدّد رقمًا في أي تطبيق آخر ثم اختر «معرفة بلد الرقم» من القائمة.',
   sourceCode: 'عرض الشفرة المصدرية',
+  privacyPolicy: 'سياسة الخصوصية',
   writeDeveloper: 'مراسلة المطوّر',
   version: version => `الإصدار ${version}`,
   madeBy: name => `من تطوير ${name}`,

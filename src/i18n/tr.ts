@@ -88,6 +88,7 @@ const tr: Strings = {
   selectBody:
     'Başka bir uygulamada bir numara seçin ve menüden “Numaranın ülkesini bul” seçeneğine dokunun.',
   sourceCode: 'Kaynak kodu görüntüle',
+  privacyPolicy: 'Gizlilik politikası',
   writeDeveloper: 'Geliştiriciye yaz',
   version: version => `Sürüm ${version}`,
   madeBy: name => `Geliştiren: ${name}`,

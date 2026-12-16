@@ -87,6 +87,7 @@ const hi: Strings = {
   selectTitle: 'दूसरे ऐप से भी काम करता है',
   selectBody: 'किसी भी ऐप में नंबर चुनें और मेन्यू से “नंबर का देश खोजें” चुनें।',
   sourceCode: 'सोर्स कोड देखें',
+  privacyPolicy: 'निजता नीति',
   writeDeveloper: 'डेवलपर को लिखें',
   version: version => `वर्शन ${version}`,
   madeBy: name => `निर्माता: ${name}`,

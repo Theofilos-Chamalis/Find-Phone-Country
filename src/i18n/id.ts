@@ -89,6 +89,7 @@ const id: Strings = {
   selectBody:
     'Pilih nomor di aplikasi lain, lalu ketuk “Cari negara nomor ini” di menu.',
   sourceCode: 'Lihat kode sumber',
+  privacyPolicy: 'Kebijakan privasi',
   writeDeveloper: 'Hubungi pengembang',
   version: version => `Versi ${version}`,
   madeBy: name => `Dibuat oleh ${name}`,

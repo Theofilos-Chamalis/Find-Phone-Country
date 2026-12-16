@@ -23,6 +23,9 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode new Date().format("yyMMddHH").toInteger()
         versionName packageJson.version
+        ndk {
+            debugSymbolLevel "SYMBOL_TABLE"
+        }
     }
 
     androidResources {

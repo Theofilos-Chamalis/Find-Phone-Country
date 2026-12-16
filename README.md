@@ -56,6 +56,8 @@ The app has no internet permission. Lookups use data that ships inside it, so nu
 
 The card needs two things, and only if you turn it on: to be the phone's caller ID app, which tells it the calling number, and to display over other apps. It doesn't read your contacts or call history.
 
+The [privacy policy](PRIVACY.md) has the details.
+
 ## How it works
 
 Version 5 is built with React Native 0.89 and TypeScript.

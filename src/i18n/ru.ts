@@ -88,6 +88,7 @@ const ru: Strings = {
   selectBody:
     'Выделите номер в любом приложении и выберите в меню «Найти страну номера».',
   sourceCode: 'Посмотреть исходный код',
+  privacyPolicy: 'Политика конфиденциальности',
   writeDeveloper: 'Написать разработчику',
   version: version => `Версия ${version}`,
   madeBy: name => `Автор: ${name}`,

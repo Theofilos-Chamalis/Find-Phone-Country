@@ -89,6 +89,7 @@ const pt: Strings = {
   selectBody:
     'Selecione um número em qualquer outro app e escolha “Descobrir país do número” no menu.',
   sourceCode: 'Ver o código-fonte',
+  privacyPolicy: 'Política de privacidade',
   writeDeveloper: 'Escrever para o desenvolvedor',
   version: version => `Versão ${version}`,
   madeBy: name => `Criado por ${name}`,

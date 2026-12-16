@@ -89,6 +89,7 @@ const fr: Strings = {
   selectBody:
     'Sélectionnez un numéro dans une autre appli, puis choisissez « Trouver le pays du numéro » dans le menu.',
   sourceCode: 'Voir le code source',
+  privacyPolicy: 'Politique de confidentialité',
   writeDeveloper: 'Écrire au développeur',
   version: version => `Version ${version}`,
   madeBy: name => `Créé par ${name}`,
