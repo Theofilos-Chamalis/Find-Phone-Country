@@ -1,9 +1,9 @@
 import {useEffect, useState} from 'react';
-import {AppState} from 'react-native';
 
 import {isTipHidden, saveTipHidden} from '../lib/callCardTip';
 import {ignoreError} from '../lib/ignoreError';
 import CallCard from '../native/NativeCallCard';
+import {useOnResume} from './useOnResume';
 
 export type CallCardStatus = 'unsupported' | 'off' | 'blocked' | 'on';
 
@@ -15,13 +15,8 @@ export const useCallCard = () => {
 
   useEffect(() => {
     isTipHidden().then(setTipHidden, ignoreError);
-    const subscription = AppState.addEventListener('change', state => {
-      if (state === 'active') {
-        setStatus(readStatus());
-      }
-    });
-    return () => subscription.remove();
   }, []);
+  useOnResume(() => setStatus(readStatus()));
 
   return {
     status,

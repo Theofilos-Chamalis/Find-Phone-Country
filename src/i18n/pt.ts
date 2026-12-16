@@ -104,9 +104,8 @@ const pt: Strings = {
   hideTip: 'Ocultar esta dica',
   cardShowsBody:
     'O país, a região e a hora local aparecem na tela da chamada, mesmo com o telefone bloqueado.',
-  savedContactsTitle: 'Contatos salvos não mostram o cartão',
-  savedContactsBody:
-    'O Android só informa ao app os números que você não salvou. Para testar o cartão, ligue de um deles.',
+  cardContactsBody:
+    'O cartão aparece para números que você não salvou. Depois de ativar, você também pode incluir seus contatos.',
   cardWarnsBody:
     'Avisa sobre números falsos, caros e de vendas. Nem todo golpe é detectado, então tenha cuidado.',
   cardPrivateBody:
@@ -115,7 +114,14 @@ const pt: Strings = {
     'O Android permite só um app de identificação de chamadas por vez. Este substitui apps como o Truecaller e pode desativar o filtro de spam do telefone.',
   callCardReady: 'Está ativado',
   callCardReadyBody:
-    'O cartão aparece quando um número fora dos seus contatos liga. Arraste para mover ou deslize para fechar.',
+    'O cartão aparece enquanto o celular toca. Arraste para mover ou deslize para fechar.',
+  contactCalls: 'Mostrar também para contatos salvos',
+  contactCallsOff:
+    'Agora ele só aparece para números que você não salvou. O Android vai pedir acesso aos contatos. O app nunca os lê.',
+  contactCallsBlocked:
+    'O Android não pergunta mais. Toque para abrir as configurações e permita Contatos em Permissões.',
+  contactCallsOn:
+    'O Android agora avisa o app quando um contato liga. O app nunca lê seus contatos. Para desativar, toque e remova a permissão de contatos.',
   showExample: 'Ver um exemplo',
   turnOff: 'Desativar nas configurações',
   callCardBlocked: 'Só mais um passo',

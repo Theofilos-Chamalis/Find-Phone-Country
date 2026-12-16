@@ -104,9 +104,8 @@ const fr: Strings = {
   hideTip: 'Masquer ce conseil',
   cardShowsBody:
     'Le pays, la région et l’heure locale s’affichent sur l’écran d’appel, même si le téléphone est verrouillé.',
-  savedContactsTitle: 'Pas de carte pour les contacts enregistrés',
-  savedContactsBody:
-    'Android ne signale à l’appli que les numéros que vous n’avez pas enregistrés. Pour tester la carte, appelez depuis l’un d’eux.',
+  cardContactsBody:
+    'La carte s’affiche pour les numéros que vous n’avez pas enregistrés. Une fois activée, vous pouvez ajouter vos contacts.',
   cardWarnsBody:
     'Signale les numéros faux, coûteux et commerciaux. Toutes les arnaques ne sont pas détectées, restez prudent.',
   cardPrivateBody:
@@ -115,7 +114,14 @@ const fr: Strings = {
     'Android n’autorise qu’une appli d’identification d’appels à la fois. Celle-ci remplace Truecaller ou une autre et peut désactiver le filtre anti-spam du téléphone.',
   callCardReady: 'C’est activé',
   callCardReadyBody:
-    'La carte s’affiche quand un numéro absent de vos contacts vous appelle. Faites-la glisser pour la déplacer, ou balayez-la pour la fermer.',
+    'La carte s’affiche pendant que le téléphone sonne. Faites-la glisser pour la déplacer, ou balayez-la pour la fermer.',
+  contactCalls: 'L’afficher aussi pour les contacts enregistrés',
+  contactCallsOff:
+    'Pour l’instant, elle s’affiche seulement pour les numéros non enregistrés. Android vous demandera l’accès aux contacts. L’appli ne les lit jamais.',
+  contactCallsBlocked:
+    'Android ne demande plus. Touchez pour ouvrir les paramètres, puis autorisez Contacts dans Autorisations.',
+  contactCallsOn:
+    'Android signale maintenant à l’appli les appels de vos contacts. L’appli ne lit jamais vos contacts. Pour désactiver, touchez et retirez l’autorisation Contacts.',
   showExample: 'Voir un exemple',
   turnOff: 'Désactiver dans les paramètres',
   callCardBlocked: 'Encore une étape',

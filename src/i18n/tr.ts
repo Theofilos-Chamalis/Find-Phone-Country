@@ -102,9 +102,8 @@ const tr: Strings = {
   hideTip: 'Bu ipucunu gizle',
   cardShowsBody:
     'Ülke, bölge ve yerel saat, telefon kilitliyken bile arama ekranında görünür.',
-  savedContactsTitle: 'Kayıtlı kişiler aradığında kart görünmez',
-  savedContactsBody:
-    'Android, uygulamaya yalnızca kaydetmediğiniz numaraları bildirir. Kartı denemek için böyle bir numaradan arayın.',
+  cardContactsBody:
+    'Kart, kaydetmediğiniz numaralar için görünür. Açtıktan sonra kayıtlı kişilerinizi de ekleyebilirsiniz.',
   cardWarnsBody:
     'Sahte, pahalı ve satış amaçlı numaralara karşı uyarır. Her dolandırıcılığı yakalayamaz, dikkatli olun.',
   cardPrivateBody:
@@ -113,7 +112,14 @@ const tr: Strings = {
     'Android aynı anda tek bir arayan kimliği uygulamasına izin verir. Bu, Truecaller gibi uygulamaların yerini alır ve telefonun kendi spam filtresini kapatabilir.',
   callCardReady: 'Açık',
   callCardReadyBody:
-    'Kişilerinizde olmayan bir numara aradığında kart görünür. Taşımak için sürükleyin, kapatmak için yana kaydırın.',
+    'Kart, telefon çalarken görünür. Taşımak için sürükleyin, kapatmak için yana kaydırın.',
+  contactCalls: 'Kayıtlı kişiler için de göster',
+  contactCallsOff:
+    'Şu an yalnızca kaydetmediğiniz numaralar için görünüyor. Android, kişilere erişim izni isteyecek. Uygulama kişilerinizi asla okumaz.',
+  contactCallsBlocked:
+    'Android artık sormuyor. Ayarları açmak için dokunun, ardından İzinler bölümünde Kişiler’e izin verin.',
+  contactCallsOn:
+    'Android artık kişileriniz aradığında da uygulamaya haber veriyor. Uygulama kişilerinizi asla okumaz. Kapatmak için dokunun ve Kişiler iznini kaldırın.',
   showExample: 'Örnek göster',
   turnOff: 'Telefon ayarlarından kapat',
   callCardBlocked: 'Bir adım daha',

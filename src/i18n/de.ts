@@ -104,9 +104,8 @@ const de: Strings = {
   hideTip: 'Tipp ausblenden',
   cardShowsBody:
     'Land, Region und Ortszeit erscheinen auf dem Anrufbildschirm, auch wenn das Handy gesperrt ist.',
-  savedContactsTitle: 'Keine Karte bei gespeicherten Kontakten',
-  savedContactsBody:
-    'Android meldet der App nur Nummern, die du nicht gespeichert hast. Ruf zum Testen von so einer Nummer an.',
+  cardContactsBody:
+    'Die Karte erscheint bei Nummern, die du nicht gespeichert hast. Nach dem Einschalten kannst du deine Kontakte dazunehmen.',
   cardWarnsBody:
     'Warnt vor gefälschten und teuren Nummern sowie Werbeanrufen. Nicht jeder Betrug wird erkannt, also bleib vorsichtig.',
   cardPrivateBody:
@@ -115,7 +114,14 @@ const de: Strings = {
     'Android erlaubt nur eine Anrufer-ID-App gleichzeitig. Diese ersetzt Apps wie Truecaller und schaltet eventuell den Spamfilter deines Telefons aus.',
   callCardReady: 'Eingeschaltet',
   callCardReadyBody:
-    'Die Karte erscheint, wenn eine Nummer anruft, die nicht in deinen Kontakten ist. Zieh sie, um sie zu verschieben, oder wisch sie weg.',
+    'Die Karte erscheint, während das Handy klingelt. Zieh sie, um sie zu verschieben, oder wisch sie weg.',
+  contactCalls: 'Auch bei gespeicherten Kontakten zeigen',
+  contactCallsOff:
+    'Jetzt erscheint sie nur bei Nummern, die du nicht gespeichert hast. Android fragt dich nach dem Zugriff auf Kontakte. Die App liest sie nie.',
+  contactCallsBlocked:
+    'Android fragt nicht mehr. Tippe, um die Einstellungen zu öffnen, und erlaube dort unter Berechtigungen die Kontakte.',
+  contactCallsOn:
+    'Android meldet der App jetzt auch Anrufe von Kontakten. Die App liest deine Kontakte nie. Zum Ausschalten tippen und die Berechtigung für Kontakte entfernen.',
   showExample: 'Beispiel anzeigen',
   turnOff: 'In den Einstellungen ausschalten',
   callCardBlocked: 'Noch ein Schritt',

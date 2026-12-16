@@ -29,7 +29,7 @@ Results appear while you type. You can also paste a number, pick a contact, or s
 
 On Android 10 or newer, the app can show a card when a number outside your contacts calls: the country, area, type and local time, before you answer. Drag it to move it, or swipe it away. It never blocks a call.
 
-Saved contacts don't show the card: Android tells a caller ID app about them only if it can read your contacts, and this app can't. To test the card, call from a number you haven't saved.
+Saved contacts don't show the card at first, because Android tells a caller ID app about their calls only if the app has access to contacts. To include them, turn on **Show it for saved contacts too** and allow that access. The app never reads your contacts; to turn the setting off, take the permission back.
 
 The card warns about four things:
 
@@ -58,7 +58,7 @@ The app speaks English, Arabic, French, German, Hindi, Indonesian, Portuguese, R
 
 The app has no internet permission. Lookups use data that ships inside it, so numbers never leave the phone. Looking up a number needs no permissions at all.
 
-The card needs two things, and only if you turn it on: to be the phone's caller ID app, which tells it the calling number, and to display over other apps. It doesn't read your contacts or call history.
+The card needs two things, and only if you turn it on: to be the phone's caller ID app, which tells it the calling number, and to display over other apps. Showing it for saved contacts needs a third, access to contacts, which is off until you ask for it. The app doesn't read your contacts or call history.
 
 The [privacy policy](PRIVACY.md) has the details.
 

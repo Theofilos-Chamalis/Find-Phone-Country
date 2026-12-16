@@ -1,8 +1,10 @@
 package com.theofilos.chamalis.findphonecountry.callcard
 
+import android.Manifest
 import android.app.role.RoleManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
@@ -45,6 +47,10 @@ class CallCardModule(private val context: ReactApplicationContext) : NativeCallC
       promise.reject("TURN_ON_FAILED", error)
     }
   }
+
+  override fun canSeeContacts(): Boolean =
+      context.checkSelfPermission(Manifest.permission.READ_CONTACTS) ==
+          PackageManager.PERMISSION_GRANTED
 
   override fun openOverlaySettings() =
       open(

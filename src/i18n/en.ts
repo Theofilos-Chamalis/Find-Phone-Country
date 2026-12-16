@@ -101,9 +101,8 @@ const en = {
   hideTip: 'Hide this tip',
   cardShowsBody:
     'The country, area and local time appear on the call screen, even when the phone is locked.',
-  savedContactsTitle: 'Saved contacts don’t show the card',
-  savedContactsBody:
-    'Android tells the app only about numbers you haven’t saved. To test the card, call from one of those.',
+  cardContactsBody:
+    'The card appears for numbers you haven’t saved. Once it’s on, you can add your saved contacts too.',
   cardWarnsBody:
     'Warns about fake, expensive and sales numbers. It can’t catch every scam, so stay careful.',
   cardPrivateBody:
@@ -112,7 +111,14 @@ const en = {
     'Android allows one caller ID app at a time. This replaces apps like Truecaller and may turn off your phone’s own spam filter.',
   callCardReady: 'It’s on',
   callCardReadyBody:
-    'The card appears when a number that isn’t in your contacts calls you. Drag it to move it, or swipe it away.',
+    'The card appears while the phone rings. Drag it to move it, or swipe it away.',
+  contactCalls: 'Show it for saved contacts too',
+  contactCallsOff:
+    'Now it appears only for numbers you haven’t saved. Android will ask you to allow access to contacts. The app never reads them.',
+  contactCallsBlocked:
+    'Android no longer asks. Tap to open the phone settings, then allow Contacts under Permissions.',
+  contactCallsOn:
+    'Android now tells the app when a contact calls. The app never reads your contacts. To turn this off, tap and remove the Contacts permission.',
   showExample: 'Show an example',
   turnOff: 'Turn off in phone settings',
   callCardBlocked: 'One more step',

@@ -104,9 +104,8 @@ const id: Strings = {
   hideTip: 'Sembunyikan tips ini',
   cardShowsBody:
     'Negara, wilayah, dan waktu setempat muncul di layar panggilan, bahkan saat ponsel terkunci.',
-  savedContactsTitle: 'Kontak tersimpan tidak memunculkan kartu',
-  savedContactsBody:
-    'Android hanya memberi tahu aplikasi tentang nomor yang belum Anda simpan. Untuk mencoba kartu, telepon dari nomor seperti itu.',
+  cardContactsBody:
+    'Kartu muncul untuk nomor yang belum Anda simpan. Setelah aktif, Anda juga bisa menyertakan kontak tersimpan.',
   cardWarnsBody:
     'Memperingatkan nomor palsu, mahal, dan penjualan. Tidak semua penipuan terdeteksi, jadi tetap waspada.',
   cardPrivateBody:
@@ -115,7 +114,14 @@ const id: Strings = {
     'Android hanya mengizinkan satu aplikasi ID penelepon. Ini menggantikan aplikasi seperti Truecaller dan dapat mematikan filter spam bawaan ponsel.',
   callCardReady: 'Sudah aktif',
   callCardReadyBody:
-    'Kartu muncul saat nomor yang tidak ada di kontak Anda menelepon. Seret untuk memindahkan, atau geser ke samping untuk menutup.',
+    'Kartu muncul saat telepon berdering. Seret untuk memindahkan, atau geser ke samping untuk menutup.',
+  contactCalls: 'Tampilkan juga untuk kontak tersimpan',
+  contactCallsOff:
+    'Sekarang kartu hanya muncul untuk nomor yang belum Anda simpan. Android akan meminta akses ke kontak. Aplikasi tidak pernah membacanya.',
+  contactCallsBlocked:
+    'Android tidak lagi bertanya. Ketuk untuk membuka setelan, lalu izinkan Kontak di bagian Izin.',
+  contactCallsOn:
+    'Android kini memberi tahu aplikasi saat kontak menelepon. Aplikasi tidak pernah membaca kontak Anda. Untuk menonaktifkan, ketuk lalu hapus izin Kontak.',
   showExample: 'Lihat contoh',
   turnOff: 'Nonaktifkan di setelan ponsel',
   callCardBlocked: 'Satu langkah lagi',

@@ -8,6 +8,7 @@ import CallCard from '../native/NativeCallCard';
 import {callColors, fonts, latinFonts, radii, useTheme} from '../theme';
 import {Button} from './Button';
 import {CallerCard} from './CallerCard';
+import {ContactCalls} from './ContactCalls';
 import {Facts, type Fact} from './Facts';
 import {Sheet} from './Sheet';
 
@@ -29,19 +30,14 @@ const TITLES: Record<CallCardStatus, string> = {
   on: strings.callCardReady,
 };
 
-const SAVED_CONTACTS: Fact = {
-  title: strings.savedContactsTitle,
-  body: strings.savedContactsBody,
-};
-
 const OFFER_FACTS: Fact[] = [
   {body: strings.cardShowsBody},
   {body: strings.cardWarnsBody},
   {body: strings.cardPrivateBody},
-  SAVED_CONTACTS,
+  {body: strings.cardContactsBody},
 ];
 
-const READY_FACTS: Fact[] = [{body: strings.callCardReadyBody}, SAVED_CONTACTS];
+const READY_FACTS: Fact[] = [{body: strings.callCardReadyBody}];
 
 const Preview = () => {
   const result = lookup(EXAMPLE, undefined);
@@ -89,6 +85,7 @@ export const CallCardSheet = ({visible, status, onTurnOn, onClose}: Props) => {
         ) : (
           <Facts facts={status === 'on' ? READY_FACTS : OFFER_FACTS} />
         )}
+        {status === 'on' && <ContactCalls />}
       </ScrollView>
       <View style={styles.footer}>
         {status === 'off' && <TurnOn onTurnOn={onTurnOn} />}

@@ -39,6 +39,7 @@ jest.mock('./src/native/NativeCallCard', () => ({
   default: {
     getStatus: jest.fn(() => 'off'),
     turnOn: jest.fn(),
+    canSeeContacts: jest.fn(() => false),
     openOverlaySettings: jest.fn(),
     openDefaultApps: jest.fn(),
     showExample: jest.fn(),

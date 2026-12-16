@@ -16,7 +16,7 @@ The app collects nothing and shares nothing. It has no internet permission, no a
 | A contact's number                       | When you tap **Contacts** and pick one | Android gives the app only the number you pick. The app can't see the rest of your contacts                         |
 | Copied text                              | When you tap **Paste**                 | Read once, to look up the number in it                                                                              |
 | The country of your SIM or network       | When the app opens                     | Used to read numbers written without a country code                                                                 |
-| The number of an incoming call           | Only if you turn on the card for calls | Used to show the card while the phone rings. Not saved. Android doesn't pass on calls from your contacts            |
+| The number of an incoming call           | Only if you turn on the card for calls | Used to show the card while the phone rings. Not saved. Calls from saved contacts are included only if you allow it |
 
 None of this is sent to us or to anyone else.
 
@@ -26,6 +26,10 @@ Looking up a number needs no permissions. The card for incoming calls is off unt
 
 - **Caller ID app**, so that Android tells the app which number is calling. The app never blocks, answers or records calls, and it doesn't read your call history.
 - **Display over other apps**, so that the card can appear over the call screen.
+
+From version 5.2.0 there is one more, which you don't need for the card to work:
+
+- **Contacts**, only if you turn on the card for saved contacts. Android tells the app about their calls only when it has this permission. The app never opens, reads or copies your contacts.
 
 ## When you leave the app
 
