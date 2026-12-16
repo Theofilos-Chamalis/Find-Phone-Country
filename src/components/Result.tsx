@@ -1,39 +1,22 @@
 import React, {useEffect, useState} from 'react';
-import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, Text, View} from 'react-native';
 
 import {leftToRight, strings} from '../i18n';
-import {flagOf} from '../lib/countries';
+import type {LinkAction} from '../lib/links';
 import {localTime} from '../lib/localTime';
 import type {LineType, Lookup, LookupStatus} from '../lib/lookup';
 import {fonts, useTheme} from '../theme';
-import {Icon, type IconName} from './Icon';
+import {Flag} from './Flag';
 import {Listing} from './Listing';
 import {NumberParts} from './NumberParts';
-
-export type Action = 'call' | 'message' | 'copy' | 'search';
+import {ResultActions} from './ResultActions';
 
 type Props = {
   result: Lookup;
   copied: boolean;
-  onAction: (action: Action) => void;
+  onCopy: () => void;
+  onOpen: (action: LinkAction) => void;
 };
-
-const ACTIONS: {id: Action; icon: IconName; label: string; hint: string}[] = [
-  {id: 'call', icon: 'phone', label: strings.call, hint: strings.callHint},
-  {
-    id: 'message',
-    icon: 'message_square',
-    label: strings.message,
-    hint: strings.messageHint,
-  },
-  {id: 'copy', icon: 'copy', label: strings.copy, hint: strings.copyHint},
-  {
-    id: 'search',
-    icon: 'search',
-    label: strings.search,
-    hint: strings.searchHint,
-  },
-];
 
 const STATUS: Record<Exclude<LookupStatus, 'valid'>, string> = {
   incomplete: strings.incomplete,
@@ -75,14 +58,14 @@ const TimeListing = ({zones}: {zones: string[]}) => {
   ) : null;
 };
 
-export const Result = ({result, copied, onAction}: Props) => {
+export const Result = ({result, copied, onCopy, onOpen}: Props) => {
   const theme = useTheme();
   const {status, country, area, carrier, lineType, timeZones, segments} =
     result;
   return (
     <View style={styles.container}>
       <View style={styles.heading} accessibilityLiveRegion="polite">
-        <Text style={styles.flag}>{country ? flagOf(country.id) : '🌐'}</Text>
+        <Flag country={country?.id} size={38} />
         <Text
           accessibilityRole="header"
           style={[styles.country, {color: theme.ink}]}
@@ -122,31 +105,7 @@ export const Result = ({result, copied, onAction}: Props) => {
             label={strings.dialledLocally}
             value={leftToRight(result.national)}
           />
-          <View style={[styles.actions, {borderColor: theme.rule}]}>
-            {ACTIONS.map(({id, icon, label, hint}) => (
-              <Pressable
-                key={id}
-                accessibilityRole="button"
-                accessibilityHint={hint}
-                onPress={() => onAction(id)}
-                style={({pressed}) => [
-                  styles.action,
-                  pressed && {backgroundColor: theme.pressed},
-                ]}
-              >
-                <Icon
-                  name={id === 'copy' && copied ? 'check' : icon}
-                  color={theme.ink}
-                />
-                <Text
-                  maxFontSizeMultiplier={1.4}
-                  style={[styles.actionLabel, {color: theme.ink}]}
-                >
-                  {id === 'copy' && copied ? strings.copied : label}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
+          <ResultActions copied={copied} onCopy={onCopy} onOpen={onOpen} />
         </>
       )}
     </View>
@@ -164,10 +123,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-  flag: {
-    fontSize: 38,
-    color: '#000',
-  },
   country: {
     flex: 1,
     ...fonts.bold,
@@ -179,25 +134,5 @@ const styles = StyleSheet.create({
     fontSize: 18,
     lineHeight: 25,
     marginTop: 10,
-  },
-  actions: {
-    flexDirection: 'row',
-    marginTop: 12,
-    paddingVertical: 4,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
-  },
-  action: {
-    flex: 1,
-    minHeight: 64,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 4,
-    borderRadius: 8,
-  },
-  actionLabel: {
-    ...fonts.bold,
-    fontSize: 15,
-    textAlign: 'center',
   },
 });

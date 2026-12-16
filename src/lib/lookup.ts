@@ -7,17 +7,11 @@ import {
 } from 'libphonenumber-js/max';
 
 import {codes} from '../data/codes';
-import {localNames} from '../data/names';
-import timezones from '../data/timezones.json';
-import {language} from '../i18n';
-import {englishName, getCountry, type Country} from './countries';
-import {findPrefix, type PrefixMatch, type PrefixTable} from './prefixes';
-
-export type Segment = {
-  kind: 'country' | 'area' | 'carrier' | 'line';
-  digits: string;
-  text: string;
-};
+import {getCountry, type Country} from './countries';
+import {cleanNumber} from './number';
+import {findArea, findTimeZones} from './places';
+import {findPrefix} from './prefixes';
+import {splitNumber, type Segment} from './segments';
 
 export type LineType = NonNullable<NumberType>;
 
@@ -37,132 +31,7 @@ export type Lookup = {
   segments: Segment[];
 };
 
-const MOBILES_WITH_AREA = new Set(['52', '54', '55', '62', '86']);
 const CARRIER_TYPES = new Set(['MOBILE', 'FIXED_LINE_OR_MOBILE', 'PAGER']);
-const AREA_TYPES = new Set(['FIXED_LINE', 'FIXED_LINE_OR_MOBILE']);
-
-export const cleanNumber = (text: string): string => {
-  const trimmed = text
-    .normalize('NFKC')
-    .replace(/^\s*tel:/i, '')
-    .trim();
-  const digits = trimmed.replace(/\D/g, '');
-  if (/^\(?\+/.test(trimmed)) {
-    return `+${digits}`;
-  }
-  return digits.startsWith('00') ? `+${digits.slice(2)}` : digits;
-};
-
-export const formatTyped = (text: string, home: string | undefined): string => {
-  const cleaned = cleanNumber(text);
-  return cleaned.length > 3
-    ? new AsYouType(home as CountryCode | undefined).input(cleaned)
-    : cleaned;
-};
-
-const hasArea = (type: NumberType, callingCode: string): boolean =>
-  type === 'MOBILE'
-    ? MOBILES_WITH_AREA.has(callingCode)
-    : type !== undefined && AREA_TYPES.has(type);
-
-const findArea = (
-  table: PrefixTable | undefined,
-  type: NumberType,
-  callingCode: string,
-  digits: string,
-  country: Country | undefined,
-): PrefixMatch | undefined => {
-  if (!hasArea(type, callingCode)) {
-    return undefined;
-  }
-  const isArgentineMobile = callingCode === '54' && digits.startsWith('9');
-  const localDigits = isArgentineMobile ? digits.slice(1) : digits;
-  const match = findPrefix(table, localDigits);
-  if (!match || (country && match.name === englishName(country.id))) {
-    return undefined;
-  }
-  const local = findPrefix(
-    localNames[language]?.areas[callingCode]?.(),
-    localDigits,
-  );
-  return {prefix: match.prefix, name: local?.name ?? match.name};
-};
-
-const findTimeZones = (
-  type: NumberType,
-  callingCode: string,
-  digits: string,
-): string[] => {
-  const known =
-    hasArea(type, callingCode) || (callingCode === '1' && type !== 'TOLL_FREE')
-      ? callingCode + digits
-      : callingCode;
-  return findPrefix(timezones, known)?.name.split('&') ?? [];
-};
-
-const takeDigits = (formatted: string, from: number, to: number): string => {
-  let seen = 0;
-  let text = '';
-  for (const char of formatted) {
-    const isDigit = char >= '0' && char <= '9';
-    if (seen >= from && (seen < to || !isDigit)) {
-      text += char;
-    }
-    if (isDigit) {
-      seen += 1;
-    }
-    if (seen >= to) {
-      break;
-    }
-  }
-  return text.replace(/^\D+/, '');
-};
-
-const endOfGroup = (formatted: string, from: number, at: number): number => {
-  let end = -from;
-  for (const group of formatted.match(/\d+/g) ?? []) {
-    end += group.length;
-    if (end >= at) {
-      return end;
-    }
-  }
-  return at;
-};
-
-const splitNumber = (
-  callingCode: string,
-  digits: string,
-  formatted: string,
-  area: PrefixMatch | undefined,
-  carrier: PrefixMatch | undefined,
-): Segment[] => {
-  const segments: Segment[] = [
-    {kind: 'country', digits: callingCode, text: `+${callingCode}`},
-  ];
-  const start = callingCode.length;
-  const match = area ?? carrier;
-  const matched = match
-    ? digits.indexOf(match.prefix) + match.prefix.length
-    : 0;
-  const grouped = matched && endOfGroup(formatted, start, matched);
-  const known = grouped < digits.length ? grouped : matched;
-  const end = callingCode === '1' ? Math.min(matched, 3) : known;
-  if (end) {
-    segments.push({
-      kind: area ? 'area' : 'carrier',
-      digits: digits.slice(0, end),
-      text: takeDigits(formatted, start, start + end),
-    });
-  }
-  if (digits.length > end) {
-    segments.push({
-      kind: 'line',
-      digits: digits.slice(end),
-      text: takeDigits(formatted, start + end, start + digits.length),
-    });
-  }
-  return segments;
-};
 
 const readStatus = (
   text: string,

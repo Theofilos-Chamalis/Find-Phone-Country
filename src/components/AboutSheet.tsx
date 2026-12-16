@@ -3,18 +3,20 @@ import {
   I18nManager,
   Image,
   Linking,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
 
+import {displayName} from '../../app.json';
 import {version} from '../../package.json';
 import {strings} from '../i18n';
+import {ignoreError} from '../lib/ignoreError';
 import {fonts, latinFonts, launcherYellow, useTheme} from '../theme';
 import {Icon, type IconName} from './Icon';
 import {Sheet} from './Sheet';
+import {Touchable} from './Touchable';
 
 type Props = {
   visible: boolean;
@@ -68,9 +70,7 @@ export const AboutSheet = ({visible, onClose}: Props) => {
             />
           </View>
           <View style={styles.texts}>
-            <Text style={[styles.name, {color: theme.ink}]}>
-              Find Phone Country
-            </Text>
+            <Text style={[styles.name, {color: theme.ink}]}>{displayName}</Text>
             <Text style={[styles.body, {color: theme.muted}]}>
               {strings.version(version)}
             </Text>
@@ -94,14 +94,11 @@ export const AboutSheet = ({visible, onClose}: Props) => {
 
         <View style={[styles.card, {backgroundColor: theme.card}]}>
           {LINKS.map(({icon, label, url}) => (
-            <Pressable
+            <Touchable
               key={url}
               accessibilityRole="link"
-              onPress={() => Linking.openURL(url).catch(() => undefined)}
-              style={({pressed}) => [
-                styles.link,
-                pressed && {backgroundColor: theme.pressed},
-              ]}
+              onPress={() => Linking.openURL(url).catch(ignoreError)}
+              style={styles.link}
             >
               <Badge icon={icon} />
               <Text style={[styles.linkLabel, {color: theme.ink}]}>
@@ -110,7 +107,7 @@ export const AboutSheet = ({visible, onClose}: Props) => {
               <View style={I18nManager.isRTL && styles.mirrored}>
                 <Icon name="arrow_up_right" color={theme.muted} size={20} />
               </View>
-            </Pressable>
+            </Touchable>
           ))}
         </View>
       </ScrollView>

@@ -2,7 +2,7 @@ import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
 import {strings} from '../i18n';
-import type {Segment} from '../lib/lookup';
+import type {Segment} from '../lib/segments';
 import {latinFonts, fonts, useTheme} from '../theme';
 
 const LABELS: Record<Segment['kind'], string> = {

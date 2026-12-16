@@ -8,7 +8,6 @@ export type HistoryEntry = {
 };
 
 const HISTORY_KEY = 'history';
-const HOME_KEY = 'home';
 const LIMIT = 200;
 
 export const addEntry = (
@@ -37,7 +36,7 @@ const parseEntries = (json: string | null): HistoryEntry[] => {
 
 const readOldNumber = (
   json: string | null,
-  home: string,
+  home: string | undefined,
 ): string | undefined => {
   try {
     const {phone} = JSON.parse(json ?? '{}') as {phone?: unknown};
@@ -51,7 +50,9 @@ const readOldNumber = (
   }
 };
 
-const importOldHistory = async (home: string): Promise<HistoryEntry[]> => {
+const importOldHistory = async (
+  home: string | undefined,
+): Promise<HistoryEntry[]> => {
   const oldKeys = (await storage.getAllKeys()).filter(key =>
     /^\d{13}$/.test(key),
   );
@@ -68,15 +69,12 @@ const importOldHistory = async (home: string): Promise<HistoryEntry[]> => {
   return entries;
 };
 
-export const loadHistory = async (home: string): Promise<HistoryEntry[]> => {
+export const loadHistory = async (
+  home: string | undefined,
+): Promise<HistoryEntry[]> => {
   const saved = await storage.getItem(HISTORY_KEY);
   return saved === null ? importOldHistory(home) : parseEntries(saved);
 };
 
 export const saveHistory = (entries: HistoryEntry[]): Promise<void> =>
   storage.setItem(HISTORY_KEY, JSON.stringify(entries));
-
-export const loadHome = (): Promise<string | null> => storage.getItem(HOME_KEY);
-
-export const saveHome = (country: string): Promise<void> =>
-  storage.setItem(HOME_KEY, country);

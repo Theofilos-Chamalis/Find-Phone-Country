@@ -15,6 +15,7 @@ import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
 import com.theofilos.chamalis.findphonecountry.specs.NativePhoneToolsSpec
 import java.util.Locale
+import kotlin.concurrent.thread
 
 class PhoneToolsModule(private val context: ReactApplicationContext) : NativePhoneToolsSpec(context) {
 
@@ -32,9 +33,11 @@ class PhoneToolsModule(private val context: ReactApplicationContext) : NativePho
           val promise = pendingPick ?: return
           pendingPick = null
           val uri = data?.data.takeIf { resultCode == Activity.RESULT_OK }
-          runCatching { uri?.let(::readNumber) }
-              .onSuccess(promise::resolve)
-              .onFailure { promise.reject("PICK_FAILED", it) }
+          thread {
+            runCatching { uri?.let(::readNumber) }
+                .onSuccess(promise::resolve)
+                .onFailure { promise.reject("PICK_FAILED", it) }
+          }
         }
       }
 

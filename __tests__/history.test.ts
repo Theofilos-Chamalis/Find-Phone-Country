@@ -2,24 +2,6 @@ import storage from '@react-native-async-storage/async-storage';
 
 import {addEntry, loadHistory} from '../src/lib/history';
 
-jest.mock('@react-native-async-storage/async-storage', () => {
-  const data = new Map<string, string>();
-  return {
-    __esModule: true,
-    default: {
-      getItem: async (key: string) => data.get(key) ?? null,
-      setItem: async (key: string, value: string) => {
-        data.set(key, value);
-      },
-      getAllKeys: async () => [...data.keys()],
-      getMany: async (keys: string[]) =>
-        Object.fromEntries(keys.map(key => [key, data.get(key) ?? null])),
-      removeMany: async (keys: string[]) =>
-        keys.forEach(key => data.delete(key)),
-    },
-  };
-});
-
 const old = (phone: string) =>
   JSON.stringify({phone, carrier: '', countryOfOrigin: '', phoneType: ''});
 

@@ -1,13 +1,14 @@
 import React from 'react';
-import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, Text, View} from 'react-native';
 
 import {language, leftToRight, strings} from '../i18n';
-import {flagOf} from '../lib/countries';
 import type {HistoryEntry} from '../lib/history';
 import {whenSeen} from '../lib/localTime';
 import {lookup} from '../lib/lookup';
 import {latinFonts, fonts, useTheme} from '../theme';
-import {Icon} from './Icon';
+import {Flag} from './Flag';
+import {RoundButton} from './RoundButton';
+import {Touchable} from './Touchable';
 
 type Props = {
   entry: HistoryEntry;
@@ -25,18 +26,12 @@ export const HistoryRow = ({entry, onOpen, onRemove}: Props) => {
     .join(language === 'ar' ? '، ' : ', ');
   return (
     <View style={styles.row}>
-      <Pressable
-        accessibilityRole="button"
+      <Touchable
         accessibilityHint={strings.showsDetails}
         onPress={() => onOpen(entry.number)}
-        style={({pressed}) => [
-          styles.main,
-          pressed && {backgroundColor: theme.pressed},
-        ]}
+        style={styles.main}
       >
-        <Text style={styles.flag}>
-          {result?.country ? flagOf(result.country.id) : '🌐'}
-        </Text>
+        <Flag country={result?.country?.id} size={26} />
         <View style={styles.texts}>
           <View style={styles.top}>
             <Text
@@ -57,18 +52,15 @@ export const HistoryRow = ({entry, onOpen, onRemove}: Props) => {
             {[place, result?.carrier].filter(Boolean).join(' · ')}
           </Text>
         </View>
-      </Pressable>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={strings.removeRecent(entry.number)}
+      </Touchable>
+      <RoundButton
+        icon="x"
+        label={strings.removeRecent(entry.number)}
         onPress={() => onRemove(entry.number)}
-        style={({pressed}) => [
-          styles.remove,
-          pressed && {backgroundColor: theme.pressed},
-        ]}
-      >
-        <Icon name="x" color={theme.muted} size={18} />
-      </Pressable>
+        color={theme.muted}
+        size={52}
+        iconSize={18}
+      />
     </View>
   );
 };
@@ -86,10 +78,6 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingStart: 16,
     paddingVertical: 8,
-  },
-  flag: {
-    fontSize: 26,
-    color: '#000',
   },
   texts: {
     flex: 1,
@@ -110,12 +98,5 @@ const styles = StyleSheet.create({
     ...fonts.medium,
     fontSize: 15,
     lineHeight: 21,
-  },
-  remove: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });

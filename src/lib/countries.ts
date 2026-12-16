@@ -22,9 +22,7 @@ export const getCountry = (id: string | undefined): Country | undefined =>
   id && table[id] ? read(id) : undefined;
 
 export const listCountries = (): Country[] =>
-  Object.keys(table)
-    .map(read)
-    .sort((a, b) => a.name.localeCompare(b.name, language));
+  Object.keys(translated ?? table).map(read);
 
 export const englishName = (id: string): string => table[id].name;
 

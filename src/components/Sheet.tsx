@@ -16,7 +16,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {strings} from '../i18n';
 import {fonts, useTheme} from '../theme';
-import {Icon} from './Icon';
+import {RoundButton} from './RoundButton';
 
 type Props = {
   title?: string;
@@ -125,18 +125,15 @@ export const Sheet = ({title, visible, onClose, fill, children}: Props) => {
               >
                 {title}
               </Text>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={strings.close}
+              <RoundButton
+                icon="x"
+                label={strings.close}
                 onPress={onClose}
-                hitSlop={4}
-                style={({pressed}) => [
-                  styles.close,
-                  {backgroundColor: pressed ? theme.pressed : theme.card},
-                ]}
-              >
-                <Icon name="x" color={theme.ink} size={20} />
-              </Pressable>
+                color={theme.ink}
+                size={40}
+                iconSize={20}
+                style={{backgroundColor: theme.card}}
+              />
             </View>
           )}
         </View>
@@ -188,12 +185,5 @@ const styles = StyleSheet.create({
     ...fonts.bold,
     fontSize: 24,
     lineHeight: 32,
-  },
-  close: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });

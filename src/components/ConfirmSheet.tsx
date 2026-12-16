@@ -1,10 +1,11 @@
 import React from 'react';
-import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, Text, View} from 'react-native';
 
 import {strings} from '../i18n';
 import {fonts, useTheme} from '../theme';
 import {Icon, type IconName} from './Icon';
 import {Sheet} from './Sheet';
+import {Touchable} from './Touchable';
 
 type Props = {
   visible: boolean;
@@ -15,6 +16,30 @@ type Props = {
   onConfirm: () => void;
   onClose: () => void;
 };
+
+type SheetButtonProps = {
+  label: string;
+  color: string;
+  background: string;
+  pressedColor: string;
+  onPress: () => void;
+};
+
+const SheetButton = ({
+  label,
+  color,
+  background,
+  pressedColor,
+  onPress,
+}: SheetButtonProps) => (
+  <Touchable
+    onPress={onPress}
+    pressedColor={pressedColor}
+    style={[styles.button, {backgroundColor: background}]}
+  >
+    <Text style={[styles.label, {color}]}>{label}</Text>
+  </Touchable>
+);
 
 export const ConfirmSheet = ({
   visible,
@@ -40,33 +65,23 @@ export const ConfirmSheet = ({
         </Text>
         <Text style={[styles.body, {color: theme.muted}]}>{body}</Text>
         <View style={styles.buttons}>
-          <Pressable
-            accessibilityRole="button"
+          <SheetButton
+            label={strings.cancel}
+            color={theme.ink}
+            background={theme.card}
+            pressedColor={theme.pressed}
             onPress={onClose}
-            style={({pressed}) => [
-              styles.button,
-              {backgroundColor: pressed ? theme.pressed : theme.card},
-            ]}
-          >
-            <Text style={[styles.label, {color: theme.ink}]}>
-              {strings.cancel}
-            </Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
+          />
+          <SheetButton
+            label={action}
+            color={theme.onDanger}
+            background={theme.danger}
+            pressedColor={theme.dangerPressed}
             onPress={() => {
               onConfirm();
               onClose();
             }}
-            style={({pressed}) => [
-              styles.button,
-              {backgroundColor: pressed ? theme.dangerPressed : theme.danger},
-            ]}
-          >
-            <Text style={[styles.label, {color: theme.onDanger}]}>
-              {action}
-            </Text>
-          </Pressable>
+          />
         </View>
       </View>
     </Sheet>

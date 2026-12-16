@@ -1,6 +1,5 @@
 import React, {type Ref} from 'react';
 import {
-  Pressable,
   StyleSheet,
   Text,
   TextInput,
@@ -9,10 +8,14 @@ import {
   type TextInputInstance,
 } from 'react-native';
 
+import {displayName} from '../../app.json';
 import {strings} from '../i18n';
-import {flagOf, type Country} from '../lib/countries';
+import type {Country} from '../lib/countries';
 import {latinFonts, fonts, useTheme} from '../theme';
+import {Flag} from './Flag';
 import {Icon, type IconName} from './Icon';
+import {RoundButton} from './RoundButton';
+import {Touchable} from './Touchable';
 
 type Props = {
   ref?: Ref<TextInputInstance>;
@@ -52,18 +55,14 @@ const useNumberSize = (text: string) => {
 const PanelButton = ({icon, label, onPress}: PanelButtonProps) => {
   const theme = useTheme();
   return (
-    <Pressable
-      accessibilityRole="button"
+    <Touchable
       onPress={onPress}
-      style={({pressed}) => [
-        styles.button,
-        {borderColor: theme.panelInk},
-        pressed && {backgroundColor: theme.panelPressed},
-      ]}
+      pressedColor={theme.panelPressed}
+      style={[styles.button, {borderColor: theme.panelInk}]}
     >
       <Icon name={icon} color={theme.panelInk} size={20} />
       <Text style={[styles.buttonLabel, {color: theme.panelInk}]}>{label}</Text>
-    </Pressable>
+    </Touchable>
   );
 };
 
@@ -94,36 +93,30 @@ export const NumberPanel = ({
           accessibilityRole="header"
           style={[styles.title, {color: theme.panelInk}]}
         >
-          Find Phone Country
+          {displayName}
         </Text>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={strings.aboutApp}
+        <RoundButton
+          icon="info"
+          label={strings.aboutApp}
           onPress={onAbout}
-          style={({pressed}) => [
-            styles.round,
-            pressed && {backgroundColor: theme.panelPressed},
-          ]}
-        >
-          <Icon name="info" color={theme.panelInk} />
-        </Pressable>
+          color={theme.panelInk}
+          pressedColor={theme.panelPressed}
+          style={styles.atEdge}
+        />
       </View>
 
       <View style={[styles.field, {borderColor: theme.panelInk}]}>
-        <Pressable
-          accessibilityRole="button"
+        <Touchable
           accessibilityLabel={strings.countryButton(
             country?.name ?? strings.notSet,
           )}
           onPress={onPickCountry}
-          style={({pressed}) => [
-            styles.country,
-            pressed && {backgroundColor: theme.panelPressed},
-          ]}
+          pressedColor={theme.panelPressed}
+          style={styles.country}
         >
-          <Text style={styles.flag}>{country ? flagOf(country.id) : '🌐'}</Text>
+          <Flag country={country?.id} size={28} />
           <Icon name="chevron_down" color={theme.panelInk} size={16} />
-        </Pressable>
+        </Touchable>
         <TextInput
           ref={ref}
           value={text}
@@ -143,17 +136,14 @@ export const NumberPanel = ({
           style={[styles.input, {color: theme.panelInk, fontSize}]}
         />
         {text !== '' && (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={strings.clearNumber}
+          <RoundButton
+            icon="x"
+            label={strings.clearNumber}
             onPress={onClear}
-            style={({pressed}) => [
-              styles.round,
-              pressed && {backgroundColor: theme.panelPressed},
-            ]}
-          >
-            <Icon name="x" color={theme.panelInk} />
-          </Pressable>
+            color={theme.panelInk}
+            pressedColor={theme.panelPressed}
+            style={styles.atEdge}
+          />
         )}
       </View>
 
@@ -203,10 +193,6 @@ const styles = StyleSheet.create({
     gap: 2,
     borderRadius: 8,
   },
-  flag: {
-    fontSize: 28,
-    color: '#000',
-  },
   input: {
     flex: 1,
     ...latinFonts.bold,
@@ -215,13 +201,8 @@ const styles = StyleSheet.create({
     textAlignVertical: 'center',
     fontVariant: ['tabular-nums'],
   },
-  round: {
-    width: 48,
-    height: 48,
+  atEdge: {
     marginEnd: -12,
-    borderRadius: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   buttons: {
     flexDirection: 'row',

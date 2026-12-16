@@ -124,6 +124,12 @@ const countryNamer = language => {
   });
   return id => (SHORT_NAMES.has(id) ? short : long).of(id);
 };
+const sortedByName = (language, entries, nameOf) => {
+  const {compare} = new Intl.Collator(language);
+  return Object.fromEntries(
+    entries.sort(([, a], [, b]) => compare(nameOf(a), nameOf(b))),
+  );
+};
 const englishName = countryNamer('en');
 const countries = {};
 for (const [tag] of xml.matchAll(/<territory\b[^>]*>/g)) {
@@ -137,7 +143,12 @@ for (const [tag] of xml.matchAll(/<territory\b[^>]*>/g)) {
     };
   }
 }
-writeFileSync(join(out, 'countries.json'), `${JSON.stringify(countries)}\n`);
+writeFileSync(
+  join(out, 'countries.json'),
+  `${JSON.stringify(
+    sortedByName('en', Object.entries(countries), ({name}) => name),
+  )}\n`,
+);
 
 rmSync(join(out, 'names'), {recursive: true, force: true});
 for (const language of LANGUAGES) {
@@ -147,7 +158,11 @@ for (const language of LANGUAGES) {
   writeFileSync(
     join(folder, 'countries.json'),
     `${JSON.stringify(
-      Object.fromEntries(Object.keys(countries).map(id => [id, nameOf(id)])),
+      sortedByName(
+        language,
+        Object.keys(countries).map(id => [id, nameOf(id)]),
+        name => name,
+      ),
     )}\n`,
   );
   const localAreas = Object.entries(readFolder(`geocoding/${language}`))
