@@ -1,6 +1,7 @@
 import React, {useEffect, useEffectEvent} from 'react';
 import {Animated, StyleSheet, Text, useAnimatedValue} from 'react-native';
 
+import {timing} from '../lib/motion';
 import {fonts, radii, useTheme} from '../theme';
 import {Icon} from './Icon';
 
@@ -20,11 +21,7 @@ export const Notice = ({text, bottom, onDone}: Props) => {
 
   useEffect(() => {
     const fade = (toValue: number) =>
-      Animated.timing(shown, {
-        toValue,
-        duration: FADE_MS,
-        useNativeDriver: true,
-      });
+      timing(shown, toValue, {duration: FADE_MS});
     const animation = Animated.sequence([
       fade(1),
       Animated.delay(STAY_MS),

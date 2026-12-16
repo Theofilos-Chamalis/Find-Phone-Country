@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  I18nManager,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import {StyleSheet, Text, useWindowDimensions, View} from 'react-native';
 
 import {displayName} from '../../app.json';
 import {useMinute} from '../hooks/useMinute';
@@ -15,7 +9,7 @@ import type {Lookup} from '../lib/lookup';
 import {LINE_TYPE_NAMES} from '../lib/lineTypeTexts';
 import type {Warning} from '../lib/warnings';
 import {WARNING_TEXTS} from '../lib/warningTexts';
-import {callBackgrounds, fonts, latinFonts, radii} from '../theme';
+import {callBackgrounds, callColors, fonts, latinFonts, radii} from '../theme';
 import {Appear} from './Appear';
 import {Flag} from './Flag';
 import {Icon} from './Icon';
@@ -28,14 +22,10 @@ type Props = {
   onClose?: () => void;
 };
 
-const WHITE = '#FFFFFF';
-const RULE = '#FFFFFF40';
-const PRESSED = '#FFFFFF33';
-const MAP = '#FFFFFF33';
 const MAX_FONT_SCALE = 1.3;
 const MARGINS = 24;
 const MAP_HEIGHT = 150;
-const PIN_FROM_EDGE = 54;
+const PIN_FROM_END = 54;
 const PIN_FROM_TOP = 78;
 
 const BACKGROUNDS: Record<Warning, string> = {
@@ -83,11 +73,8 @@ export const CallerCard = ({result, warning, onClose}: Props) => {
         country={country?.id}
         width={width}
         height={MAP_HEIGHT}
-        focus={{
-          x: I18nManager.isRTL ? PIN_FROM_EDGE : width - PIN_FROM_EDGE,
-          y: PIN_FROM_TOP,
-        }}
-        color={MAP}
+        focus={{end: PIN_FROM_END, top: PIN_FROM_TOP}}
+        color={callColors.map}
       />
       <View style={styles.top}>
         <Text maxFontSizeMultiplier={1} style={styles.app}>
@@ -98,8 +85,8 @@ export const CallerCard = ({result, warning, onClose}: Props) => {
             icon="x"
             label={strings.close}
             onPress={onClose}
-            color={WHITE}
-            pressedColor={PRESSED}
+            color={callColors.ink}
+            pressedColor={callColors.pressed}
             size={36}
             iconSize={20}
             style={styles.close}
@@ -107,7 +94,7 @@ export const CallerCard = ({result, warning, onClose}: Props) => {
         )}
       </View>
       <View style={styles.place}>
-        <Appear kind="pop" order={2}>
+        <Appear kind="pop" delay={90}>
           <Flag country={country?.id} size={40} />
         </Appear>
         <View style={styles.texts}>
@@ -125,8 +112,8 @@ export const CallerCard = ({result, warning, onClose}: Props) => {
       </View>
       {warning && (
         <View style={styles.warning}>
-          <Appear kind="pop" order={6}>
-            <Icon name="triangle_alert" color={WHITE} />
+          <Appear kind="pop" delay={270}>
+            <Icon name="triangle_alert" color={callColors.ink} />
           </Appear>
           <View style={styles.texts}>
             <Text
@@ -165,7 +152,7 @@ const styles = StyleSheet.create({
     ...latinFonts.medium,
     fontSize: 14,
     lineHeight: 20,
-    color: '#FFFFFFE0',
+    color: callColors.faint,
   },
   close: {
     marginEnd: -8,
@@ -176,7 +163,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 14,
     marginTop: 2,
-    paddingEnd: 2 * PIN_FROM_EDGE - 28,
+    paddingEnd: 2 * PIN_FROM_END - 28,
   },
   texts: {
     flex: 1,
@@ -185,13 +172,13 @@ const styles = StyleSheet.create({
     ...fonts.bold,
     fontSize: 27,
     lineHeight: 33,
-    color: WHITE,
+    color: callColors.ink,
   },
   line: {
     ...fonts.medium,
     fontSize: 17,
     lineHeight: 23,
-    color: WHITE,
+    color: callColors.ink,
   },
   warning: {
     flexDirection: 'row',
@@ -199,18 +186,18 @@ const styles = StyleSheet.create({
     marginTop: 14,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderColor: RULE,
+    borderColor: callColors.rule,
   },
   warningTitle: {
     ...fonts.bold,
     fontSize: 18,
     lineHeight: 24,
-    color: WHITE,
+    color: callColors.ink,
   },
   warningBody: {
     ...fonts.medium,
     fontSize: 16,
     lineHeight: 22,
-    color: WHITE,
+    color: callColors.ink,
   },
 });

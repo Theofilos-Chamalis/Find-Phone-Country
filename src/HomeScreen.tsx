@@ -17,8 +17,8 @@ import {AboutSheet} from './components/AboutSheet';
 import {Appear} from './components/Appear';
 import {CallCardSheet} from './components/CallCardSheet';
 import {CallCardTip} from './components/CallCardTip';
-import {ConfirmSheet} from './components/ConfirmSheet';
 import {Card} from './components/Card';
+import {ConfirmSheet} from './components/ConfirmSheet';
 import {CountryHero} from './components/CountryHero';
 import {CountrySheet} from './components/CountrySheet';
 import {HistoryRow} from './components/HistoryRow';
@@ -187,7 +187,7 @@ export const HomeScreen = () => {
                 </Appear>
               )}
               {showTip && (
-                <Appear order={1}>
+                <Appear delay={45}>
                   <CallCardTip
                     onOpen={() => setSheet('callCard')}
                     onHide={callCard.hideTip}

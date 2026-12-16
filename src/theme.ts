@@ -97,6 +97,21 @@ export const callBackgrounds = {
   danger: 'linear-gradient(150deg, #C92A37, #7F0F22)',
 };
 
+export const callColors = {
+  screen: '#23262B',
+  answer: '#1F8A44',
+  ink: '#FFFFFF',
+  faint: '#FFFFFFE0',
+  rule: '#FFFFFF40',
+  pressed: '#FFFFFF33',
+  map: '#FFFFFF33',
+};
+
+export const pinColors = {
+  ring: '#FFFFFF',
+  centre: '#1D5FE0',
+};
+
 type Fonts = Record<'medium' | 'bold', TextStyle>;
 
 export const latinFonts: Fonts = {

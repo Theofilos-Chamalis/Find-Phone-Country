@@ -2,6 +2,7 @@ import React, {useEffect} from 'react';
 import {
   Animated,
   Easing,
+  I18nManager,
   Image,
   StyleSheet,
   useAnimatedValue,
@@ -9,13 +10,15 @@ import {
 } from 'react-native';
 
 import map from '../data/map.json';
-import {repeat, spring, timing} from '../lib/motion';
+import {repeat, timing} from '../lib/motion';
+import {pinColors} from '../theme';
+import {Appear} from './Appear';
 
 type Props = {
   country: string | undefined;
   width: number;
   height: number;
-  focus: {x: number; y: number};
+  focus: {end: number; top: number};
   color: string;
 };
 
@@ -29,20 +32,16 @@ const PULSES = 3;
 const points: Partial<Record<string, number[]>> = map.points;
 
 const Pin = () => {
-  const landed = useAnimatedValue(0);
   const pulse = useAnimatedValue(0);
 
   useEffect(() => {
-    const animation = Animated.parallel([
-      spring(landed, 1, LANDED_AFTER_MS),
-      Animated.sequence([
-        Animated.delay(LANDED_AFTER_MS),
-        repeat(timing(pulse, 1, {duration: PULSE_MS}), PULSES),
-      ]),
+    const animation = Animated.sequence([
+      Animated.delay(LANDED_AFTER_MS),
+      repeat(timing(pulse, 1, {duration: PULSE_MS}), PULSES),
     ]);
     animation.start();
     return () => animation.stop();
-  }, [landed, pulse]);
+  }, [pulse]);
 
   return (
     <>
@@ -65,16 +64,17 @@ const Pin = () => {
           },
         ]}
       />
-      <Animated.View style={[styles.pin, {transform: [{scale: landed}]}]} />
+      <Appear kind="pop" delay={LANDED_AFTER_MS} style={styles.pin} />
     </>
   );
 };
 
 export const WorldMap = ({country, width, height, focus, color}: Props) => {
   const point = country ? points[country] : undefined;
+  const left = I18nManager.isRTL ? focus.end : width - focus.end;
   const wholeScale = width / WORLD_WIDTH;
   const [x, y, scale] = point
-    ? [focus.x - point[0] * WORLD_WIDTH, focus.y - point[1] * WORLD_HEIGHT, 1]
+    ? [left - point[0] * WORLD_WIDTH, focus.top - point[1] * WORLD_HEIGHT, 1]
     : [0, (height - WORLD_HEIGHT * wholeScale) / 2, wholeScale];
   const cameraX = useAnimatedValue(x);
   const cameraY = useAnimatedValue(y);
@@ -120,7 +120,7 @@ export const WorldMap = ({country, width, height, focus, color}: Props) => {
         />
       </Animated.View>
       {point && (
-        <View style={[styles.focus, {left: focus.x, top: focus.y}]}>
+        <View style={[styles.focus, {left, top: focus.top}]}>
           <Pin key={country} />
         </View>
       )}
@@ -161,8 +161,8 @@ const styles = StyleSheet.create({
     height: PIN,
     borderWidth: 4,
     borderRadius: PIN / 2,
-    borderColor: '#FFFFFF',
-    backgroundColor: '#1D5FE0',
+    borderColor: pinColors.ring,
+    backgroundColor: pinColors.centre,
     elevation: 4,
   },
   pulse: {
@@ -173,6 +173,6 @@ const styles = StyleSheet.create({
     height: PULSE,
     borderWidth: 3,
     borderRadius: PULSE / 2,
-    borderColor: '#FFFFFF',
+    borderColor: pinColors.ring,
   },
 });

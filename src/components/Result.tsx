@@ -82,7 +82,7 @@ export const Result = ({result, copied, onCopy, onOpen}: Props) => {
         </Card>
       </Appear>
       {status === 'valid' && (
-        <Appear order={2}>
+        <Appear delay={90}>
           <ResultActions copied={copied} onCopy={onCopy} onOpen={onOpen} />
         </Appear>
       )}

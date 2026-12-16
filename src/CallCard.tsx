@@ -1,10 +1,10 @@
 import React, {useEffect} from 'react';
-import {Animated, StyleSheet, useAnimatedValue} from 'react-native';
+import {StyleSheet} from 'react-native';
 
+import {Appear} from './components/Appear';
 import {CallerCard} from './components/CallerCard';
 import {useHomeCountry} from './hooks/useHomeCountry';
 import {lookup} from './lib/lookup';
-import {spring} from './lib/motion';
 import {callWarningFor} from './lib/warnings';
 import CallCardModule from './native/NativeCallCard';
 
@@ -15,51 +15,23 @@ type Props = {
 
 const CallCard = ({number, isUnverified}: Props) => {
   const [home] = useHomeCountry();
-  const entered = useAnimatedValue(0);
   const result = lookup(number, home);
   const isUnknown = !result;
 
   useEffect(() => {
     if (isUnknown) {
       CallCardModule.hide();
-      return;
     }
-    spring(entered, 1).start();
-  }, [entered, isUnknown]);
+  }, [isUnknown]);
 
   return result ? (
-    <Animated.View
-      style={[
-        styles.space,
-        {
-          opacity: entered.interpolate({
-            inputRange: [0, 0.5],
-            outputRange: [0, 1],
-            extrapolate: 'clamp',
-          }),
-          transform: [
-            {
-              translateY: entered.interpolate({
-                inputRange: [0, 1],
-                outputRange: [-28, 0],
-              }),
-            },
-            {
-              scale: entered.interpolate({
-                inputRange: [0, 1],
-                outputRange: [0.9, 1],
-              }),
-            },
-          ],
-        },
-      ]}
-    >
+    <Appear kind="drop" style={styles.space}>
       <CallerCard
         result={result}
         warning={callWarningFor(result, isUnverified)}
         onClose={() => CallCardModule.hide()}
       />
-    </Animated.View>
+    </Appear>
   ) : null;
 };
 

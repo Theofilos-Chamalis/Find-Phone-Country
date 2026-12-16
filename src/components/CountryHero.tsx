@@ -17,7 +17,7 @@ import {Flag} from './Flag';
 import {WorldMap} from './WorldMap';
 
 const HEIGHT = 178;
-const PIN_FROM_EDGE = 0.24;
+const PIN_FROM_END = 0.24;
 const PIN_FROM_TOP = 50;
 
 const nameOf = ({country, status, callingCode}: Lookup): string =>
@@ -25,9 +25,10 @@ const nameOf = ({country, status, callingCode}: Lookup): string =>
   (status === 'valid' ? strings.international : leftToRight(`+${callingCode}`));
 
 const TimeThere = ({zones}: {zones: string[]}) => {
+  const theme = useTheme();
   const time = localTime(zones, useMinute());
   return time ? (
-    <Text style={styles.time}>
+    <Text style={[styles.time, {color: theme.onHeader}]}>
       {joinDetails(time.text, time.isNight ? strings.nightThere : undefined)}
     </Text>
   ) : null;
@@ -43,10 +44,7 @@ export const CountryHero = ({result}: {result: Lookup | undefined}) => {
         country={country}
         width={width}
         height={HEIGHT}
-        focus={{
-          x: width * (I18nManager.isRTL ? PIN_FROM_EDGE : 1 - PIN_FROM_EDGE),
-          y: PIN_FROM_TOP,
-        }}
+        focus={{end: width * PIN_FROM_END, top: PIN_FROM_TOP}}
         color={theme.map}
       />
       {result && (
@@ -69,7 +67,7 @@ export const CountryHero = ({result}: {result: Lookup | undefined}) => {
               adjustsFontSizeToFit
               minimumFontScale={0.55}
               maxFontSizeMultiplier={1.3}
-              style={styles.country}
+              style={[styles.country, {color: theme.onHeader}]}
             >
               {nameOf(result)}
             </Text>
@@ -116,13 +114,11 @@ const styles = StyleSheet.create({
     ...fonts.bold,
     fontSize: 34,
     lineHeight: 40,
-    color: '#FFFFFF',
   },
   time: {
     ...fonts.medium,
     fontSize: 17,
     lineHeight: 23,
     marginTop: 2,
-    color: '#FFFFFF',
   },
 });

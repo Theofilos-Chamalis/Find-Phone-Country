@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, View} from 'react-native';
 
-import {useTheme} from '../theme';
+import {callColors, useTheme} from '../theme';
 import {Flag} from './Flag';
 
 export const CallSketch = () => {
@@ -82,6 +82,6 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   answer: {
-    backgroundColor: '#1F8A44',
+    backgroundColor: callColors.answer,
   },
 });
