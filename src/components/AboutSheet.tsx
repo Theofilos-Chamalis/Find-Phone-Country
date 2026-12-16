@@ -76,7 +76,11 @@ export const AboutSheet = ({
 
         {callCardStatus !== 'unsupported' && (
           <View style={[styles.links, {borderColor: theme.rule}]}>
-            <Touchable onPress={onCallCard} style={styles.link}>
+            <Touchable
+              pressedScale={1}
+              onPress={onCallCard}
+              style={styles.link}
+            >
               <Text style={[styles.linkLabel, {color: theme.ink}]}>
                 {strings.callCard}
               </Text>
@@ -94,6 +98,7 @@ export const AboutSheet = ({
             <Touchable
               key={url}
               accessibilityRole="link"
+              pressedScale={1}
               onPress={() => Linking.openURL(url).catch(ignoreError)}
               style={styles.link}
             >

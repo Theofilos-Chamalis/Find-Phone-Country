@@ -4,7 +4,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {leftToRight, strings} from '../i18n';
 import {englishName, listCountries} from '../lib/countries';
-import {latinFonts, fonts, useTheme} from '../theme';
+import {latinFonts, fonts, radii, useTheme} from '../theme';
 import {Flag} from './Flag';
 import {Icon} from './Icon';
 import {Sheet} from './Sheet';
@@ -78,6 +78,7 @@ const CountryList = ({
         }
         renderItem={({item}) => (
           <Touchable
+            pressedScale={0.98}
             accessibilityState={{selected: item.id === selected}}
             onPress={() => onSelect(item.id)}
             style={[
@@ -118,7 +119,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginBottom: 8,
     paddingHorizontal: 16,
-    borderRadius: 8,
+    borderRadius: radii.control,
   },
   input: {
     flex: 1,
@@ -136,7 +137,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     paddingHorizontal: 12,
-    borderRadius: 8,
+    borderRadius: radii.control,
   },
   name: {
     flex: 1,

@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "data": "node scripts/build-data.mjs",
     "data:us": "node scripts/build-us-voip.mjs",
+    "data:map": "node scripts/build-map.mjs",
     "build:apk": "cd android && ./gradlew assembleRelease",
     "build:aab": "cd android && ./gradlew bundleRelease"
   },

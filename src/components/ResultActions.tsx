@@ -3,7 +3,8 @@ import {StyleSheet, Text, View} from 'react-native';
 
 import {strings} from '../i18n';
 import type {LinkAction} from '../lib/links';
-import {fonts, useTheme} from '../theme';
+import {fonts, radii, useTheme} from '../theme';
+import {Appear} from './Appear';
 import {Icon, type IconName} from './Icon';
 import {Touchable} from './Touchable';
 
@@ -24,7 +25,11 @@ const ActionButton = ({icon, label, hint, onPress}: ActionButtonProps) => {
   const theme = useTheme();
   return (
     <Touchable accessibilityHint={hint} onPress={onPress} style={styles.action}>
-      <Icon name={icon} color={theme.accent} />
+      <View style={[styles.circle, {backgroundColor: theme.soft}]}>
+        <Appear key={icon} kind="pop">
+          <Icon name={icon} color={theme.accent} />
+        </Appear>
+      </View>
       <Text
         maxFontSizeMultiplier={1.4}
         style={[styles.label, {color: theme.ink}]}
@@ -69,16 +74,22 @@ export const ResultActions = ({copied, onCopy, onOpen}: Props) => {
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    marginTop: 8,
-    marginHorizontal: -8,
+    marginTop: 14,
+    paddingHorizontal: 8,
   },
   action: {
     flex: 1,
-    minHeight: 64,
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: 6,
+    borderRadius: radii.control,
+  },
+  circle: {
+    width: 54,
+    height: 54,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 5,
-    borderRadius: 8,
+    borderRadius: 27,
   },
   label: {
     ...fonts.medium,

@@ -3,6 +3,7 @@ import {
   AccessibilityInfo,
   FlatList,
   Keyboard,
+  LayoutAnimation,
   Linking,
   StatusBar,
   StyleSheet,
@@ -13,9 +14,12 @@ import {
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {AboutSheet} from './components/AboutSheet';
+import {Appear} from './components/Appear';
 import {CallCardSheet} from './components/CallCardSheet';
 import {CallCardTip} from './components/CallCardTip';
 import {ConfirmSheet} from './components/ConfirmSheet';
+import {Card} from './components/Card';
+import {CountryHero} from './components/CountryHero';
 import {CountrySheet} from './components/CountrySheet';
 import {HistoryRow} from './components/HistoryRow';
 import {Notice} from './components/Notice';
@@ -38,6 +42,7 @@ import {fonts, useTheme} from './theme';
 
 const REMEMBER_AFTER = 1500;
 const COPIED_MS = 2000;
+const OVERLAP = 28;
 
 export const HomeScreen = () => {
   const theme = useTheme();
@@ -54,6 +59,10 @@ export const HomeScreen = () => {
   const [notice, setNotice] = useState<{text: string; at: number}>();
   const [copied, setCopied] = useState<string>();
   const result = lookup(text, home);
+  const showHint = !result && entries?.length === 0;
+  const showTip = !result && entries !== undefined && callCard.showTip;
+  const lastIndex = (entries?.length ?? 0) - 1;
+  const hasCard = result !== undefined || showHint || showTip;
 
   const show = (number: string) => {
     Keyboard.dismiss();
@@ -112,6 +121,11 @@ export const HomeScreen = () => {
     }
   };
 
+  const remove = (number: string) => {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    forget(number);
+  };
+
   const changeCountry = (id: string) => {
     chooseHome(id);
     setText(text.startsWith('+') ? '' : formatTyped(text, id));
@@ -141,30 +155,46 @@ export const HomeScreen = () => {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         contentContainerStyle={{paddingBottom: insets.bottom + 16}}
-        renderItem={({item}) => (
-          <HistoryRow entry={item} onOpen={show} onRemove={forget} />
+        renderItem={({item, index}) => (
+          <HistoryRow
+            entry={item}
+            isFirst={index === 0}
+            isLast={index === lastIndex}
+            onOpen={show}
+            onRemove={remove}
+          />
         )}
         ListHeaderComponent={
           <>
-            {result && (
-              <Result
-                result={result}
-                copied={copied === result.e164}
-                onCopy={() => copy(result)}
-                onOpen={action => open(action, result)}
-              />
-            )}
-            {!result && entries?.length === 0 && (
-              <Text style={[styles.hint, {color: theme.muted}]}>
-                {strings.hint}
-              </Text>
-            )}
-            {!result && callCard.showTip && (
-              <CallCardTip
-                onOpen={() => setSheet('callCard')}
-                onHide={callCard.hideTip}
-              />
-            )}
+            <CountryHero result={result} />
+            <View style={[styles.cards, hasCard && styles.overHero]}>
+              {result && (
+                <Result
+                  key={`${result.country?.id} ${result.status}`}
+                  result={result}
+                  copied={copied === result.e164}
+                  onCopy={() => copy(result)}
+                  onOpen={action => open(action, result)}
+                />
+              )}
+              {showHint && (
+                <Appear>
+                  <Card>
+                    <Text style={[styles.hint, {color: theme.ink}]}>
+                      {strings.hint}
+                    </Text>
+                  </Card>
+                </Appear>
+              )}
+              {showTip && (
+                <Appear order={1}>
+                  <CallCardTip
+                    onOpen={() => setSheet('callCard')}
+                    onHide={callCard.hideTip}
+                  />
+                </Appear>
+              )}
+            </View>
             {!!entries?.length && (
               <RecentHeader onClear={() => setSheet('clear')} />
             )}
@@ -213,9 +243,16 @@ const styles = StyleSheet.create({
   page: {
     flex: 1,
   },
+  cards: {
+    gap: 12,
+    paddingHorizontal: 12,
+  },
+  overHero: {
+    marginTop: -OVERLAP,
+  },
   hint: {
-    padding: 16,
-    paddingTop: 20,
+    paddingHorizontal: 20,
+    paddingVertical: 18,
     ...fonts.medium,
     fontSize: 19,
     lineHeight: 27,

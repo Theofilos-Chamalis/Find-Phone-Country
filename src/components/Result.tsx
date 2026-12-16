@@ -1,15 +1,14 @@
 import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
-import {useMinute} from '../hooks/useMinute';
 import {leftToRight, strings} from '../i18n';
 import {LINE_TYPE_NAMES, lineTypeNote} from '../lib/lineTypeTexts';
 import type {LinkAction} from '../lib/links';
-import {localTime} from '../lib/localTime';
 import type {Lookup, LookupStatus} from '../lib/lookup';
 import {warningFor} from '../lib/warnings';
 import {fonts, useTheme} from '../theme';
-import {Flag} from './Flag';
+import {Appear} from './Appear';
+import {Card} from './Card';
 import {Listing} from './Listing';
 import {NumberParts} from './NumberParts';
 import {ResultActions} from './ResultActions';
@@ -28,104 +27,82 @@ const STATUS: Record<Exclude<LookupStatus, 'valid'>, string> = {
   invalid: strings.invalid,
 };
 
-const TimeListing = ({zones}: {zones: string[]}) => {
-  const time = localTime(zones, useMinute());
-  return time ? (
-    <Listing
-      label={strings.localTime}
-      value={time.text}
-      note={time.isNight ? strings.nightThere : undefined}
-    />
-  ) : null;
+const Details = ({result}: {result: Lookup}) => {
+  const theme = useTheme();
+  const {country, area, carrier, lineType, segments} = result;
+  const warning = warningFor(result);
+  return (
+    <>
+      <NumberParts segments={segments} />
+      {warning && <WarningNote warning={warning} />}
+      <View style={[styles.listings, {borderColor: theme.rule}]}>
+        {area && <Listing label={strings.area} value={area} />}
+        {lineType && (
+          <Listing
+            label={strings.type}
+            value={LINE_TYPE_NAMES[lineType]}
+            note={lineTypeNote(result)}
+          />
+        )}
+        {carrier && (
+          <Listing
+            label={strings.carrier}
+            value={carrier}
+            note={country?.portable ? strings.mayHaveSwitched : undefined}
+          />
+        )}
+        <Listing
+          label={strings.dialledLocally}
+          value={leftToRight(result.national)}
+        />
+      </View>
+    </>
+  );
 };
 
 export const Result = ({result, copied, onCopy, onOpen}: Props) => {
   const theme = useTheme();
-  const {status, country, area, carrier, lineType, timeZones, segments} =
-    result;
-  const warning = warningFor(result);
+  const {status} = result;
   return (
-    <View style={styles.container}>
-      <View style={styles.heading} accessibilityLiveRegion="polite">
-        <Flag country={country?.id} size={38} />
-        <Text
-          accessibilityRole="header"
-          style={[styles.country, {color: theme.ink}]}
-        >
-          {country?.name ??
-            (status === 'valid'
-              ? strings.international
-              : leftToRight(`+${result.callingCode}`))}
-        </Text>
-      </View>
-
-      {status !== 'valid' ? (
-        <Text
-          style={[
-            styles.status,
-            {color: status === 'incomplete' ? theme.muted : theme.error},
-          ]}
-        >
-          {STATUS[status]}
-        </Text>
-      ) : (
-        <>
-          <NumberParts segments={segments} />
-          {warning && <WarningNote warning={warning} />}
-          <View style={[styles.listings, {borderColor: theme.rule}]}>
-            {area && <Listing label={strings.area} value={area} />}
-            {lineType && (
-              <Listing
-                label={strings.type}
-                value={LINE_TYPE_NAMES[lineType]}
-                note={lineTypeNote(result)}
-              />
-            )}
-            {carrier && (
-              <Listing
-                label={strings.carrier}
-                value={carrier}
-                note={country?.portable ? strings.mayHaveSwitched : undefined}
-              />
-            )}
-            <TimeListing zones={timeZones} />
-            <Listing
-              label={strings.dialledLocally}
-              value={leftToRight(result.national)}
-            />
-          </View>
+    <View>
+      <Appear>
+        <Card style={styles.card}>
+          {status === 'valid' ? (
+            <Details result={result} />
+          ) : (
+            <Text
+              style={[
+                styles.status,
+                {color: status === 'incomplete' ? theme.muted : theme.error},
+              ]}
+            >
+              {STATUS[status]}
+            </Text>
+          )}
+        </Card>
+      </Appear>
+      {status === 'valid' && (
+        <Appear order={2}>
           <ResultActions copied={copied} onCopy={onCopy} onOpen={onOpen} />
-        </>
+        </Appear>
       )}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
+  card: {
+    paddingHorizontal: 18,
+    paddingTop: 16,
+    paddingBottom: 6,
+  },
   listings: {
-    borderBottomWidth: 1,
-    marginTop: 4,
-  },
-  container: {
-    paddingHorizontal: 16,
-    paddingTop: 18,
-    paddingBottom: 12,
-  },
-  heading: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  country: {
-    flex: 1,
-    ...fonts.bold,
-    fontSize: 32,
-    lineHeight: 38,
+    borderTopWidth: 1,
   },
   status: {
     ...fonts.medium,
     fontSize: 18,
     lineHeight: 25,
-    marginTop: 10,
+    paddingBottom: 10,
   },
 });

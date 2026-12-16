@@ -15,7 +15,8 @@ import {
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {strings} from '../i18n';
-import {fonts, useTheme} from '../theme';
+import {timing} from '../lib/motion';
+import {fonts, radii, useTheme} from '../theme';
 import {RoundButton} from './RoundButton';
 
 type Props = {
@@ -26,7 +27,7 @@ type Props = {
   children: ReactNode;
 };
 
-const OPEN_MS = 280;
+const OPEN_MS = 320;
 const CLOSE_MS = 200;
 const CLOSE_DISTANCE = 96;
 const CLOSE_SPEED = 0.8;
@@ -51,11 +52,9 @@ export const Sheet = ({title, visible, onClose, fill, children}: Props) => {
     if (visible) {
       drag.setValue(0);
     }
-    const animation = Animated.timing(open, {
-      toValue: visible ? 1 : 0,
+    const animation = timing(open, visible ? 1 : 0, {
       duration: visible ? OPEN_MS : CLOSE_MS,
       easing: visible ? Easing.out(Easing.cubic) : Easing.in(Easing.cubic),
-      useNativeDriver: true,
     });
     animation.start(({finished}) => {
       if (finished && !visible) {
@@ -159,8 +158,8 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 600,
     marginHorizontal: 'auto',
-    borderTopLeftRadius: 14,
-    borderTopRightRadius: 14,
+    borderTopLeftRadius: radii.sheet,
+    borderTopRightRadius: radii.sheet,
     overflow: 'hidden',
   },
   handle: {

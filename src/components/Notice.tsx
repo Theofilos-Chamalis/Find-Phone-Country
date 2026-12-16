@@ -1,7 +1,7 @@
 import React, {useEffect, useEffectEvent} from 'react';
 import {Animated, StyleSheet, Text, useAnimatedValue} from 'react-native';
 
-import {fonts, useTheme} from '../theme';
+import {fonts, radii, useTheme} from '../theme';
 import {Icon} from './Icon';
 
 type Props = {
@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingHorizontal: 16,
     paddingVertical: 14,
-    borderRadius: 8,
+    borderRadius: radii.control,
   },
   text: {
     flexShrink: 1,

@@ -1,9 +1,10 @@
 import React, {useEffect} from 'react';
-import {Animated, Easing, StyleSheet, useAnimatedValue} from 'react-native';
+import {Animated, StyleSheet, useAnimatedValue} from 'react-native';
 
 import {CallerCard} from './components/CallerCard';
 import {useHomeCountry} from './hooks/useHomeCountry';
 import {lookup} from './lib/lookup';
+import {spring} from './lib/motion';
 import {callWarningFor} from './lib/warnings';
 import CallCardModule from './native/NativeCallCard';
 
@@ -11,8 +12,6 @@ type Props = {
   number: string;
   isUnverified: boolean;
 };
-
-const ENTER_MS = 260;
 
 const CallCard = ({number, isUnverified}: Props) => {
   const [home] = useHomeCountry();
@@ -25,12 +24,7 @@ const CallCard = ({number, isUnverified}: Props) => {
       CallCardModule.hide();
       return;
     }
-    Animated.timing(entered, {
-      toValue: 1,
-      duration: ENTER_MS,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: true,
-    }).start();
+    spring(entered, 1).start();
   }, [entered, isUnknown]);
 
   return result ? (
@@ -38,12 +32,22 @@ const CallCard = ({number, isUnverified}: Props) => {
       style={[
         styles.space,
         {
-          opacity: entered,
+          opacity: entered.interpolate({
+            inputRange: [0, 0.5],
+            outputRange: [0, 1],
+            extrapolate: 'clamp',
+          }),
           transform: [
+            {
+              translateY: entered.interpolate({
+                inputRange: [0, 1],
+                outputRange: [-28, 0],
+              }),
+            },
             {
               scale: entered.interpolate({
                 inputRange: [0, 1],
-                outputRange: [0.92, 1],
+                outputRange: [0.9, 1],
               }),
             },
           ],

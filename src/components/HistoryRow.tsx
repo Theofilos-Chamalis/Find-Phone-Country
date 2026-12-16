@@ -5,27 +5,43 @@ import {joinDetails, joinPlaces, leftToRight, strings} from '../i18n';
 import type {HistoryEntry} from '../lib/history';
 import {whenSeen} from '../lib/localTime';
 import {lookup} from '../lib/lookup';
-import {latinFonts, fonts, useTheme} from '../theme';
+import {latinFonts, fonts, radii, useTheme} from '../theme';
 import {Flag} from './Flag';
 import {RoundButton} from './RoundButton';
 import {Touchable} from './Touchable';
 
 type Props = {
   entry: HistoryEntry;
+  isFirst: boolean;
+  isLast: boolean;
   onOpen: (number: string) => void;
   onRemove: (number: string) => void;
 };
 
 const MAX_FONT_SCALE = 1.15;
 
-export const HistoryRow = ({entry, onOpen, onRemove}: Props) => {
+export const HistoryRow = ({
+  entry,
+  isFirst,
+  isLast,
+  onOpen,
+  onRemove,
+}: Props) => {
   const theme = useTheme();
   const result = lookup(entry.number, undefined);
   const place = joinPlaces(result?.area, result?.country?.name);
   return (
-    <View style={styles.row}>
+    <View
+      style={[
+        styles.row,
+        {backgroundColor: theme.card},
+        isFirst && styles.first,
+        isLast && styles.last,
+      ]}
+    >
       <Touchable
         accessibilityHint={strings.showsDetails}
+        pressedScale={0.98}
         onPress={() => onOpen(entry.number)}
         style={styles.main}
       >
@@ -67,6 +83,17 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
+    marginHorizontal: 12,
+    marginBottom: 2,
+    borderRadius: 4,
+  },
+  first: {
+    borderTopLeftRadius: radii.card,
+    borderTopRightRadius: radii.card,
+  },
+  last: {
+    borderBottomLeftRadius: radii.card,
+    borderBottomRightRadius: radii.card,
   },
   main: {
     flex: 1,
@@ -75,7 +102,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     paddingStart: 16,
-    paddingVertical: 8,
+    paddingVertical: 10,
+    borderRadius: radii.card,
   },
   texts: {
     flex: 1,

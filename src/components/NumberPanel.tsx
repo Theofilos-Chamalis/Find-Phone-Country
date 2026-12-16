@@ -13,7 +13,8 @@ import {displayName} from '../../app.json';
 import {strings} from '../i18n';
 import type {Country} from '../lib/countries';
 import PhoneTools from '../native/NativePhoneTools';
-import {latinFonts, fonts, useTheme} from '../theme';
+import {latinFonts, fonts, radii, useTheme} from '../theme';
+import {Appear} from './Appear';
 import {Flag} from './Flag';
 import {Icon, type IconName} from './Icon';
 import {RoundButton} from './RoundButton';
@@ -60,7 +61,7 @@ const PanelButton = ({icon, label, onPress}: PanelButtonProps) => {
     <Touchable
       onPress={onPress}
       pressedColor={theme.headerPressed}
-      style={styles.button}
+      style={[styles.button, {backgroundColor: theme.headerButton}]}
     >
       <Icon name={icon} color={theme.onHeader} size={20} />
       <Text style={[styles.buttonLabel, {color: theme.onHeader}]}>{label}</Text>
@@ -72,13 +73,15 @@ const ThemeButton = () => {
   const theme = useTheme();
   const isDark = useColorScheme() === 'dark';
   return (
-    <RoundButton
-      icon={isDark ? 'sun' : 'moon'}
-      label={isDark ? strings.toLight : strings.toDark}
-      onPress={() => PhoneTools.setDarkMode(!isDark)}
-      color={theme.onHeader}
-      pressedColor={theme.headerPressed}
-    />
+    <Appear key={String(isDark)} kind="pop">
+      <RoundButton
+        icon={isDark ? 'sun' : 'moon'}
+        label={isDark ? strings.toLight : strings.toDark}
+        onPress={() => PhoneTools.setDarkMode(!isDark)}
+        color={theme.onHeader}
+        pressedColor={theme.headerPressed}
+      />
+    </Appear>
   );
 };
 
@@ -101,7 +104,7 @@ export const NumberPanel = ({
     <View
       style={[
         styles.panel,
-        {backgroundColor: theme.header, paddingTop: top + 8},
+        {backgroundImage: theme.header, paddingTop: top + 8},
       ]}
     >
       <View style={styles.titleRow}>
@@ -131,7 +134,9 @@ export const NumberPanel = ({
           pressedColor={theme.fieldPressed}
           style={styles.country}
         >
-          <Flag country={country?.id} size={28} />
+          <Appear key={country?.id} kind="pop">
+            <Flag country={country?.id} size={28} />
+          </Appear>
           <Icon name="chevron_down" color={theme.fieldInk} size={16} />
         </Touchable>
         <TextInput
@@ -153,13 +158,15 @@ export const NumberPanel = ({
           style={[styles.input, {color: theme.fieldInk, fontSize}]}
         />
         {text !== '' && (
-          <RoundButton
-            icon="x"
-            label={strings.clearNumber}
-            onPress={onClear}
-            color={theme.fieldInk}
-            pressedColor={theme.fieldPressed}
-          />
+          <Appear kind="pop">
+            <RoundButton
+              icon="x"
+              label={strings.clearNumber}
+              onPress={onClear}
+              color={theme.fieldInk}
+              pressedColor={theme.fieldPressed}
+            />
+          </Appear>
         )}
       </View>
 
@@ -169,7 +176,6 @@ export const NumberPanel = ({
           label={strings.paste}
           onPress={onPaste}
         />
-        <View style={[styles.divider, {backgroundColor: theme.headerRule}]} />
         <PanelButton
           icon="contact_round"
           label={strings.contacts}
@@ -183,7 +189,7 @@ export const NumberPanel = ({
 const styles = StyleSheet.create({
   panel: {
     paddingHorizontal: 16,
-    paddingBottom: 6,
+    paddingBottom: 10,
   },
   titleRow: {
     flexDirection: 'row',
@@ -198,11 +204,11 @@ const styles = StyleSheet.create({
     direction: 'ltr',
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 62,
+    minHeight: 64,
     marginTop: 4,
     paddingStart: 14,
     paddingEnd: 6,
-    borderRadius: 10,
+    borderRadius: radii.control + 2,
   },
   country: {
     flexDirection: 'row',
@@ -211,7 +217,7 @@ const styles = StyleSheet.create({
     paddingEnd: 6,
     marginEnd: 6,
     gap: 2,
-    borderRadius: 8,
+    borderRadius: radii.control,
   },
   input: {
     flex: 1,
@@ -226,12 +232,8 @@ const styles = StyleSheet.create({
   },
   buttons: {
     flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 6,
-  },
-  divider: {
-    width: 1,
-    height: 20,
+    gap: 10,
+    marginTop: 10,
   },
   button: {
     flex: 1,
@@ -240,7 +242,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    borderRadius: 8,
+    borderRadius: radii.control,
   },
   buttonLabel: {
     ...fonts.bold,

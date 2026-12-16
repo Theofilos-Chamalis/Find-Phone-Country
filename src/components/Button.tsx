@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, Text} from 'react-native';
 
-import {fonts, useTheme} from '../theme';
+import {fonts, radii, useTheme} from '../theme';
 import {Touchable} from './Touchable';
 
 type Kind = 'primary' | 'plain' | 'danger';
@@ -34,8 +34,8 @@ const styles = StyleSheet.create({
   button: {
     flexGrow: 1,
     flexBasis: 0,
-    minHeight: 50,
-    borderRadius: 8,
+    minHeight: 54,
+    borderRadius: radii.control,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 12,

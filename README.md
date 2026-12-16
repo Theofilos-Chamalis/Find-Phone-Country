@@ -44,6 +44,8 @@ The card is off until you turn it on. Android allows one caller ID app at a time
 
 ## Look and languages
 
+The map at the top travels to the country behind the number and drops a pin on it. Movement follows the phone's setting for removing animations.
+
 The app starts in light mode, and the moon button switches to dark.
 
 The app speaks English, Arabic, French, German, Hindi, Indonesian, Portuguese, Russian, Spanish and Turkish. It follows the language of the phone, and on Android 13 or newer you can pick another one in the app’s system settings.
@@ -63,6 +65,7 @@ Version 5 is built with React Native 0.89 and TypeScript.
 | Number parsing and validation             | [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js)                                                                                                  |
 | Areas, carriers and time zones            | Google's [libphonenumber](https://github.com/google/libphonenumber) data, packed by [`scripts/build-data.mjs`](scripts/build-data.mjs)                                    |
 | US numbers held by VoIP companies         | Public [NANPA](https://nanpa.com/reports/thousands-block-reports/region) block records, packed by [`scripts/build-us-voip.mjs`](scripts/build-us-voip.mjs)                |
+| The world map                             | Public domain [Natural Earth](https://www.naturalearthdata.com) shapes, drawn by [`scripts/build-map.mjs`](scripts/build-map.mjs)                                         |
 | Lookup                                    | [`src/lib`](src/lib): a binary search over packed text. Only the country you look up is loaded                                                                            |
 | Warnings                                  | [`src/lib/warnings.ts`](src/lib/warnings.ts), with the sales prefixes in [`salesPrefixes.ts`](src/lib/salesPrefixes.ts)                                                   |
 | The card for incoming calls               | [`callcard`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/callcard) in Kotlin shows [`src/CallCard.tsx`](src/CallCard.tsx) in a window over the call |
@@ -101,11 +104,17 @@ For US numbers, download the augmented file with all thousands-blocks from [NANP
 npm run data:us -- ThousandsBlockAssignment_All_Augmented.txt
 ```
 
+The map rarely needs an update. To redraw it, put `ne_50m_land`, `ne_10m_admin_0_countries` and `ne_50m_admin_0_map_subunits` from [Natural Earth's GeoJSON files](https://github.com/nvkelso/natural-earth-vector/tree/master/geojson) in one folder and run:
+
+```bash
+npm run data:map -- <folder>
+```
+
 The current data is from libphonenumber 9.0.45 and NANPA's file of 16 December 2026. Neither knows when a number moves to another company, so the type of a US number is a good guess, not a fact.
 
 ## Credits
 
-Phone data © Google, Apache 2.0. US block records from NANPA. Icons by [Lucide](https://lucide.dev), ISC. Typeface: IBM Plex Sans Condensed, SIL Open Font License.
+Phone data © Google, Apache 2.0. US block records from NANPA. Map made with Natural Earth. Icons by [Lucide](https://lucide.dev), ISC. Typeface: IBM Plex Sans Condensed, SIL Open Font License.
 
 ## Licence
 

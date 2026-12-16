@@ -5,7 +5,7 @@ import type {CallCardStatus} from '../hooks/useCallCard';
 import {leftToRight, strings} from '../i18n';
 import {lookup} from '../lib/lookup';
 import CallCard from '../native/NativeCallCard';
-import {fonts, latinFonts, useTheme} from '../theme';
+import {fonts, latinFonts, radii, useTheme} from '../theme';
 import {Button} from './Button';
 import {CallerCard} from './CallerCard';
 import {Facts, type Fact} from './Facts';
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     gap: 12,
     padding: 14,
     paddingTop: 16,
-    borderRadius: 14,
+    borderRadius: radii.card,
     backgroundColor: '#23262B',
   },
   number: {

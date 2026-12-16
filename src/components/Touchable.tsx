@@ -1,27 +1,49 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {
+  Animated,
   Pressable,
+  useAnimatedValue,
   type PressableProps,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
 
+import {spring} from '../lib/motion';
 import {useTheme} from '../theme';
 
-type Props = Omit<PressableProps, 'style'> & {
+type Props = Omit<PressableProps, 'style' | 'onPressIn' | 'onPressOut'> & {
   pressedColor?: string;
+  pressedScale?: number;
   style?: StyleProp<ViewStyle>;
 };
 
-export const Touchable = ({pressedColor, style, ...props}: Props) => {
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+export const Touchable = ({
+  pressedColor,
+  pressedScale = 0.95,
+  style,
+  ...props
+}: Props) => {
   const theme = useTheme();
+  const scale = useAnimatedValue(1);
+  const [isPressed, setIsPressed] = useState(false);
+
+  const press = (pressed: boolean) => {
+    setIsPressed(pressed);
+    spring(scale, pressed ? pressedScale : 1).start();
+  };
+
   return (
-    <Pressable
+    <AnimatedPressable
       accessibilityRole="button"
       {...props}
-      style={({pressed}) => [
+      onPressIn={() => press(true)}
+      onPressOut={() => press(false)}
+      style={[
         style,
-        pressed && {backgroundColor: pressedColor ?? theme.pressed},
+        isPressed && {backgroundColor: pressedColor ?? theme.pressed},
+        {transform: [{scale}]},
       ]}
     />
   );

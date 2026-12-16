@@ -1,7 +1,8 @@
-import React from 'react';
-import {StyleSheet, Text, View} from 'react-native';
+import React, {useEffect} from 'react';
+import {Animated, StyleSheet, Text, useAnimatedValue, View} from 'react-native';
 
 import {strings} from '../i18n';
+import {timing} from '../lib/motion';
 import type {Segment} from '../lib/segments';
 import {latinFonts, fonts, useTheme} from '../theme';
 
@@ -10,6 +11,32 @@ const LABELS: Record<Segment['kind'], string> = {
   area: strings.partArea,
   carrier: strings.partCarrier,
   line: strings.partLine,
+};
+
+const GROW_MS = 420;
+const FIRST_AFTER_MS = 180;
+const STEP_MS = 110;
+
+const Underline = ({color, order}: {color: string; order: number}) => {
+  const grown = useAnimatedValue(0);
+
+  useEffect(() => {
+    const animation = timing(grown, 1, {
+      duration: GROW_MS,
+      delay: FIRST_AFTER_MS + order * STEP_MS,
+    });
+    animation.start();
+    return () => animation.stop();
+  }, [grown, order]);
+
+  return (
+    <Animated.View
+      style={[
+        styles.underline,
+        {backgroundColor: color, transform: [{scaleX: grown}]},
+      ]}
+    />
+  );
 };
 
 export const NumberParts = ({segments}: {segments: Segment[]}) => {
@@ -22,7 +49,7 @@ export const NumberParts = ({segments}: {segments: Segment[]}) => {
         .join(', ')}
       style={styles.row}
     >
-      {segments.map(({kind, text}) => {
+      {segments.map(({kind, text}, order) => {
         const color =
           kind === 'country'
             ? theme.ink
@@ -33,10 +60,11 @@ export const NumberParts = ({segments}: {segments: Segment[]}) => {
           <View key={kind}>
             <Text
               maxFontSizeMultiplier={1.3}
-              style={[styles.digits, {color: theme.ink, borderColor: color}]}
+              style={[styles.digits, {color: theme.ink}]}
             >
               {text}
             </Text>
+            <Underline color={color} order={order} />
             <Text style={[styles.label, {color: theme.muted}]}>
               {LABELS[kind]}
             </Text>
@@ -53,16 +81,19 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     direction: 'ltr',
     gap: 8,
-    marginTop: 14,
-    marginBottom: 8,
+    marginBottom: 10,
   },
   digits: {
     minWidth: 48,
     ...latinFonts.bold,
     fontSize: 26,
     lineHeight: 34,
-    borderBottomWidth: 4,
     fontVariant: ['tabular-nums'],
+  },
+  underline: {
+    height: 4,
+    borderRadius: 2,
+    transformOrigin: 'left',
   },
   label: {
     ...fonts.medium,
