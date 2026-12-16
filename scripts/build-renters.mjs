@@ -109,11 +109,20 @@ const readGreece = () =>
       holder: company?.distinctiveTitle || company?.name || '',
     }));
 
+const readUnitedKingdom = () =>
+  readTable(read(/^s1\.csv$/i, 'latin1'))
+    .filter(row => row['Block Status'] === 'Allocated')
+    .map(row => ({
+      prefixes: [nationalDigits(row['NMS Number Block: Number Block'])],
+      holder: row['CP Name'],
+    }));
+
 const REGISTERS = {
   30: readGreece,
   31: readNetherlands,
   33: readFrance,
   34: readSpain,
+  44: readUnitedKingdom,
   49: readGermany,
 };
 

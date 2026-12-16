@@ -32,11 +32,17 @@ test.each([
   ['+31853210123', 'Twilio'],
   ['+33189623456', 'Onoff'],
   ['+33187651234', 'DIDWW'],
+  ['+441135191234', 'Twilio'],
+  ['+441133471234', 'TTNC'],
 ])('recognises that %s was rented out by %s', (number, carrier) => {
   expect(lookup(number, undefined)).toMatchObject({
     lineType: 'VIRTUAL',
     carrier,
   });
+});
+
+test('keeps British landlines of ordinary providers as landlines', () => {
+  expect(typeOf('+441132001234')).toBe('FIXED_LINE');
 });
 
 test('keeps toll-free and premium types of rented numbers', () => {

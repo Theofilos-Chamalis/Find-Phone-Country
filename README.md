@@ -17,7 +17,7 @@ Who called? Type or paste a phone number and see where it is from, instantly and
 - **Country and area**, such as Thessaloniki, Greece
 - **Type**: mobile, landline, toll-free, premium rate and more
 - **VoIP or calling app numbers**, in the US, Canada and the countries that keep them in their own range
-- **Virtual or burner numbers**, when the number was given to a company that rents numbers out. Covers mobiles in many countries, and landlines in France, Germany, Greece, the Netherlands and Spain
+- **Virtual or burner numbers**, when the number was given to a company that rents numbers out. Covers mobiles in many countries, and landlines in France, Germany, Greece, the Netherlands, Spain and the United Kingdom
 - **India's reserved series**: 140 for promotional calls, 1600 for banks and government services
 - **Carrier** the number was first given to, for mobiles and rented numbers
 - **Local time** there, so you know before you call back
@@ -69,7 +69,7 @@ Version 5 is built with React Native 0.89 and TypeScript.
 | Number parsing and validation                  | [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js)                                                                                                                                   |
 | Areas, carriers and time zones                 | Google's [libphonenumber](https://github.com/google/libphonenumber) data, packed by [`scripts/build-data.mjs`](scripts/build-data.mjs)                                                                     |
 | US and Canadian numbers held by VoIP companies | Public [NANPA](https://nanpa.com/reports/thousands-block-reports/region) and [CNAC](https://www.cnac.ca/co_codes/co_code_status.htm) records, packed by [`scripts/build-voip.mjs`](scripts/build-voip.mjs) |
-| European numbers held by rental companies      | The public registers of five regulators, packed by [`scripts/build-renters.mjs`](scripts/build-renters.mjs). The companies are in [`numberRenters.json`](src/lib/numberRenters.json)                       |
+| European numbers held by rental companies      | The public registers of six regulators, packed by [`scripts/build-renters.mjs`](scripts/build-renters.mjs). The companies are in [`numberRenters.json`](src/lib/numberRenters.json)                        |
 | The world map                                  | Public domain [Natural Earth](https://www.naturalearthdata.com) shapes, drawn by [`scripts/build-map.mjs`](scripts/build-map.mjs)                                                                          |
 | Lookup                                         | [`src/lib`](src/lib): a binary search over packed text. Only the country you look up is loaded                                                                                                             |
 | Warnings                                       | [`src/lib/warnings.ts`](src/lib/warnings.ts), with the sales prefixes in [`salesPrefixes.ts`](src/lib/salesPrefixes.ts)                                                                                    |
@@ -111,13 +111,14 @@ npm run data:voip -- ThousandsBlockAssignment_All_Augmented.txt COCodeStatus_ALL
 
 For rented numbers in Europe, put these files in one folder:
 
-| Country     | Regulator | File                                                                                                                                                                |
-| :---------- | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| France      | Arcep     | [`MAJNUM.csv`](https://www.data.gouv.fr/datasets/ressources-en-numerotation-telephonique)                                                                           |
-| Germany     | BNetzA    | `NVONB.*.csv` from the [directory of number blocks](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/ONRufnr/Verzeichnisse/start.html) |
-| Greece      | EETT      | `greece.json`, see below                                                                                                                                            |
-| Netherlands | ACM       | `nummers.csv` from the [number register](https://www.acm.nl/nl/telefoonnummers-zoeken)                                                                              |
-| Spain       | CNMC      | `geograficos.txt` and `moviles.txt` from [`bd-num.zip`](https://numeracionyoperadores.cnmc.es/bd-num.zip)                                                           |
+| Country        | Regulator | File                                                                                                                                                                |
+| :------------- | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| France         | Arcep     | [`MAJNUM.csv`](https://www.data.gouv.fr/datasets/ressources-en-numerotation-telephonique)                                                                           |
+| Germany        | BNetzA    | `NVONB.*.csv` from the [directory of number blocks](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/ONRufnr/Verzeichnisse/start.html) |
+| Greece         | EETT      | `greece.json`, see below                                                                                                                                            |
+| Netherlands    | ACM       | `nummers.csv` from the [number register](https://www.acm.nl/nl/telefoonnummers-zoeken)                                                                              |
+| Spain          | CNMC      | `geograficos.txt` and `moviles.txt` from [`bd-num.zip`](https://numeracionyoperadores.cnmc.es/bd-num.zip)                                                           |
+| United Kingdom | Ofcom     | `s1.csv`, the 01 and 02 numbers from the [numbering data](https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering-data)                               |
 
 ```bash
 curl 'https://eregistry.eett.gr/api/v2/blocks?page=[1-150]' > <folder>/greece.json
@@ -134,7 +135,7 @@ The current data is from libphonenumber 9.0.45 and the registers as of 16 Decemb
 
 ## Credits
 
-Phone data © Google, Apache 2.0. US and Canadian records from NANPA and CNAC. European records from Arcep (Licence Ouverte), BNetzA, EETT, ACM and CNMC. Map made with Natural Earth. Icons by [Lucide](https://lucide.dev), ISC. Typeface: IBM Plex Sans Condensed, SIL Open Font License.
+Phone data © Google, Apache 2.0. US and Canadian records from NANPA and CNAC. European records from Arcep (Licence Ouverte), BNetzA, EETT, ACM, CNMC and Ofcom. Map made with Natural Earth. Icons by [Lucide](https://lucide.dev), ISC. Typeface: IBM Plex Sans Condensed, SIL Open Font License.
 
 ## Licence
 
