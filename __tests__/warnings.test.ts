@@ -61,7 +61,13 @@ test('puts a failed network check first', () => {
   expect(calling('+302310123456', {isUnverified: true})).toBe('unverified');
 });
 
-test('names the country of sales numbers Google does not list', () => {
-  expect(lookup('+390844123456', undefined)?.country?.name).toBe('Italy');
+test('treats sales numbers Google does not list as real', () => {
+  const result = lookup('+390844123456', undefined);
+  expect(result?.status).toBe('valid');
+  expect(result?.country?.name).toBe('Italy');
+  expect(result?.timeZones).toContain('Europe/Rome');
+});
+
+test('names no country when a shared code does not tell', () => {
   expect(lookup('+15550100123', undefined)?.country).toBeUndefined();
 });

@@ -11,6 +11,7 @@ import {getCountry, mainCountryOf, type Country} from './countries';
 import {cleanNumber} from './number';
 import {findArea, findTimeZones} from './places';
 import {findPrefix} from './prefixes';
+import {isSalesNumber} from './salesPrefixes';
 import {splitNumber, type Segment} from './segments';
 
 export type LineType = NonNullable<NumberType>;
@@ -69,9 +70,9 @@ const read = (
   }
 
   const parsed = parsePhoneNumberFromString(cleaned, home);
-  const valid = parsed?.isValid() ?? false;
   const digits =
     parsed?.nationalNumber ?? typed.getNumber()?.nationalNumber ?? '';
+  const valid = parsed?.isValid() || isSalesNumber(callingCode, digits);
   const type = valid ? parsed?.getType() : undefined;
   const country =
     getCountry(
