@@ -7,7 +7,7 @@ import {
 } from 'libphonenumber-js/max';
 
 import {codes} from '../data/codes';
-import {getCountry, type Country} from './countries';
+import {getCountry, mainCountryOf, type Country} from './countries';
 import {cleanNumber} from './number';
 import {findArea, findTimeZones} from './places';
 import {findPrefix} from './prefixes';
@@ -23,6 +23,7 @@ export type Lookup = {
   international: string;
   national: string;
   callingCode: string;
+  nationalDigits: string;
   country?: Country;
   area?: string;
   carrier?: string;
@@ -32,6 +33,8 @@ export type Lookup = {
 };
 
 const CARRIER_TYPES = new Set(['MOBILE', 'FIXED_LINE_OR_MOBILE', 'PAGER']);
+
+const SHARED_CODES = new Set(['1', '7']);
 
 const readStatus = (
   text: string,
@@ -70,11 +73,13 @@ const read = (
   const digits =
     parsed?.nationalNumber ?? typed.getNumber()?.nationalNumber ?? '';
   const type = valid ? parsed?.getType() : undefined;
-  const country = getCountry(
-    parsed?.country ??
-      typed.getCountry() ??
-      (cleaned.startsWith('+') ? undefined : home),
-  );
+  const country =
+    getCountry(
+      parsed?.country ??
+        typed.getCountry() ??
+        (cleaned.startsWith('+') ? undefined : home),
+    ) ??
+    (SHARED_CODES.has(callingCode) ? undefined : mainCountryOf(callingCode));
   const data = valid ? codes[callingCode]?.() : undefined;
   const area = findArea(data?.areas, type, callingCode, digits, country);
   const carrier =
@@ -94,6 +99,7 @@ const read = (
     international,
     national: parsed?.formatNational() ?? cleaned,
     callingCode,
+    nationalDigits: digits,
     country,
     area: area?.name,
     carrier: carrier?.name,

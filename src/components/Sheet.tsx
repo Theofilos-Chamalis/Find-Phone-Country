@@ -116,7 +116,7 @@ export const Sheet = ({title, visible, onClose, fill, children}: Props) => {
         ]}
       >
         <View {...responder.panHandlers}>
-          <View style={[styles.handle, {backgroundColor: theme.leader}]} />
+          <View style={[styles.handle, {backgroundColor: theme.rule}]} />
           {title && (
             <View style={styles.header}>
               <Text
@@ -132,7 +132,7 @@ export const Sheet = ({title, visible, onClose, fill, children}: Props) => {
                 color={theme.ink}
                 size={40}
                 iconSize={20}
-                style={{backgroundColor: theme.card}}
+                style={{backgroundColor: theme.sheetCard}}
               />
             </View>
           )}
@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
   scrim: {
     position: 'absolute',
     inset: 0,
-    backgroundColor: '#0009',
+    backgroundColor: '#050A18B3',
   },
   sheet: {
     position: 'absolute',

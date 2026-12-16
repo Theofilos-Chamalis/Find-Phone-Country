@@ -3,8 +3,6 @@ import {StyleSheet, Text, View} from 'react-native';
 
 import {fonts, useTheme} from '../theme';
 
-const LEADER = ' .'.repeat(120);
-
 type Props = {
   label: string;
   value: string;
@@ -17,49 +15,36 @@ export const Listing = ({label, value, note}: Props) => {
     <View
       accessible
       accessibilityLabel={`${label}: ${value}. ${note ?? ''}`}
-      style={styles.row}
+      style={[styles.row, {borderColor: theme.rule}]}
     >
-      <View style={styles.line}>
-        <Text style={[styles.label, {color: theme.muted}]}>{label}</Text>
-        <Text
-          numberOfLines={1}
-          ellipsizeMode="clip"
-          importantForAccessibility="no"
-          style={[styles.leader, {color: theme.leader}]}
-        >
-          {LEADER}
-        </Text>
+      <Text style={[styles.label, {color: theme.muted}]}>{label}</Text>
+      <View style={styles.values}>
         <Text style={[styles.value, {color: theme.ink}]}>{value}</Text>
+        {note && (
+          <Text style={[styles.note, {color: theme.muted}]}>{note}</Text>
+        )}
       </View>
-      {note && <Text style={[styles.note, {color: theme.muted}]}>{note}</Text>}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   row: {
-    paddingVertical: 7,
-  },
-  line: {
     flexDirection: 'row',
-    alignItems: 'flex-end',
+    gap: 16,
+    marginTop: -1,
+    paddingVertical: 11,
+    borderTopWidth: 1,
   },
   label: {
     ...fonts.medium,
-    fontSize: 18,
+    fontSize: 17,
     lineHeight: 24,
   },
-  leader: {
+  values: {
     flex: 1,
-    minWidth: 20,
-    ...fonts.medium,
-    fontSize: 18,
-    lineHeight: 24,
-    marginEnd: 6,
   },
   value: {
-    flexShrink: 1,
-    maxWidth: '68%',
     ...fonts.bold,
     fontSize: 18,
     lineHeight: 24,

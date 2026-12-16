@@ -25,10 +25,10 @@ export const NumberParts = ({segments}: {segments: Segment[]}) => {
       {segments.map(({kind, text}) => {
         const color =
           kind === 'country'
-            ? theme.country
+            ? theme.ink
             : kind === 'line'
               ? theme.line
-              : theme.area;
+              : theme.accent;
         return (
           <View key={kind}>
             <Text

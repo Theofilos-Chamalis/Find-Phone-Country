@@ -13,6 +13,8 @@ import {
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {AboutSheet} from './components/AboutSheet';
+import {CallCardSheet} from './components/CallCardSheet';
+import {CallCardTip} from './components/CallCardTip';
 import {ConfirmSheet} from './components/ConfirmSheet';
 import {CountrySheet} from './components/CountrySheet';
 import {HistoryRow} from './components/HistoryRow';
@@ -21,6 +23,7 @@ import {NumberPanel} from './components/NumberPanel';
 import {RecentHeader} from './components/RecentHeader';
 import {Result} from './components/Result';
 import {useAfter} from './hooks/useAfter';
+import {useCallCard} from './hooks/useCallCard';
 import {useHistory} from './hooks/useHistory';
 import {useHomeCountry} from './hooks/useHomeCountry';
 import {useSharedNumber} from './hooks/useSharedNumber';
@@ -42,9 +45,12 @@ export const HomeScreen = () => {
   const input = useRef<TextInputInstance>(null);
   const list = useRef<FlatList>(null);
   const [home, chooseHome] = useHomeCountry();
+  const callCard = useCallCard();
   const {entries, remember, forget, forgetAll} = useHistory();
   const [text, setText] = useState('');
-  const [sheet, setSheet] = useState<'country' | 'about' | 'clear'>();
+  const [sheet, setSheet] = useState<
+    'country' | 'about' | 'clear' | 'callCard'
+  >();
   const [notice, setNotice] = useState<{text: string; at: number}>();
   const [copied, setCopied] = useState<string>();
   const result = lookup(text, home);
@@ -114,7 +120,7 @@ export const HomeScreen = () => {
 
   return (
     <View style={[styles.page, {backgroundColor: theme.page}]}>
-      <StatusBar barStyle={theme.dark ? 'light-content' : 'dark-content'} />
+      <StatusBar barStyle="light-content" />
       <NumberPanel
         ref={input}
         top={insets.top}
@@ -153,6 +159,12 @@ export const HomeScreen = () => {
                 {strings.hint}
               </Text>
             )}
+            {!result && callCard.showTip && (
+              <CallCardTip
+                onOpen={() => setSheet('callCard')}
+                onHide={callCard.hideTip}
+              />
+            )}
             {!!entries?.length && (
               <RecentHeader onClear={() => setSheet('clear')} />
             )}
@@ -165,7 +177,18 @@ export const HomeScreen = () => {
         onClose={closeSheet}
         onSelect={changeCountry}
       />
-      <AboutSheet visible={sheet === 'about'} onClose={closeSheet} />
+      <AboutSheet
+        visible={sheet === 'about'}
+        callCardStatus={callCard.status}
+        onCallCard={() => setSheet('callCard')}
+        onClose={closeSheet}
+      />
+      <CallCardSheet
+        visible={sheet === 'callCard'}
+        status={callCard.status}
+        onTurnOn={callCard.turnOn}
+        onClose={closeSheet}
+      />
       <ConfirmSheet
         visible={sheet === 'clear'}
         icon="trash"

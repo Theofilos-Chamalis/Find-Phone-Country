@@ -7,6 +7,7 @@ export type Country = {
   name: string;
   code: string;
   portable: boolean;
+  main?: boolean;
 };
 
 const table = data as Record<string, Omit<Country, 'id'>>;
@@ -20,6 +21,13 @@ const read = (id: string): Country => ({
 
 export const getCountry = (id: string | undefined): Country | undefined =>
   id && table[id] ? read(id) : undefined;
+
+export const mainCountryOf = (callingCode: string): Country | undefined =>
+  getCountry(
+    Object.keys(table).find(
+      id => table[id].main && table[id].code === callingCode,
+    ),
+  );
 
 export const listCountries = (): Country[] =>
   Object.keys(translated ?? table).map(read);

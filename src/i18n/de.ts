@@ -85,6 +85,48 @@ const de: Strings = {
   writeDeveloper: 'Dem Entwickler schreiben',
   version: version => `Version ${version}`,
   madeBy: name => `Entwickelt von ${name}`,
+
+  callCard: 'Während es klingelt',
+  on: 'An',
+  off: 'Aus',
+  callCardTitle: 'Sieh, wer anruft, bevor du rangehst',
+  callCardTip:
+    'Land, Region und eine Warnung bei verdächtigen Nummern, während das Telefon klingelt.',
+  turnOn: 'Einschalten',
+  hideTip: 'Tipp ausblenden',
+  cardShowsTitle: 'Vor dem Abheben Bescheid wissen',
+  cardShowsBody:
+    'Land, Region und Ortszeit erscheinen auf dem Anrufbildschirm, auch wenn das Handy gesperrt ist. Bei deinen Kontakten ändert sich nichts.',
+  cardWarnsTitle: 'Warnung, wenn es darauf ankommt',
+  cardWarnsBody:
+    'Warnt vor gefälschten und teuren Nummern sowie Werbeanrufen. Nicht jeder Betrug wird erkannt, also bleib vorsichtig.',
+  cardPrivateTitle: 'Bleibt auf deinem Handy',
+  cardPrivateBody:
+    'Funktioniert offline. Die App nimmt keine Anrufe an, blockiert keine und zeichnet nichts auf.',
+  oneCallerApp:
+    'Android erlaubt nur eine Anrufer-ID-App gleichzeitig. Diese ersetzt Apps wie Truecaller und schaltet eventuell den Spamfilter deines Telefons aus.',
+  callCardReady: 'Alles bereit',
+  callCardReadyBody:
+    'Die Karte erscheint, wenn eine Nummer anruft, die nicht in deinen Kontakten ist. Zieh sie, um sie zu verschieben, oder wisch sie weg.',
+  showExample: 'Beispiel anzeigen',
+  turnOff: 'In den Einstellungen ausschalten',
+  callCardBlocked: 'Noch ein Schritt',
+  callCardBlockedBody:
+    'Erlaube der App, über anderen Apps eingeblendet zu werden, damit die Karte auf dem Anrufbildschirm erscheint.',
+  allow: 'Erlauben',
+  stillOff:
+    'Noch ausgeschaltet. Wähle Find Phone Country, um es einzuschalten.',
+  shortNumber: 'Kurznummer',
+  fakeTitle: 'Wahrscheinlich gefälscht',
+  fakeBody:
+    'Keine echte Nummer sieht so aus. Gib keine Codes oder Passwörter weiter.',
+  unverifiedTitle: 'Anrufer nicht bestätigt',
+  unverifiedBody:
+    'Das Netz konnte diese Nummer nicht bestätigen. Sie könnte gefälscht sein.',
+  expensiveTitle: 'Rückruf ist teuer',
+  expensiveBody: 'Das kann viel mehr kosten als ein normaler Anruf.',
+  salesTitle: 'Wahrscheinlich ein Werbeanruf',
+  salesBody: 'Diese Vorwahl ist für Werbung und automatische Anrufe gedacht.',
 };
 
 export default de;

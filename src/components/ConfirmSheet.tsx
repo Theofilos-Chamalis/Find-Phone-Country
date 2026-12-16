@@ -3,9 +3,9 @@ import {StyleSheet, Text, View} from 'react-native';
 
 import {strings} from '../i18n';
 import {fonts, useTheme} from '../theme';
+import {Button} from './Button';
 import {Icon, type IconName} from './Icon';
 import {Sheet} from './Sheet';
-import {Touchable} from './Touchable';
 
 type Props = {
   visible: boolean;
@@ -16,30 +16,6 @@ type Props = {
   onConfirm: () => void;
   onClose: () => void;
 };
-
-type SheetButtonProps = {
-  label: string;
-  color: string;
-  background: string;
-  pressedColor: string;
-  onPress: () => void;
-};
-
-const SheetButton = ({
-  label,
-  color,
-  background,
-  pressedColor,
-  onPress,
-}: SheetButtonProps) => (
-  <Touchable
-    onPress={onPress}
-    pressedColor={pressedColor}
-    style={[styles.button, {backgroundColor: background}]}
-  >
-    <Text style={[styles.label, {color}]}>{label}</Text>
-  </Touchable>
-);
 
 export const ConfirmSheet = ({
   visible,
@@ -54,8 +30,8 @@ export const ConfirmSheet = ({
   return (
     <Sheet visible={visible} onClose={onClose}>
       <View style={styles.content}>
-        <View style={[styles.badge, {backgroundColor: theme.dangerBadge}]}>
-          <Icon name={icon} color={theme.area} size={26} />
+        <View style={[styles.badge, {backgroundColor: theme.dangerSoft}]}>
+          <Icon name={icon} color={theme.dangerInk} size={26} />
         </View>
         <Text
           accessibilityRole="header"
@@ -65,18 +41,10 @@ export const ConfirmSheet = ({
         </Text>
         <Text style={[styles.body, {color: theme.muted}]}>{body}</Text>
         <View style={styles.buttons}>
-          <SheetButton
-            label={strings.cancel}
-            color={theme.ink}
-            background={theme.card}
-            pressedColor={theme.pressed}
-            onPress={onClose}
-          />
-          <SheetButton
+          <Button kind="plain" label={strings.cancel} onPress={onClose} />
+          <Button
+            kind="danger"
             label={action}
-            color={theme.onDanger}
-            background={theme.danger}
-            pressedColor={theme.dangerPressed}
             onPress={() => {
               onConfirm();
               onClose();
@@ -119,18 +87,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 10,
     marginTop: 22,
-  },
-  button: {
-    flex: 1,
-    minHeight: 52,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 12,
-  },
-  label: {
-    ...fonts.bold,
-    fontSize: 17,
-    textAlign: 'center',
   },
 });

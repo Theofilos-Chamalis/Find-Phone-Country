@@ -82,6 +82,46 @@ const en = {
   writeDeveloper: 'Write to the developer',
   version: (version: string) => `Version ${version}`,
   madeBy: (name: string) => `Made by ${name}`,
+
+  callCard: 'While the phone rings',
+  on: 'On',
+  off: 'Off',
+  callCardTitle: 'See who’s calling before you answer',
+  callCardTip:
+    'Get the country, area and a warning for suspicious numbers while the phone rings.',
+  turnOn: 'Turn on',
+  hideTip: 'Hide this tip',
+  cardShowsTitle: 'Know before you answer',
+  cardShowsBody:
+    'The country, area and local time appear on the call screen, even when the phone is locked. Your contacts are left alone.',
+  cardWarnsTitle: 'A heads-up when it matters',
+  cardWarnsBody:
+    'Warns about fake, expensive and sales numbers. It can’t catch every scam, so stay careful.',
+  cardPrivateTitle: 'Stays on your phone',
+  cardPrivateBody:
+    'It works offline. The app never answers, blocks or records your calls.',
+  oneCallerApp:
+    'Android allows one caller ID app at a time. This replaces apps like Truecaller and may turn off your phone’s own spam filter.',
+  callCardReady: 'You’re all set',
+  callCardReadyBody:
+    'The card appears when a number that isn’t in your contacts calls you. Drag it to move it, or swipe it away.',
+  showExample: 'Show an example',
+  turnOff: 'Turn off in phone settings',
+  callCardBlocked: 'One more step',
+  callCardBlockedBody:
+    'Allow the app to display over other apps, so the card can appear on the call screen.',
+  allow: 'Allow',
+  stillOff: 'It’s still off. Choose Find Phone Country to turn it on.',
+  shortNumber: 'Short number',
+  fakeTitle: 'Probably a fake number',
+  fakeBody: 'No real number looks like this. Don’t share codes or passwords.',
+  unverifiedTitle: 'Caller not confirmed',
+  unverifiedBody:
+    'The network couldn’t confirm this number. Someone may be faking it.',
+  expensiveTitle: 'Expensive to call back',
+  expensiveBody: 'This can cost far more than a normal call.',
+  salesTitle: 'Likely a sales call',
+  salesBody: 'This prefix is meant for sales and automated calls.',
 };
 
 export type Strings = typeof en;

@@ -85,6 +85,47 @@ const id: Strings = {
   writeDeveloper: 'Hubungi pengembang',
   version: version => `Versi ${version}`,
   madeBy: name => `Dibuat oleh ${name}`,
+
+  callCard: 'Saat telepon berdering',
+  on: 'Aktif',
+  off: 'Nonaktif',
+  callCardTitle: 'Lihat siapa yang menelepon sebelum menjawab',
+  callCardTip:
+    'Negara, wilayah, dan peringatan untuk nomor mencurigakan saat telepon berdering.',
+  turnOn: 'Aktifkan',
+  hideTip: 'Sembunyikan tips ini',
+  cardShowsTitle: 'Tahu sebelum menjawab',
+  cardShowsBody:
+    'Negara, wilayah, dan waktu setempat muncul di layar panggilan, bahkan saat ponsel terkunci. Kontak Anda tidak terpengaruh.',
+  cardWarnsTitle: 'Peringatan saat diperlukan',
+  cardWarnsBody:
+    'Memperingatkan nomor palsu, mahal, dan penjualan. Tidak semua penipuan terdeteksi, jadi tetap waspada.',
+  cardPrivateTitle: 'Tetap di ponsel Anda',
+  cardPrivateBody:
+    'Bekerja offline. Aplikasi tidak pernah menjawab, memblokir, atau merekam panggilan Anda.',
+  oneCallerApp:
+    'Android hanya mengizinkan satu aplikasi ID penelepon. Ini menggantikan aplikasi seperti Truecaller dan dapat mematikan filter spam bawaan ponsel.',
+  callCardReady: 'Semua siap',
+  callCardReadyBody:
+    'Kartu muncul saat nomor yang tidak ada di kontak Anda menelepon. Seret untuk memindahkan, atau geser ke samping untuk menutup.',
+  showExample: 'Lihat contoh',
+  turnOff: 'Nonaktifkan di setelan ponsel',
+  callCardBlocked: 'Satu langkah lagi',
+  callCardBlockedBody:
+    'Izinkan aplikasi tampil di atas aplikasi lain agar kartu muncul di layar panggilan.',
+  allow: 'Izinkan',
+  stillOff: 'Masih nonaktif. Pilih Find Phone Country untuk mengaktifkannya.',
+  shortNumber: 'Nomor pendek',
+  fakeTitle: 'Kemungkinan nomor palsu',
+  fakeBody:
+    'Tidak ada nomor asli seperti ini. Jangan bagikan kode atau kata sandi.',
+  unverifiedTitle: 'Penelepon belum terkonfirmasi',
+  unverifiedBody:
+    'Jaringan tidak bisa memastikan nomor ini. Mungkin dipalsukan.',
+  expensiveTitle: 'Mahal jika ditelepon balik',
+  expensiveBody: 'Biayanya bisa jauh lebih besar dari panggilan biasa.',
+  salesTitle: 'Kemungkinan panggilan penjualan',
+  salesBody: 'Awalan ini untuk penjualan dan panggilan otomatis.',
 };
 
 export default id;

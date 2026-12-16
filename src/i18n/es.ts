@@ -84,6 +84,46 @@ const es: Strings = {
   writeDeveloper: 'Escribir al desarrollador',
   version: version => `Versión ${version}`,
   madeBy: name => `Creada por ${name}`,
+
+  callCard: 'Mientras suena el teléfono',
+  on: 'Activado',
+  off: 'Desactivado',
+  callCardTitle: 'Mira quién llama antes de contestar',
+  callCardTip:
+    'El país, la zona y un aviso si el número es sospechoso, mientras suena el teléfono.',
+  turnOn: 'Activar',
+  hideTip: 'Ocultar este consejo',
+  cardShowsTitle: 'Entérate antes de contestar',
+  cardShowsBody:
+    'El país, la zona y la hora local aparecen en la pantalla de llamada, incluso con el teléfono bloqueado. Tus contactos no cambian.',
+  cardWarnsTitle: 'Un aviso cuando importa',
+  cardWarnsBody:
+    'Avisa de números falsos, caros y comerciales. No detecta todas las estafas, así que ve con cuidado.',
+  cardPrivateTitle: 'Se queda en tu teléfono',
+  cardPrivateBody:
+    'Funciona sin conexión. La app nunca contesta, bloquea ni graba tus llamadas.',
+  oneCallerApp:
+    'Android solo permite una app de identificación de llamadas a la vez. Esta sustituye a otras como Truecaller y puede desactivar el filtro de spam del teléfono.',
+  callCardReady: 'Todo listo',
+  callCardReadyBody:
+    'La tarjeta aparece cuando te llama un número que no está en tus contactos. Arrástrala para moverla o deslízala para quitarla.',
+  showExample: 'Ver un ejemplo',
+  turnOff: 'Desactivar en los ajustes',
+  callCardBlocked: 'Un paso más',
+  callCardBlockedBody:
+    'Permite que la app se muestre sobre otras apps para que la tarjeta aparezca en la pantalla de llamada.',
+  allow: 'Permitir',
+  stillOff: 'Sigue desactivado. Elige Find Phone Country para activarlo.',
+  shortNumber: 'Número corto',
+  fakeTitle: 'Probablemente un número falso',
+  fakeBody: 'Ningún número real es así. No compartas códigos ni contraseñas.',
+  unverifiedTitle: 'Llamada sin confirmar',
+  unverifiedBody:
+    'La red no pudo confirmar este número. Puede estar falsificado.',
+  expensiveTitle: 'Devolver la llamada es caro',
+  expensiveBody: 'Puede costar mucho más que una llamada normal.',
+  salesTitle: 'Probable llamada comercial',
+  salesBody: 'Este prefijo se usa para ventas y llamadas automáticas.',
 };
 
 export default es;

@@ -84,6 +84,44 @@ const tr: Strings = {
   writeDeveloper: 'Geliştiriciye yaz',
   version: version => `Sürüm ${version}`,
   madeBy: name => `Geliştiren: ${name}`,
+
+  callCard: 'Telefon çalarken',
+  on: 'Açık',
+  off: 'Kapalı',
+  callCardTitle: 'Açmadan önce kimin aradığını görün',
+  callCardTip: 'Telefon çalarken ülke, bölge ve şüpheli numara uyarısı.',
+  turnOn: 'Aç',
+  hideTip: 'Bu ipucunu gizle',
+  cardShowsTitle: 'Açmadan önce bilin',
+  cardShowsBody:
+    'Ülke, bölge ve yerel saat, telefon kilitliyken bile arama ekranında görünür. Kişileriniz için bir şey değişmez.',
+  cardWarnsTitle: 'Gerektiğinde uyarır',
+  cardWarnsBody:
+    'Sahte, pahalı ve satış amaçlı numaralara karşı uyarır. Her dolandırıcılığı yakalayamaz, dikkatli olun.',
+  cardPrivateTitle: 'Telefonunuzda kalır',
+  cardPrivateBody:
+    'İnternet olmadan çalışır. Uygulama aramalarınızı asla yanıtlamaz, engellemez veya kaydetmez.',
+  oneCallerApp:
+    'Android aynı anda tek bir arayan kimliği uygulamasına izin verir. Bu, Truecaller gibi uygulamaların yerini alır ve telefonun kendi spam filtresini kapatabilir.',
+  callCardReady: 'Her şey hazır',
+  callCardReadyBody:
+    'Kişilerinizde olmayan bir numara aradığında kart görünür. Taşımak için sürükleyin, kapatmak için yana kaydırın.',
+  showExample: 'Örnek göster',
+  turnOff: 'Telefon ayarlarından kapat',
+  callCardBlocked: 'Bir adım daha',
+  callCardBlockedBody:
+    'Kartın arama ekranında görünmesi için uygulamanın diğer uygulamaların üzerinde gösterilmesine izin verin.',
+  allow: 'İzin ver',
+  stillOff: 'Hâlâ kapalı. Açmak için Find Phone Country’yi seçin.',
+  shortNumber: 'Kısa numara',
+  fakeTitle: 'Muhtemelen sahte numara',
+  fakeBody: 'Gerçek numaralar böyle olmaz. Kod veya şifre paylaşmayın.',
+  unverifiedTitle: 'Arayan doğrulanamadı',
+  unverifiedBody: 'Şebeke bu numarayı doğrulayamadı. Sahte olabilir.',
+  expensiveTitle: 'Geri aramak pahalı',
+  expensiveBody: 'Normal bir aramadan çok daha pahalı olabilir.',
+  salesTitle: 'Muhtemelen satış araması',
+  salesBody: 'Bu ön ek satış ve otomatik aramalar içindir.',
 };
 
 export default tr;

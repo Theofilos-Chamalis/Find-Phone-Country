@@ -38,7 +38,7 @@ type PanelButtonProps = {
 };
 
 const MAX_FONT_SCALE = 1.2;
-const SPACE_AROUND_NUMBER = 124;
+const SPACE_AROUND_NUMBER = 152;
 const DIGIT_WIDTH = 0.5;
 
 const useNumberSize = (text: string) => {
@@ -57,11 +57,11 @@ const PanelButton = ({icon, label, onPress}: PanelButtonProps) => {
   return (
     <Touchable
       onPress={onPress}
-      pressedColor={theme.panelPressed}
-      style={[styles.button, {borderColor: theme.panelInk}]}
+      pressedColor={theme.headerPressed}
+      style={[styles.button, {backgroundColor: theme.headerButton}]}
     >
-      <Icon name={icon} color={theme.panelInk} size={20} />
-      <Text style={[styles.buttonLabel, {color: theme.panelInk}]}>{label}</Text>
+      <Icon name={icon} color={theme.onHeader} size={20} />
+      <Text style={[styles.buttonLabel, {color: theme.onHeader}]}>{label}</Text>
     </Touchable>
   );
 };
@@ -85,13 +85,13 @@ export const NumberPanel = ({
     <View
       style={[
         styles.panel,
-        {backgroundColor: theme.panel, paddingTop: top + 8},
+        {backgroundImage: theme.header, paddingTop: top + 8},
       ]}
     >
       <View style={styles.titleRow}>
         <Text
           accessibilityRole="header"
-          style={[styles.title, {color: theme.panelInk}]}
+          style={[styles.title, {color: theme.onHeader}]}
         >
           {displayName}
         </Text>
@@ -99,23 +99,23 @@ export const NumberPanel = ({
           icon="info"
           label={strings.aboutApp}
           onPress={onAbout}
-          color={theme.panelInk}
-          pressedColor={theme.panelPressed}
+          color={theme.onHeader}
+          pressedColor={theme.headerPressed}
           style={styles.atEdge}
         />
       </View>
 
-      <View style={[styles.field, {borderColor: theme.panelInk}]}>
+      <View style={[styles.field, {backgroundColor: theme.field}]}>
         <Touchable
           accessibilityLabel={strings.countryButton(
             country?.name ?? strings.notSet,
           )}
           onPress={onPickCountry}
-          pressedColor={theme.panelPressed}
+          pressedColor={theme.fieldPressed}
           style={styles.country}
         >
           <Flag country={country?.id} size={28} />
-          <Icon name="chevron_down" color={theme.panelInk} size={16} />
+          <Icon name="chevron_down" color={theme.fieldInk} size={16} />
         </Touchable>
         <TextInput
           ref={ref}
@@ -124,25 +124,24 @@ export const NumberPanel = ({
           onSubmitEditing={onSubmit}
           accessibilityLabel={strings.phoneNumber}
           placeholder={strings.phoneNumber}
-          placeholderTextColor={theme.panelMuted}
+          placeholderTextColor={theme.fieldMuted}
           keyboardType="phone-pad"
           inputMode="tel"
           autoComplete="off"
           importantForAutofill="no"
           returnKeyType="done"
           maxFontSizeMultiplier={MAX_FONT_SCALE}
-          selectionColor={theme.area}
-          cursorColor={theme.area}
-          style={[styles.input, {color: theme.panelInk, fontSize}]}
+          selectionColor={theme.accent}
+          cursorColor={theme.accent}
+          style={[styles.input, {color: theme.fieldInk, fontSize}]}
         />
         {text !== '' && (
           <RoundButton
             icon="x"
             label={strings.clearNumber}
             onPress={onClear}
-            color={theme.panelInk}
-            pressedColor={theme.panelPressed}
-            style={styles.atEdge}
+            color={theme.fieldInk}
+            pressedColor={theme.fieldPressed}
           />
         )}
       </View>
@@ -166,7 +165,10 @@ export const NumberPanel = ({
 const styles = StyleSheet.create({
   panel: {
     paddingHorizontal: 16,
-    paddingBottom: 16,
+    paddingBottom: 18,
+    borderBottomLeftRadius: 28,
+    borderBottomRightRadius: 28,
+    overflow: 'hidden',
   },
   titleRow: {
     flexDirection: 'row',
@@ -175,14 +177,17 @@ const styles = StyleSheet.create({
   },
   title: {
     ...latinFonts.bold,
-    fontSize: 19,
+    fontSize: 21,
   },
   field: {
     direction: 'ltr',
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 64,
-    borderBottomWidth: 3,
+    minHeight: 62,
+    marginTop: 4,
+    paddingStart: 14,
+    paddingEnd: 6,
+    borderRadius: 20,
   },
   country: {
     flexDirection: 'row',
@@ -207,7 +212,7 @@ const styles = StyleSheet.create({
   buttons: {
     flexDirection: 'row',
     gap: 10,
-    marginTop: 14,
+    marginTop: 12,
   },
   button: {
     flex: 1,
@@ -216,8 +221,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    borderWidth: 1.5,
-    borderRadius: 8,
+    borderRadius: 16,
   },
   buttonLabel: {
     ...fonts.bold,

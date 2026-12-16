@@ -8,6 +8,7 @@ import com.facebook.react.ReactHost
 import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.facebook.react.modules.i18nmanager.I18nUtil
+import com.theofilos.chamalis.findphonecountry.callcard.CallCard
 
 class MainApplication : Application(), ReactApplication {
 
@@ -15,9 +16,11 @@ class MainApplication : Application(), ReactApplication {
     getDefaultReactHost(
       context = applicationContext,
       packageList =
-        PackageList(this).packages.apply { add(PhoneToolsPackage()) },
+        PackageList(this).packages.apply { add(NativeModulesPackage()) },
     )
   }
+
+  val callCard by lazy { CallCard(this, reactHost) }
 
   private lateinit var language: String
 

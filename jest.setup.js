@@ -32,3 +32,15 @@ jest.mock(
   'react-native-safe-area-context',
   () => require('react-native-safe-area-context/jest/mock').default,
 );
+
+jest.mock('./src/native/NativeCallCard', () => ({
+  __esModule: true,
+  default: {
+    getStatus: jest.fn(() => 'off'),
+    turnOn: jest.fn(),
+    openOverlaySettings: jest.fn(),
+    openDefaultApps: jest.fn(),
+    showExample: jest.fn(),
+    hide: jest.fn(),
+  },
+}));

@@ -1,15 +1,19 @@
-import React, {useEffect, useState} from 'react';
+import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
+import {useMinute} from '../hooks/useMinute';
 import {leftToRight, strings} from '../i18n';
+import {LINE_TYPES} from '../lib/lineTypes';
 import type {LinkAction} from '../lib/links';
 import {localTime} from '../lib/localTime';
-import type {LineType, Lookup, LookupStatus} from '../lib/lookup';
+import type {Lookup, LookupStatus} from '../lib/lookup';
+import {warningFor} from '../lib/warnings';
 import {fonts, useTheme} from '../theme';
 import {Flag} from './Flag';
 import {Listing} from './Listing';
 import {NumberParts} from './NumberParts';
 import {ResultActions} from './ResultActions';
+import {WarningNote} from './WarningNote';
 
 type Props = {
   result: Lookup;
@@ -22,29 +26,6 @@ const STATUS: Record<Exclude<LookupStatus, 'valid'>, string> = {
   incomplete: strings.incomplete,
   'too-long': strings.tooLong,
   invalid: strings.invalid,
-};
-
-const LINE_TYPES: Record<LineType, string> = {
-  MOBILE: strings.typeMobile,
-  FIXED_LINE: strings.typeLandline,
-  FIXED_LINE_OR_MOBILE: strings.typeLandlineOrMobile,
-  PREMIUM_RATE: strings.typePremium,
-  TOLL_FREE: strings.typeTollFree,
-  SHARED_COST: strings.typeSharedCost,
-  VOIP: strings.typeVoip,
-  PERSONAL_NUMBER: strings.typePersonal,
-  PAGER: strings.typePager,
-  UAN: strings.typeCompany,
-  VOICEMAIL: strings.typeVoicemail,
-};
-
-const useMinute = () => {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 15_000);
-    return () => clearInterval(timer);
-  }, []);
-  return now;
 };
 
 const TimeListing = ({zones}: {zones: string[]}) => {
@@ -62,6 +43,7 @@ export const Result = ({result, copied, onCopy, onOpen}: Props) => {
   const theme = useTheme();
   const {status, country, area, carrier, lineType, timeZones, segments} =
     result;
+  const warning = warningFor(result);
   return (
     <View style={styles.container}>
       <View style={styles.heading} accessibilityLiveRegion="polite">
@@ -81,7 +63,7 @@ export const Result = ({result, copied, onCopy, onOpen}: Props) => {
         <Text
           style={[
             styles.status,
-            {color: status === 'incomplete' ? theme.muted : theme.area},
+            {color: status === 'incomplete' ? theme.muted : theme.dangerInk},
           ]}
         >
           {STATUS[status]}
@@ -89,22 +71,30 @@ export const Result = ({result, copied, onCopy, onOpen}: Props) => {
       ) : (
         <>
           <NumberParts segments={segments} />
-          {area && <Listing label={strings.area} value={area} />}
-          {lineType && (
-            <Listing label={strings.type} value={LINE_TYPES[lineType]} />
-          )}
-          {carrier && (
+          {warning && <WarningNote warning={warning} />}
+          <View
+            style={[
+              styles.card,
+              {backgroundColor: theme.card, borderColor: theme.rule},
+            ]}
+          >
+            {area && <Listing label={strings.area} value={area} />}
+            {lineType && (
+              <Listing label={strings.type} value={LINE_TYPES[lineType]} />
+            )}
+            {carrier && (
+              <Listing
+                label={strings.carrier}
+                value={carrier}
+                note={country?.portable ? strings.mayHaveSwitched : undefined}
+              />
+            )}
+            <TimeListing zones={timeZones} />
             <Listing
-              label={strings.carrier}
-              value={carrier}
-              note={country?.portable ? strings.mayHaveSwitched : undefined}
+              label={strings.dialledLocally}
+              value={leftToRight(result.national)}
             />
-          )}
-          <TimeListing zones={timeZones} />
-          <Listing
-            label={strings.dialledLocally}
-            value={leftToRight(result.national)}
-          />
+          </View>
           <ResultActions copied={copied} onCopy={onCopy} onOpen={onOpen} />
         </>
       )}
@@ -113,6 +103,12 @@ export const Result = ({result, copied, onCopy, onOpen}: Props) => {
 };
 
 const styles = StyleSheet.create({
+  card: {
+    paddingHorizontal: 16,
+    borderRadius: 22,
+    borderWidth: 1,
+    overflow: 'hidden',
+  },
   container: {
     paddingHorizontal: 16,
     paddingTop: 18,

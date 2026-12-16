@@ -47,7 +47,7 @@ const CountryList = ({
         .concat(countries.filter(({id}) => id !== selected));
   return (
     <>
-      <View style={[styles.search, {backgroundColor: theme.card}]}>
+      <View style={[styles.search, {backgroundColor: theme.sheetCard}]}>
         <Icon name="search" color={theme.muted} size={20} />
         <TextInput
           value={query}
@@ -56,8 +56,8 @@ const CountryList = ({
           placeholder={strings.countryOrCode}
           placeholderTextColor={theme.muted}
           autoCorrect={false}
-          cursorColor={theme.area}
-          selectionColor={theme.area}
+          cursorColor={theme.accent}
+          selectionColor={theme.accent}
           style={[styles.input, {color: theme.ink}]}
         />
       </View>
@@ -82,7 +82,7 @@ const CountryList = ({
             onPress={() => onSelect(item.id)}
             style={[
               styles.row,
-              item.id === selected && {backgroundColor: theme.card},
+              item.id === selected && {backgroundColor: theme.sheetCard},
             ]}
           >
             <Flag country={item.id} size={24} />

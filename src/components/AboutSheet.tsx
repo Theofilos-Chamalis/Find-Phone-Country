@@ -11,19 +11,24 @@ import {
 
 import {displayName} from '../../app.json';
 import {version} from '../../package.json';
+import type {CallCardStatus} from '../hooks/useCallCard';
 import {strings} from '../i18n';
 import {ignoreError} from '../lib/ignoreError';
-import {fonts, latinFonts, launcherYellow, useTheme} from '../theme';
+import {fonts, latinFonts, gradients, useTheme} from '../theme';
+import {Badge} from './Badge';
+import {Facts, type Fact} from './Facts';
 import {Icon, type IconName} from './Icon';
 import {Sheet} from './Sheet';
 import {Touchable} from './Touchable';
 
 type Props = {
   visible: boolean;
+  callCardStatus: CallCardStatus;
+  onCallCard: () => void;
   onClose: () => void;
 };
 
-const FACTS: {icon: IconName; title: string; body: string}[] = [
+const FACTS: Fact[] = [
   {
     icon: 'shield_check',
     title: strings.privateTitle,
@@ -46,16 +51,12 @@ const LINKS: {icon: IconName; label: string; url: string}[] = [
   },
 ];
 
-const Badge = ({icon}: {icon: IconName}) => {
-  const theme = useTheme();
-  return (
-    <View style={[styles.badge, {backgroundColor: theme.badge}]}>
-      <Icon name={icon} color={theme.badgeInk} size={20} />
-    </View>
-  );
-};
-
-export const AboutSheet = ({visible, onClose}: Props) => {
+export const AboutSheet = ({
+  visible,
+  callCardStatus,
+  onCallCard,
+  onClose,
+}: Props) => {
   const theme = useTheme();
   return (
     <Sheet title={strings.about} visible={visible} onClose={onClose}>
@@ -80,19 +81,23 @@ export const AboutSheet = ({visible, onClose}: Props) => {
           </View>
         </View>
 
-        <View style={[styles.card, {backgroundColor: theme.card}]}>
-          {FACTS.map(({icon, title, body}) => (
-            <View key={icon} style={styles.fact}>
-              <Badge icon={icon} />
-              <View style={styles.texts}>
-                <Text style={[styles.title, {color: theme.ink}]}>{title}</Text>
-                <Text style={[styles.body, {color: theme.muted}]}>{body}</Text>
-              </View>
-            </View>
-          ))}
-        </View>
+        {callCardStatus !== 'unsupported' && (
+          <View style={[styles.card, {backgroundColor: theme.sheetCard}]}>
+            <Touchable onPress={onCallCard} style={styles.link}>
+              <Badge icon="phone_incoming" />
+              <Text style={[styles.linkLabel, {color: theme.ink}]}>
+                {strings.callCard}
+              </Text>
+              <Text style={[styles.status, {color: theme.accent}]}>
+                {callCardStatus === 'on' ? strings.on : strings.off}
+              </Text>
+            </Touchable>
+          </View>
+        )}
 
-        <View style={[styles.card, {backgroundColor: theme.card}]}>
+        <Facts facts={FACTS} />
+
+        <View style={[styles.card, {backgroundColor: theme.sheetCard}]}>
           {LINKS.map(({icon, label, url}) => (
             <Touchable
               key={url}
@@ -134,7 +139,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: launcherYellow,
+    backgroundImage: gradients.logo,
   },
   logoImage: {
     width: 114,
@@ -150,26 +155,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     paddingVertical: 4,
   },
-  fact: {
-    flexDirection: 'row',
-    gap: 14,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-  },
-  badge: {
-    width: 40,
-    height: 40,
-    borderRadius: 13,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   texts: {
     flex: 1,
-  },
-  title: {
-    ...fonts.bold,
-    fontSize: 18,
-    lineHeight: 24,
   },
   body: {
     ...fonts.medium,
@@ -186,6 +173,11 @@ const styles = StyleSheet.create({
   },
   linkLabel: {
     flex: 1,
+    ...fonts.bold,
+    fontSize: 17,
+    lineHeight: 23,
+  },
+  status: {
     ...fonts.bold,
     fontSize: 17,
     lineHeight: 23,

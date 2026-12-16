@@ -7,6 +7,7 @@ export type IconName =
   | 'chevron_down'
   | 'circle_alert'
   | 'clipboard_paste'
+  | 'clock'
   | 'code_xml'
   | 'contact_round'
   | 'copy'
@@ -14,11 +15,15 @@ export type IconName =
   | 'info'
   | 'mail'
   | 'message_square'
+  | 'moon'
   | 'phone'
+  | 'phone_incoming'
+  | 'radio_tower'
   | 'search'
   | 'shield_check'
   | 'text_select'
   | 'trash'
+  | 'triangle_alert'
   | 'x';
 
 type Props = {

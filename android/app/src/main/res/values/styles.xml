@@ -3,7 +3,7 @@
         <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
         <item name="android:windowBackground">@color/window</item>
         <item name="editTextStyle">@style/AppEditText</item>
-        <item name="colorAccent">@color/pin_red</item>
+        <item name="colorAccent">@color/brand</item>
     </style>
 
     <style name="AppEditText" parent="Widget.AppCompat.EditText" />

@@ -85,6 +85,47 @@ const fr: Strings = {
   writeDeveloper: 'Écrire au développeur',
   version: version => `Version ${version}`,
   madeBy: name => `Créé par ${name}`,
+
+  callCard: 'Pendant que le téléphone sonne',
+  on: 'Activé',
+  off: 'Désactivé',
+  callCardTitle: 'Voyez qui appelle avant de répondre',
+  callCardTip:
+    'Le pays, la région et une alerte si le numéro est suspect, pendant que le téléphone sonne.',
+  turnOn: 'Activer',
+  hideTip: 'Masquer ce conseil',
+  cardShowsTitle: 'Savoir avant de répondre',
+  cardShowsBody:
+    'Le pays, la région et l’heure locale s’affichent sur l’écran d’appel, même si le téléphone est verrouillé. Rien ne change pour vos contacts.',
+  cardWarnsTitle: 'Une alerte quand il le faut',
+  cardWarnsBody:
+    'Signale les numéros faux, coûteux et commerciaux. Toutes les arnaques ne sont pas détectées, restez prudent.',
+  cardPrivateTitle: 'Reste sur votre téléphone',
+  cardPrivateBody:
+    'Fonctionne hors ligne. L’appli ne répond jamais à vos appels, ne les bloque pas et ne les enregistre pas.',
+  oneCallerApp:
+    'Android n’autorise qu’une appli d’identification d’appels à la fois. Celle-ci remplace Truecaller ou une autre et peut désactiver le filtre anti-spam du téléphone.',
+  callCardReady: 'Tout est prêt',
+  callCardReadyBody:
+    'La carte s’affiche quand un numéro absent de vos contacts vous appelle. Faites-la glisser pour la déplacer, ou balayez-la pour la fermer.',
+  showExample: 'Voir un exemple',
+  turnOff: 'Désactiver dans les paramètres',
+  callCardBlocked: 'Encore une étape',
+  callCardBlockedBody:
+    'Autorisez l’appli à s’afficher par-dessus les autres pour que la carte apparaisse sur l’écran d’appel.',
+  allow: 'Autoriser',
+  stillOff: 'Toujours désactivé. Choisissez Find Phone Country pour l’activer.',
+  shortNumber: 'Numéro court',
+  fakeTitle: 'Probablement un faux numéro',
+  fakeBody:
+    'Aucun vrai numéro ne ressemble à ça. Ne donnez ni code ni mot de passe.',
+  unverifiedTitle: 'Appelant non confirmé',
+  unverifiedBody:
+    'Le réseau n’a pas pu confirmer ce numéro. Il est peut-être usurpé.',
+  expensiveTitle: 'Rappeler coûte cher',
+  expensiveBody: 'Cela peut coûter bien plus qu’un appel normal.',
+  salesTitle: 'Sans doute un appel commercial',
+  salesBody: 'Ce préfixe est réservé aux appels commerciaux et automatisés.',
 };
 
 export default fr;

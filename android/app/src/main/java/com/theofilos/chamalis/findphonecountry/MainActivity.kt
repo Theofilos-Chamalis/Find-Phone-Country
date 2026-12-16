@@ -23,6 +23,19 @@ class MainActivity : ReactActivity() {
     super.onNewIntent(asLookupLink(intent))
   }
 
+  override fun onResume() {
+    super.onResume()
+    callCard.isAppInFront = true
+  }
+
+  override fun onPause() {
+    super.onPause()
+    callCard.isAppInFront = false
+  }
+
+  private val callCard
+    get() = (application as MainApplication).callCard
+
   private fun asLookupLink(intent: Intent): Intent {
     if (intent.action != Intent.ACTION_PROCESS_TEXT) return intent
     val text = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString().orEmpty()

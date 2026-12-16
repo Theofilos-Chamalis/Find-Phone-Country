@@ -85,6 +85,46 @@ const pt: Strings = {
   writeDeveloper: 'Escrever para o desenvolvedor',
   version: version => `Versão ${version}`,
   madeBy: name => `Criado por ${name}`,
+
+  callCard: 'Enquanto o telefone toca',
+  on: 'Ativado',
+  off: 'Desativado',
+  callCardTitle: 'Veja quem liga antes de atender',
+  callCardTip:
+    'O país, a região e um aviso para números suspeitos, enquanto o telefone toca.',
+  turnOn: 'Ativar',
+  hideTip: 'Ocultar esta dica',
+  cardShowsTitle: 'Saiba antes de atender',
+  cardShowsBody:
+    'O país, a região e a hora local aparecem na tela da chamada, mesmo com o telefone bloqueado. Nada muda para seus contatos.',
+  cardWarnsTitle: 'Um aviso quando importa',
+  cardWarnsBody:
+    'Avisa sobre números falsos, caros e de vendas. Nem todo golpe é detectado, então tenha cuidado.',
+  cardPrivateTitle: 'Fica no seu telefone',
+  cardPrivateBody:
+    'Funciona sem internet. O app nunca atende, bloqueia ou grava suas chamadas.',
+  oneCallerApp:
+    'O Android permite só um app de identificação de chamadas por vez. Este substitui apps como o Truecaller e pode desativar o filtro de spam do telefone.',
+  callCardReady: 'Tudo pronto',
+  callCardReadyBody:
+    'O cartão aparece quando um número fora dos seus contatos liga. Arraste para mover ou deslize para fechar.',
+  showExample: 'Ver um exemplo',
+  turnOff: 'Desativar nas configurações',
+  callCardBlocked: 'Só mais um passo',
+  callCardBlockedBody:
+    'Permita que o app apareça sobre outros apps para o cartão surgir na tela da chamada.',
+  allow: 'Permitir',
+  stillOff: 'Ainda está desativado. Escolha Find Phone Country para ativar.',
+  shortNumber: 'Número curto',
+  fakeTitle: 'Provavelmente um número falso',
+  fakeBody: 'Nenhum número real é assim. Não passe códigos nem senhas.',
+  unverifiedTitle: 'Chamada não confirmada',
+  unverifiedBody:
+    'A rede não conseguiu confirmar este número. Ele pode ser falso.',
+  expensiveTitle: 'Retornar a ligação é caro',
+  expensiveBody: 'Pode custar muito mais que uma ligação normal.',
+  salesTitle: 'Provável ligação de vendas',
+  salesBody: 'Este prefixo é usado para vendas e chamadas automáticas.',
 };
 
 export default pt;

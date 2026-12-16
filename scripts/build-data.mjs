@@ -140,6 +140,7 @@ for (const [tag] of xml.matchAll(/<territory\b[^>]*>/g)) {
       name: englishName(id),
       code,
       portable: /mobileNumberPortableRegion="true"/.test(tag),
+      ...(/mainCountryForCode="true"/.test(tag) && {main: true}),
     };
   }
 }

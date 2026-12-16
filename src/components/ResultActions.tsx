@@ -1,11 +1,10 @@
 import React from 'react';
-import {StyleSheet, Text, View} from 'react-native';
+import {Pressable, StyleSheet, Text, View} from 'react-native';
 
 import {strings} from '../i18n';
 import type {LinkAction} from '../lib/links';
 import {fonts, useTheme} from '../theme';
 import {Icon, type IconName} from './Icon';
-import {Touchable} from './Touchable';
 
 type Props = {
   copied: boolean;
@@ -23,22 +22,37 @@ type ActionButtonProps = {
 const ActionButton = ({icon, label, hint, onPress}: ActionButtonProps) => {
   const theme = useTheme();
   return (
-    <Touchable accessibilityHint={hint} onPress={onPress} style={styles.action}>
-      <Icon name={icon} color={theme.ink} />
-      <Text
-        maxFontSizeMultiplier={1.4}
-        style={[styles.label, {color: theme.ink}]}
-      >
-        {label}
-      </Text>
-    </Touchable>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityHint={hint}
+      onPress={onPress}
+      style={styles.action}
+    >
+      {({pressed}) => (
+        <>
+          <View
+            style={[
+              styles.tile,
+              {backgroundColor: pressed ? theme.softPressed : theme.soft},
+            ]}
+          >
+            <Icon name={icon} color={theme.accent} />
+          </View>
+          <Text
+            maxFontSizeMultiplier={1.4}
+            style={[styles.label, {color: theme.ink}]}
+          >
+            {label}
+          </Text>
+        </>
+      )}
+    </Pressable>
   );
 };
 
 export const ResultActions = ({copied, onCopy, onOpen}: Props) => {
-  const theme = useTheme();
   return (
-    <View style={[styles.row, {borderColor: theme.rule}]}>
+    <View style={styles.row}>
       <ActionButton
         icon="phone"
         label={strings.call}
@@ -70,18 +84,19 @@ export const ResultActions = ({copied, onCopy, onOpen}: Props) => {
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    marginTop: 12,
-    paddingVertical: 4,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
+    marginTop: 16,
   },
   action: {
     flex: 1,
-    minHeight: 64,
+    alignItems: 'center',
+    gap: 6,
+  },
+  tile: {
+    width: 54,
+    height: 54,
+    borderRadius: 19,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 4,
-    borderRadius: 8,
   },
   label: {
     ...fonts.bold,

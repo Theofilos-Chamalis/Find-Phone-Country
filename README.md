@@ -7,8 +7,9 @@ Who called? Type or paste a phone number and see where it is from, instantly and
 <a href="https://play.google.com/store/apps/details?id=com.theofilos.chamalis.findphonecountry"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="64"></a>
 
 <p>
-  <img src="docs/light.png" width="320" alt="A Greek number split into country, area and line, with its area, type and local time">
-  <img src="docs/dark.png" width="320" alt="An Italian mobile number in dark mode, with its carrier">
+  <img src="docs/light.png" width="260" alt="A Greek number split into country, area and line, with its area, type and local time">
+  <img src="docs/call.png" width="260" alt="A card under an incoming call that says the number is from France and likely a sales call">
+  <img src="docs/dark.png" width="260" alt="An Italian mobile number in dark mode, with its carrier">
 </p>
 
 ## What it tells you
@@ -21,23 +22,46 @@ Who called? Type or paste a phone number and see where it is from, instantly and
 
 Results appear while you type. You can also paste a number, pick a contact, or select a number in any other app and choose **Find phone country**. From the result you can call, message, copy or search the web.
 
+## While the phone rings
+
+On Android 10 or newer, the app can show a card when a number outside your contacts calls: the country, area, type and local time, before you answer. Drag it to move it, or swipe it away. It never blocks a call.
+
+The card warns about four things:
+
+| Warning                | When                                                                                                                        |
+| :--------------------- | :-------------------------------------------------------------------------------------------------------------------------- |
+| Probably fake          | No real number has this form                                                                                                |
+| Caller not confirmed   | The network checked the caller's number and the check failed. Few networks do this yet                                      |
+| Likely a sales call    | The prefix is reserved for sales or automated calls. Covers Brazil, Chile, France and its overseas regions, Italy and Spain |
+| Expensive to call back | Premium rate and satellite numbers                                                                                          |
+
+These rules can't catch a scammer who uses an ordinary number, and a number without a warning isn't proof of an honest caller.
+
+The card is off until you turn it on. Android allows one caller ID app at a time, so it replaces apps like Truecaller and may turn off the phone's own spam filter.
+
+## Languages
+
 The app speaks English, Arabic, French, German, Hindi, Indonesian, Portuguese, Russian, Spanish and Turkish. It follows the language of the phone, and on Android 13 or newer you can pick another one in the app’s system settings.
 
 ## Private by design
 
-The app asks for no permissions, not even internet access. Lookups use data that ships inside the app, so numbers never leave the phone.
+The app has no internet permission. Lookups use data that ships inside it, so numbers never leave the phone. Looking up a number needs no permissions at all.
+
+The card needs two things, and only if you turn it on: to be the phone's caller ID app, which tells it the calling number, and to display over other apps. It doesn't read your contacts or call history.
 
 ## How it works
 
 Version 5 is built with React Native 0.89 and TypeScript.
 
-| Part                                      | Where                                                                                                                                  |
-| :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
-| Number parsing and validation             | [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js)                                                               |
-| Areas, carriers and time zones            | Google's [libphonenumber](https://github.com/google/libphonenumber) data, packed by [`scripts/build-data.mjs`](scripts/build-data.mjs) |
-| Lookup                                    | [`src/lib`](src/lib): a binary search over packed text. Only the country you look up is loaded                                         |
-| Texts                                     | [`src/i18n`](src/i18n): one typed file per language                                                                                    |
-| Contact picker, clipboard and SIM country | A small Kotlin module, [`PhoneToolsModule.kt`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/PhoneToolsModule.kt)  |
+| Part                                      | Where                                                                                                                                                                     |
+| :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Number parsing and validation             | [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js)                                                                                                  |
+| Areas, carriers and time zones            | Google's [libphonenumber](https://github.com/google/libphonenumber) data, packed by [`scripts/build-data.mjs`](scripts/build-data.mjs)                                    |
+| Lookup                                    | [`src/lib`](src/lib): a binary search over packed text. Only the country you look up is loaded                                                                            |
+| Warnings                                  | [`src/lib/warnings.ts`](src/lib/warnings.ts): every prefix in one table                                                                                                   |
+| The card for incoming calls               | [`callcard`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/callcard) in Kotlin shows [`src/CallCard.tsx`](src/CallCard.tsx) in a window over the call |
+| Texts                                     | [`src/i18n`](src/i18n): one typed file per language                                                                                                                       |
+| Contact picker, clipboard and SIM country | A small Kotlin module, [`PhoneToolsModule.kt`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/PhoneToolsModule.kt)                                     |
 
 ## Run it
 

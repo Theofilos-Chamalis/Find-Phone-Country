@@ -20,7 +20,7 @@ export const RecentHeader = ({onClear}: {onClear: () => void}) => {
         onPress={onClear}
         style={styles.clear}
       >
-        <Text style={[styles.clearLabel, {color: theme.muted}]}>
+        <Text style={[styles.clearLabel, {color: theme.accent}]}>
           {strings.clear}
         </Text>
       </Touchable>

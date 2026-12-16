@@ -1,6 +1,5 @@
 package com.theofilos.chamalis.findphonecountry
 
-import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -10,7 +9,6 @@ import android.net.Uri
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.telephony.TelephonyManager
 import android.text.format.DateFormat
-import com.facebook.react.bridge.BaseActivityEventListener
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
 import com.theofilos.chamalis.findphonecountry.specs.NativePhoneToolsSpec
@@ -19,34 +17,10 @@ import kotlin.concurrent.thread
 
 class PhoneToolsModule(private val context: ReactApplicationContext) : NativePhoneToolsSpec(context) {
 
-  private var pendingPick: Promise? = null
-
-  private val pickListener =
-      object : BaseActivityEventListener() {
-        override fun onActivityResult(
-            activity: Activity,
-            requestCode: Int,
-            resultCode: Int,
-            data: Intent?,
-        ) {
-          if (requestCode != PICK_REQUEST) return
-          val promise = pendingPick ?: return
-          pendingPick = null
-          val uri = data?.data.takeIf { resultCode == Activity.RESULT_OK }
-          thread {
-            runCatching { uri?.let(::readNumber) }
-                .onSuccess(promise::resolve)
-                .onFailure { promise.reject("PICK_FAILED", it) }
-          }
-        }
-      }
-
-  init {
-    context.addActivityEventListener(pickListener)
-  }
+  private val contactPick = ActivityRequest(context, PICK_REQUEST)
 
   override fun invalidate() {
-    context.removeActivityEventListener(pickListener)
+    contactPick.release()
     super.invalidate()
   }
 
@@ -63,17 +37,15 @@ class PhoneToolsModule(private val context: ReactApplicationContext) : NativePho
   }
 
   override fun pickContactNumber(promise: Promise) {
-    val activity = context.currentActivity
-    if (activity == null) {
-      promise.resolve(null)
-      return
-    }
-    pendingPick?.resolve(null)
-    pendingPick = promise
     try {
-      activity.startActivityForResult(Intent(Intent.ACTION_PICK, Phone.CONTENT_URI), PICK_REQUEST)
+      contactPick.launch(Intent(Intent.ACTION_PICK, Phone.CONTENT_URI)) { picked ->
+        thread {
+          runCatching { picked?.data?.let(::readNumber) }
+              .onSuccess(promise::resolve)
+              .onFailure { promise.reject("PICK_FAILED", it) }
+        }
+      }
     } catch (error: ActivityNotFoundException) {
-      pendingPick = null
       promise.reject("NO_CONTACTS_APP", error)
     }
   }
