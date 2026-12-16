@@ -103,7 +103,10 @@ const de: Strings = {
   turnOn: 'Einschalten',
   hideTip: 'Tipp ausblenden',
   cardShowsBody:
-    'Land, Region und Ortszeit erscheinen auf dem Anrufbildschirm, auch wenn das Handy gesperrt ist. Bei deinen Kontakten ändert sich nichts.',
+    'Land, Region und Ortszeit erscheinen auf dem Anrufbildschirm, auch wenn das Handy gesperrt ist.',
+  savedContactsTitle: 'Keine Karte bei gespeicherten Kontakten',
+  savedContactsBody:
+    'Android meldet der App nur Nummern, die du nicht gespeichert hast. Ruf zum Testen von so einer Nummer an.',
   cardWarnsBody:
     'Warnt vor gefälschten und teuren Nummern sowie Werbeanrufen. Nicht jeder Betrug wird erkannt, also bleib vorsichtig.',
   cardPrivateBody:

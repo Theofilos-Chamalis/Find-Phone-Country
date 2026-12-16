@@ -29,6 +29,8 @@ Results appear while you type. You can also paste a number, pick a contact, or s
 
 On Android 10 or newer, the app can show a card when a number outside your contacts calls: the country, area, type and local time, before you answer. Drag it to move it, or swipe it away. It never blocks a call.
 
+Saved contacts don't show the card: Android tells a caller ID app about them only if it can read your contacts, and this app can't. To test the card, call from a number you haven't saved.
+
 The card warns about four things:
 
 | Warning                | When                                                                                                                              |

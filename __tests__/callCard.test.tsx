@@ -6,6 +6,8 @@ import App from '../src/App';
 import CallCard from '../src/CallCard';
 import CallCardModule from '../src/native/NativeCallCard';
 
+const SAVED_CONTACTS = 'Saved contacts don’t show the card';
+
 const setStatus = (status: string) =>
   jest.mocked(CallCardModule.getStatus).mockReturnValue(status);
 
@@ -39,8 +41,10 @@ test('turns on from the tip, which then goes away', async () => {
   await fireEvent.press(
     await screen.findByText('See who’s calling before you answer'),
   );
+  expect(screen.getByText(SAVED_CONTACTS)).toBeOnTheScreen();
   await fireEvent.press(screen.getAllByText('Turn on').at(-1)!);
   expect(await screen.findByText('It’s on')).toBeOnTheScreen();
+  expect(screen.getByText(SAVED_CONTACTS)).toBeOnTheScreen();
   expect(screen.queryByLabelText('Hide this tip')).toBeNull();
   await fireEvent.press(screen.getByText('Show an example'));
   expect(CallCardModule.showExample).toHaveBeenCalledWith('+442079460958');

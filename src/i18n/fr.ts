@@ -103,7 +103,10 @@ const fr: Strings = {
   turnOn: 'Activer',
   hideTip: 'Masquer ce conseil',
   cardShowsBody:
-    'Le pays, la région et l’heure locale s’affichent sur l’écran d’appel, même si le téléphone est verrouillé. Rien ne change pour vos contacts.',
+    'Le pays, la région et l’heure locale s’affichent sur l’écran d’appel, même si le téléphone est verrouillé.',
+  savedContactsTitle: 'Pas de carte pour les contacts enregistrés',
+  savedContactsBody:
+    'Android ne signale à l’appli que les numéros que vous n’avez pas enregistrés. Pour tester la carte, appelez depuis l’un d’eux.',
   cardWarnsBody:
     'Signale les numéros faux, coûteux et commerciaux. Toutes les arnaques ne sont pas détectées, restez prudent.',
   cardPrivateBody:

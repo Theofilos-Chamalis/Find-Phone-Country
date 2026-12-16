@@ -103,7 +103,10 @@ const id: Strings = {
   turnOn: 'Aktifkan',
   hideTip: 'Sembunyikan tips ini',
   cardShowsBody:
-    'Negara, wilayah, dan waktu setempat muncul di layar panggilan, bahkan saat ponsel terkunci. Kontak Anda tidak terpengaruh.',
+    'Negara, wilayah, dan waktu setempat muncul di layar panggilan, bahkan saat ponsel terkunci.',
+  savedContactsTitle: 'Kontak tersimpan tidak memunculkan kartu',
+  savedContactsBody:
+    'Android hanya memberi tahu aplikasi tentang nomor yang belum Anda simpan. Untuk mencoba kartu, telepon dari nomor seperti itu.',
   cardWarnsBody:
     'Memperingatkan nomor palsu, mahal, dan penjualan. Tidak semua penipuan terdeteksi, jadi tetap waspada.',
   cardPrivateBody:

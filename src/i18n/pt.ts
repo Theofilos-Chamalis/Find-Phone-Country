@@ -103,7 +103,10 @@ const pt: Strings = {
   turnOn: 'Ativar',
   hideTip: 'Ocultar esta dica',
   cardShowsBody:
-    'O país, a região e a hora local aparecem na tela da chamada, mesmo com o telefone bloqueado. Nada muda para seus contatos.',
+    'O país, a região e a hora local aparecem na tela da chamada, mesmo com o telefone bloqueado.',
+  savedContactsTitle: 'Contatos salvos não mostram o cartão',
+  savedContactsBody:
+    'O Android só informa ao app os números que você não salvou. Para testar o cartão, ligue de um deles.',
   cardWarnsBody:
     'Avisa sobre números falsos, caros e de vendas. Nem todo golpe é detectado, então tenha cuidado.',
   cardPrivateBody:

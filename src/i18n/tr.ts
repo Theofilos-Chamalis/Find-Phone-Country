@@ -101,7 +101,10 @@ const tr: Strings = {
   turnOn: 'Aç',
   hideTip: 'Bu ipucunu gizle',
   cardShowsBody:
-    'Ülke, bölge ve yerel saat, telefon kilitliyken bile arama ekranında görünür. Kişileriniz için bir şey değişmez.',
+    'Ülke, bölge ve yerel saat, telefon kilitliyken bile arama ekranında görünür.',
+  savedContactsTitle: 'Kayıtlı kişiler aradığında kart görünmez',
+  savedContactsBody:
+    'Android, uygulamaya yalnızca kaydetmediğiniz numaraları bildirir. Kartı denemek için böyle bir numaradan arayın.',
   cardWarnsBody:
     'Sahte, pahalı ve satış amaçlı numaralara karşı uyarır. Her dolandırıcılığı yakalayamaz, dikkatli olun.',
   cardPrivateBody:

@@ -102,7 +102,10 @@ const es: Strings = {
   turnOn: 'Activar',
   hideTip: 'Ocultar este consejo',
   cardShowsBody:
-    'El país, la zona y la hora local aparecen en la pantalla de llamada, incluso con el teléfono bloqueado. Tus contactos no cambian.',
+    'El país, la zona y la hora local aparecen en la pantalla de llamada, incluso con el teléfono bloqueado.',
+  savedContactsTitle: 'Los contactos guardados no muestran la tarjeta',
+  savedContactsBody:
+    'Android solo avisa a la app de los números que no has guardado. Para probar la tarjeta, llama desde uno de ellos.',
   cardWarnsBody:
     'Avisa de números falsos, caros y comerciales. No detecta todas las estafas, así que ve con cuidado.',
   cardPrivateBody:

@@ -100,7 +100,10 @@ const en = {
   turnOn: 'Turn on',
   hideTip: 'Hide this tip',
   cardShowsBody:
-    'The country, area and local time appear on the call screen, even when the phone is locked. Your contacts are left alone.',
+    'The country, area and local time appear on the call screen, even when the phone is locked.',
+  savedContactsTitle: 'Saved contacts don’t show the card',
+  savedContactsBody:
+    'Android tells the app only about numbers you haven’t saved. To test the card, call from one of those.',
   cardWarnsBody:
     'Warns about fake, expensive and sales numbers. It can’t catch every scam, so stay careful.',
   cardPrivateBody:

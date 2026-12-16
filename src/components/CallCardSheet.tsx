@@ -29,11 +29,19 @@ const TITLES: Record<CallCardStatus, string> = {
   on: strings.callCardReady,
 };
 
-const FACTS: Fact[] = [
+const SAVED_CONTACTS: Fact = {
+  title: strings.savedContactsTitle,
+  body: strings.savedContactsBody,
+};
+
+const OFFER_FACTS: Fact[] = [
   {body: strings.cardShowsBody},
   {body: strings.cardWarnsBody},
   {body: strings.cardPrivateBody},
+  SAVED_CONTACTS,
 ];
+
+const READY_FACTS: Fact[] = [{body: strings.callCardReadyBody}, SAVED_CONTACTS];
 
 const Preview = () => {
   const result = lookup(EXAMPLE, undefined);
@@ -74,14 +82,12 @@ export const CallCardSheet = ({visible, status, onTurnOn, onClose}: Props) => {
     <Sheet title={TITLES[status]} visible={visible} onClose={onClose}>
       <ScrollView contentContainerStyle={styles.content}>
         <Preview />
-        {status === 'off' ? (
-          <Facts facts={FACTS} />
-        ) : (
+        {status === 'blocked' ? (
           <Text style={[styles.body, {color: theme.muted}]}>
-            {status === 'on'
-              ? strings.callCardReadyBody
-              : strings.callCardBlockedBody}
+            {strings.callCardBlockedBody}
           </Text>
+        ) : (
+          <Facts facts={status === 'on' ? READY_FACTS : OFFER_FACTS} />
         )}
       </ScrollView>
       <View style={styles.footer}>
