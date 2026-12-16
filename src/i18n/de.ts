@@ -82,9 +82,9 @@ const de: Strings = {
   privateTitle: 'Privat und offline',
   privateBody:
     'Jede Suche läuft nur auf diesem Handy. Die App hat keinen Internetzugriff, deine Nummern verlassen es also nie.',
-  dataTitle: 'Offene Daten von Google',
+  dataTitle: 'Offene Daten',
   dataBody:
-    'Länder, Regionen, Anbieter und Zeitzonen stammen aus libphonenumber. Angezeigt wird der Anbieter, der die Nummer zuerst vergeben hat. Beim Wechsel kann man seine Nummer behalten.',
+    'Länder, Regionen, Anbieter und Zeitzonen stammen aus Googles libphonenumber, virtuelle und VoIP-Nummern aus öffentlichen Registern der Telekommunikationsbehörden. Angezeigt wird der Anbieter, der die Nummer zuerst vergeben hat. Beim Wechsel kann man seine Nummer behalten.',
   selectTitle: 'Funktioniert aus anderen Apps',
   selectBody:
     'Markiere eine Nummer in einer anderen App und wähle im Menü „Land der Nummer finden“.',

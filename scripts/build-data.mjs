@@ -8,6 +8,8 @@ import {
 } from 'node:fs';
 import {join} from 'node:path';
 
+import {pack} from './records.mjs';
+
 const source = process.argv[2];
 if (!source || !existsSync(join(source, 'resources/PhoneNumberMetadata.xml'))) {
   console.error(
@@ -18,7 +20,6 @@ if (!source || !existsSync(join(source, 'resources/PhoneNumberMetadata.xml'))) {
 
 const resources = join(source, 'resources');
 const out = new URL('../src/data/', import.meta.url).pathname;
-const OFFSET_WIDTH = 4;
 const LANGUAGES = ['ar', 'de', 'es', 'fr', 'hi', 'id', 'pt', 'ru', 'tr'];
 const CORRECTIONS = {
   ru: {7495: 'г. Москва', 7496: 'Московская обл.'},
@@ -35,39 +36,6 @@ const readPrefixes = file =>
       return [line.slice(0, at).trim(), line.slice(at + 1).trim()];
     })
     .filter(([prefix]) => /^\d+$/.test(prefix));
-
-const dropRedundant = entries => {
-  const all = new Map(entries);
-  return entries.filter(([prefix, name]) => {
-    for (let n = prefix.length - 1; n > 0; n--) {
-      const parent = all.get(prefix.slice(0, n));
-      if (parent !== undefined) {
-        return parent !== name;
-      }
-    }
-    return name !== '';
-  });
-};
-
-const pack = (entries, skip) => {
-  const kept = dropRedundant(entries);
-  if (!kept.length) {
-    return undefined;
-  }
-  let names = '';
-  const offsets = new Map();
-  for (const name of [...new Set(kept.map(entry => entry[1]))].sort()) {
-    offsets.set(name, names.length.toString(36).padStart(OFFSET_WIDTH, '0'));
-    names += `${name}\n`;
-  }
-  const byLength = {};
-  for (const [prefix, name] of kept.sort(([a], [b]) => (a < b ? -1 : 1))) {
-    const digits = prefix.slice(skip);
-    byLength[digits.length] =
-      (byLength[digits.length] ?? '') + digits + offsets.get(name);
-  }
-  return {names, prefixes: byLength};
-};
 
 const readFolder = folder => {
   const result = {};
@@ -111,7 +79,7 @@ writeFileSync(
 writeFileSync(
   join(out, 'timezones.json'),
   `${JSON.stringify(
-    pack(readPrefixes(join(resources, 'timezones/map_data.txt')), 0),
+    pack(readPrefixes(join(resources, 'timezones/map_data.txt'))),
   )}\n`,
 );
 

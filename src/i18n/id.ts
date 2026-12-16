@@ -82,9 +82,9 @@ const id: Strings = {
   privateTitle: 'Privat dan offline',
   privateBody:
     'Semua pencarian dilakukan di ponsel ini. Aplikasi tidak memiliki izin internet, jadi nomor Anda tidak pernah keluar dari ponsel.',
-  dataTitle: 'Data terbuka dari Google',
+  dataTitle: 'Data terbuka',
   dataBody:
-    'Data negara, wilayah, operator, dan zona waktu berasal dari libphonenumber. Operator yang ditampilkan adalah yang pertama memberikan nomor itu; nomor bisa tetap dipakai saat berganti operator.',
+    'Data negara, wilayah, operator, dan zona waktu berasal dari libphonenumber milik Google, sedangkan nomor virtual dan VoIP dari daftar publik regulator telekomunikasi. Operator yang ditampilkan adalah yang pertama memberikan nomor itu; nomor bisa tetap dipakai saat berganti operator.',
   selectTitle: 'Bisa dari aplikasi lain',
   selectBody:
     'Pilih nomor di aplikasi lain, lalu ketuk “Cari negara nomor ini” di menu.',

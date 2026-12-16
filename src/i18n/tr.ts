@@ -81,9 +81,9 @@ const tr: Strings = {
   privateTitle: 'Gizli ve çevrimdışı',
   privateBody:
     'Her sorgu bu telefonda yapılır. Uygulamanın internet izni yoktur; numaralarınız telefonunuzdan asla çıkmaz.',
-  dataTitle: 'Google’ın açık verileri',
+  dataTitle: 'Açık veriler',
   dataBody:
-    'Ülke, bölge, operatör ve saat dilimi bilgileri libphonenumber’dan gelir. Gösterilen operatör, numarayı ilk veren operatördür; operatör değiştirirken numara korunabilir.',
+    'Ülke, bölge, operatör ve saat dilimi bilgileri Google’ın libphonenumber verilerinden, sanal ve VoIP numaralar ise kamuya açık telekom kayıtlarından gelir. Gösterilen operatör, numarayı ilk veren operatördür; operatör değiştirirken numara korunabilir.',
   selectTitle: 'Diğer uygulamalardan çalışır',
   selectBody:
     'Başka bir uygulamada bir numara seçin ve menüden “Numaranın ülkesini bul” seçeneğine dokunun.',

@@ -79,9 +79,9 @@ const en = {
   privateTitle: 'Private and offline',
   privateBody:
     'Every lookup happens on this phone. The app has no internet permission, so your numbers never leave it.',
-  dataTitle: 'Open data from Google',
+  dataTitle: 'Open data',
   dataBody:
-    'Countries, areas, carriers and time zones come from libphonenumber. The carrier is the one the number was first given to; people can keep their number when they switch.',
+    'Countries, areas, carriers and time zones come from Google’s libphonenumber, and virtual and VoIP numbers from public telecom registers. The carrier is the one the number was first given to; people can keep their number when they switch.',
   selectTitle: 'Works from other apps',
   selectBody:
     'Select a number in any other app and choose “Find phone country” from the menu.',

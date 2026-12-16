@@ -21,6 +21,28 @@ test('recognises companies that rent out numbers', () => {
   expect(typeOf('+33612345678')).toBe('MOBILE');
 });
 
+test('recognises Canadian codes held by internet phone companies', () => {
+  expect(typeOf('+12042021234')).toBe('VOIP');
+});
+
+test.each([
+  ['+302100142345', 'Zadarma'],
+  ['+34822272123', 'Twilio'],
+  ['+4920187462123', 'Twilio'],
+  ['+31853210123', 'Twilio'],
+  ['+33189623456', 'Onoff'],
+  ['+33187651234', 'DIDWW'],
+])('recognises that %s was rented out by %s', (number, carrier) => {
+  expect(lookup(number, undefined)).toMatchObject({
+    lineType: 'VIRTUAL',
+    carrier,
+  });
+});
+
+test('keeps toll-free and premium types of rented numbers', () => {
+  expect(typeOf('+33801240000')).toBe('TOLL_FREE');
+});
+
 test('names the Indian series for promotions and banks', () => {
   expect(typeOf('+911401234567')).toBe('PROMOTIONAL');
   expect(typeOf('+911600123456')).toBe('OFFICIAL');

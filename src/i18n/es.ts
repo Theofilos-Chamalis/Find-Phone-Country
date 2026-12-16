@@ -81,9 +81,9 @@ const es: Strings = {
   privateTitle: 'Privada y sin conexión',
   privateBody:
     'Cada búsqueda se hace en este teléfono. La app no tiene permiso de internet, así que tus números nunca salen de él.',
-  dataTitle: 'Datos abiertos de Google',
+  dataTitle: 'Datos abiertos',
   dataBody:
-    'Los países, zonas, operadores y husos horarios vienen de libphonenumber. El operador es el que asignó el número al principio; al cambiar de operador se puede conservar el número.',
+    'Los países, zonas, operadores y husos horarios vienen de libphonenumber, de Google; los números virtuales y VoIP, de los registros públicos de telecomunicaciones. El operador es el que asignó el número al principio; al cambiar de operador se puede conservar el número.',
   selectTitle: 'Funciona desde otras apps',
   selectBody:
     'Selecciona un número en cualquier otra app y elige “Buscar país del número” en el menú.',

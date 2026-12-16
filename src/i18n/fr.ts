@@ -82,9 +82,9 @@ const fr: Strings = {
   privateTitle: 'Privé et hors ligne',
   privateBody:
     'Chaque recherche se fait sur ce téléphone. L’appli n’a pas accès à Internet : vos numéros n’en sortent jamais.',
-  dataTitle: 'Données ouvertes de Google',
+  dataTitle: 'Données ouvertes',
   dataBody:
-    'Les pays, régions, opérateurs et fuseaux horaires viennent de libphonenumber. L’opérateur affiché est celui d’origine : on peut garder son numéro en changeant d’opérateur.',
+    'Les pays, régions, opérateurs et fuseaux horaires viennent de libphonenumber, de Google ; les numéros virtuels et VoIP, des registres publics des télécoms. L’opérateur affiché est celui d’origine : on peut garder son numéro en changeant d’opérateur.',
   selectTitle: 'Depuis vos autres applis',
   selectBody:
     'Sélectionnez un numéro dans une autre appli, puis choisissez « Trouver le pays du numéro » dans le menu.',

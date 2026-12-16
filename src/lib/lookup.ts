@@ -6,11 +6,11 @@ import {
 } from 'libphonenumber-js/max';
 
 import {codes} from '../data/codes';
+import {findCarrier} from './carriers';
 import {getCountry, mainCountryOf, type Country} from './countries';
 import {refineLineType, type LineType} from './lineType';
 import {cleanNumber} from './number';
 import {findArea, findTimeZones} from './places';
-import {findPrefix} from './prefixes';
 import {isSalesNumber} from './salesPrefixes';
 import {splitNumber, type Segment} from './segments';
 
@@ -30,8 +30,6 @@ export type Lookup = {
   timeZones: string[];
   segments: Segment[];
 };
-
-const CARRIER_TYPES = new Set(['MOBILE', 'FIXED_LINE_OR_MOBILE', 'PAGER']);
 
 const SHARED_CODES = new Set(['1', '7']);
 
@@ -81,10 +79,7 @@ const read = (
     (SHARED_CODES.has(callingCode) ? undefined : mainCountryOf(callingCode));
   const data = valid ? codes[callingCode]?.() : undefined;
   const area = findArea(data?.areas, type, callingCode, digits, country);
-  const carrier =
-    type && CARRIER_TYPES.has(type)
-      ? findPrefix(data?.carriers, digits)
-      : undefined;
+  const carrier = findCarrier(data?.carriers, type, callingCode, digits);
 
   const international = parsed?.formatInternational() ?? typed.getChars();
   const formatted =

@@ -16,10 +16,10 @@ Who called? Type or paste a phone number and see where it is from, instantly and
 
 - **Country and area**, such as Thessaloniki, Greece
 - **Type**: mobile, landline, toll-free, premium rate and more
-- **VoIP or calling app numbers**, in the US and the countries that keep them in their own range
-- **Virtual or burner numbers**, when the number was given to a company that rents numbers out
+- **VoIP or calling app numbers**, in the US, Canada and the countries that keep them in their own range
+- **Virtual or burner numbers**, when the number was given to a company that rents numbers out. Covers mobiles in many countries, and landlines in France, Germany, Greece, the Netherlands and Spain
 - **India's reserved series**: 140 for promotional calls, 1600 for banks and government services
-- **Carrier** the number was first given to, for mobiles
+- **Carrier** the number was first given to, for mobiles and rented numbers
 - **Local time** there, so you know before you call back
 - **Which digits mean what**: country, area or network, and line
 
@@ -31,14 +31,16 @@ On Android 10 or newer, the app can show a card when a number outside your conta
 
 The card warns about four things:
 
-| Warning                | When                                                                                                                        |
-| :--------------------- | :-------------------------------------------------------------------------------------------------------------------------- |
-| Probably fake          | No real number has this form                                                                                                |
-| Caller not confirmed   | The network checked the caller's number and the check failed. Few networks do this yet                                      |
-| Likely a sales call    | The prefix is reserved for sales or automated calls. Covers Brazil, Chile, France and its overseas regions, Italy and Spain |
-| Expensive to call back | Premium rate and satellite numbers                                                                                          |
+| Warning                | When                                                                                                                              |
+| :--------------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| Probably fake          | No real number has this form                                                                                                      |
+| Caller not confirmed   | The network checked the caller's number and the check failed. Few networks do this yet                                            |
+| Likely a sales call    | The prefix is reserved for sales or automated calls. Covers Brazil, Chile, France and its overseas regions, Italy, Peru and Spain |
+| Expensive to call back | Premium rate and satellite numbers. In the US and Canada, also countries such as Jamaica that look like a local area code         |
 
 These rules can't catch a scammer who uses an ordinary number, and a number without a warning isn't proof of an honest caller.
+
+The app has no list of reported numbers on purpose. In the US complaint records from July to September 2026, 93% of the numbers were reported only once, and fewer than 2% of those from early July were still being reported in late August. Such a list would mostly blame people whose number was faked.
 
 The card is off until you turn it on. Android allows one caller ID app at a time, so it replaces apps like Truecaller and may turn off the phone's own spam filter.
 
@@ -62,17 +64,18 @@ The [privacy policy](PRIVACY.md) has the details.
 
 Version 5 is built with React Native 0.89 and TypeScript.
 
-| Part                                      | Where                                                                                                                                                                     |
-| :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Number parsing and validation             | [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js)                                                                                                  |
-| Areas, carriers and time zones            | Google's [libphonenumber](https://github.com/google/libphonenumber) data, packed by [`scripts/build-data.mjs`](scripts/build-data.mjs)                                    |
-| US numbers held by VoIP companies         | Public [NANPA](https://nanpa.com/reports/thousands-block-reports/region) block records, packed by [`scripts/build-us-voip.mjs`](scripts/build-us-voip.mjs)                |
-| The world map                             | Public domain [Natural Earth](https://www.naturalearthdata.com) shapes, drawn by [`scripts/build-map.mjs`](scripts/build-map.mjs)                                         |
-| Lookup                                    | [`src/lib`](src/lib): a binary search over packed text. Only the country you look up is loaded                                                                            |
-| Warnings                                  | [`src/lib/warnings.ts`](src/lib/warnings.ts), with the sales prefixes in [`salesPrefixes.ts`](src/lib/salesPrefixes.ts)                                                   |
-| The card for incoming calls               | [`callcard`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/callcard) in Kotlin shows [`src/CallCard.tsx`](src/CallCard.tsx) in a window over the call |
-| Texts                                     | [`src/i18n`](src/i18n): one typed file per language                                                                                                                       |
-| Contact picker, clipboard and SIM country | A small Kotlin module, [`PhoneToolsModule.kt`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/PhoneToolsModule.kt)                                     |
+| Part                                           | Where                                                                                                                                                                                                      |
+| :--------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Number parsing and validation                  | [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js)                                                                                                                                   |
+| Areas, carriers and time zones                 | Google's [libphonenumber](https://github.com/google/libphonenumber) data, packed by [`scripts/build-data.mjs`](scripts/build-data.mjs)                                                                     |
+| US and Canadian numbers held by VoIP companies | Public [NANPA](https://nanpa.com/reports/thousands-block-reports/region) and [CNAC](https://www.cnac.ca/co_codes/co_code_status.htm) records, packed by [`scripts/build-voip.mjs`](scripts/build-voip.mjs) |
+| European numbers held by rental companies      | The public registers of five regulators, packed by [`scripts/build-renters.mjs`](scripts/build-renters.mjs). The companies are in [`numberRenters.json`](src/lib/numberRenters.json)                       |
+| The world map                                  | Public domain [Natural Earth](https://www.naturalearthdata.com) shapes, drawn by [`scripts/build-map.mjs`](scripts/build-map.mjs)                                                                          |
+| Lookup                                         | [`src/lib`](src/lib): a binary search over packed text. Only the country you look up is loaded                                                                                                             |
+| Warnings                                       | [`src/lib/warnings.ts`](src/lib/warnings.ts), with the sales prefixes in [`salesPrefixes.ts`](src/lib/salesPrefixes.ts)                                                                                    |
+| The card for incoming calls                    | [`callcard`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/callcard) in Kotlin shows [`src/CallCard.tsx`](src/CallCard.tsx) in a window over the call                                  |
+| Texts                                          | [`src/i18n`](src/i18n): one typed file per language                                                                                                                                                        |
+| Contact picker, clipboard and SIM country      | A small Kotlin module, [`PhoneToolsModule.kt`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/PhoneToolsModule.kt)                                                                      |
 
 ## Run it
 
@@ -100,10 +103,25 @@ git clone --depth 1 https://github.com/google/libphonenumber.git ../libphonenumb
 npm run data -- ../libphonenumber
 ```
 
-For US numbers, download the augmented file with all thousands-blocks from [NANPA](https://nanpa.com/reports/thousands-block-reports/region), unzip it and run:
+For US and Canadian numbers, download the augmented file with all thousands-blocks from [NANPA](https://nanpa.com/reports/thousands-block-reports/region) and the file with all area codes from [CNAC](https://www.cnac.ca/co_codes/co_code_status.htm), unzip them and run:
 
 ```bash
-npm run data:us -- ThousandsBlockAssignment_All_Augmented.txt
+npm run data:voip -- ThousandsBlockAssignment_All_Augmented.txt COCodeStatus_ALL.csv
+```
+
+For rented numbers in Europe, put these files in one folder:
+
+| Country     | Regulator | File                                                                                                                                                                |
+| :---------- | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| France      | Arcep     | [`MAJNUM.csv`](https://www.data.gouv.fr/datasets/ressources-en-numerotation-telephonique)                                                                           |
+| Germany     | BNetzA    | `NVONB.*.csv` from the [directory of number blocks](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/ONRufnr/Verzeichnisse/start.html) |
+| Greece      | EETT      | `greece.json`, see below                                                                                                                                            |
+| Netherlands | ACM       | `nummers.csv` from the [number register](https://www.acm.nl/nl/telefoonnummers-zoeken)                                                                              |
+| Spain       | CNMC      | `geograficos.txt` and `moviles.txt` from [`bd-num.zip`](https://numeracionyoperadores.cnmc.es/bd-num.zip)                                                           |
+
+```bash
+curl 'https://eregistry.eett.gr/api/v2/blocks?page=[1-150]' > <folder>/greece.json
+npm run data:renters -- <folder>
 ```
 
 The map rarely needs an update. To redraw it, put `ne_50m_land`, `ne_10m_admin_0_countries` and `ne_50m_admin_0_map_subunits` from [Natural Earth's GeoJSON files](https://github.com/nvkelso/natural-earth-vector/tree/master/geojson) in one folder and run:
@@ -112,11 +130,11 @@ The map rarely needs an update. To redraw it, put `ne_50m_land`, `ne_10m_admin_0
 npm run data:map -- <folder>
 ```
 
-The current data is from libphonenumber 9.0.45 and NANPA's file of 16 December 2026. Neither knows when a number moves to another company, so the type of a US number is a good guess, not a fact.
+The current data is from libphonenumber 9.0.45 and the registers as of 16 December 2026 (Arcep 11 December, BNetzA 4 December). None of them knows when a number moves to another company, so a VoIP or virtual number is a good guess, not a fact.
 
 ## Credits
 
-Phone data © Google, Apache 2.0. US block records from NANPA. Map made with Natural Earth. Icons by [Lucide](https://lucide.dev), ISC. Typeface: IBM Plex Sans Condensed, SIL Open Font License.
+Phone data © Google, Apache 2.0. US and Canadian records from NANPA and CNAC. European records from Arcep (Licence Ouverte), BNetzA, EETT, ACM and CNMC. Map made with Natural Earth. Icons by [Lucide](https://lucide.dev), ISC. Typeface: IBM Plex Sans Condensed, SIL Open Font License.
 
 ## Licence
 
