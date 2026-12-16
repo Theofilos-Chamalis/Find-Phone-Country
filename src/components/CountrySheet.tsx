@@ -7,6 +7,7 @@ import {englishName, listCountries} from '../lib/countries';
 import {latinFonts, fonts, radii, useTheme} from '../theme';
 import {Flag} from './Flag';
 import {Icon} from './Icon';
+import {KeyboardBacking} from './KeyboardBacking';
 import {Sheet} from './Sheet';
 import {Touchable} from './Touchable';
 
@@ -108,6 +109,7 @@ const CountryList = ({
 export const CountrySheet = ({visible, selected, onSelect, onClose}: Props) => (
   <Sheet fill title={strings.yourCountry} visible={visible} onClose={onClose}>
     <CountryList selected={selected} onSelect={onSelect} />
+    <KeyboardBacking />
   </Sheet>
 );
 

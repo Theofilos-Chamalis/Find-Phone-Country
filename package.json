@@ -44,7 +44,7 @@
   },
   "codegenConfig": {
     "name": "PhoneToolsSpec",
-    "type": "modules",
+    "type": "all",
     "jsSrcsDir": "src/native",
     "android": {
       "javaPackageName": "com.theofilos.chamalis.findphonecountry.specs"

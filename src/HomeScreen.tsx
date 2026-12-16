@@ -22,6 +22,7 @@ import {ConfirmSheet} from './components/ConfirmSheet';
 import {CountryHero} from './components/CountryHero';
 import {CountrySheet} from './components/CountrySheet';
 import {HistoryRow} from './components/HistoryRow';
+import {KeyboardBacking} from './components/KeyboardBacking';
 import {Notice} from './components/Notice';
 import {NumberPanel} from './components/NumberPanel';
 import {RecentHeader} from './components/RecentHeader';
@@ -201,6 +202,7 @@ export const HomeScreen = () => {
           </>
         }
       />
+      <KeyboardBacking />
       <CountrySheet
         visible={sheet === 'country'}
         selected={home}
