@@ -173,6 +173,7 @@ export const HomeScreen = () => {
                 <Result
                   key={`${result.country?.id} ${result.status}`}
                   result={result}
+                  home={home}
                   copied={copied === result.e164}
                   onCopy={() => copy(result)}
                   onOpen={action => open(action, result)}

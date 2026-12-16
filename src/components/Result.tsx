@@ -16,6 +16,7 @@ import {WarningNote} from './WarningNote';
 
 type Props = {
   result: Lookup;
+  home: string | undefined;
   copied: boolean;
   onCopy: () => void;
   onOpen: (action: LinkAction) => void;
@@ -27,10 +28,10 @@ const STATUS: Record<Exclude<LookupStatus, 'valid'>, string> = {
   invalid: strings.invalid,
 };
 
-const Details = ({result}: {result: Lookup}) => {
+const Details = ({result, home}: Pick<Props, 'result' | 'home'>) => {
   const theme = useTheme();
   const {country, area, carrier, lineType, segments} = result;
-  const warning = warningFor(result);
+  const warning = warningFor(result, home);
   return (
     <>
       <NumberParts segments={segments} />
@@ -60,7 +61,7 @@ const Details = ({result}: {result: Lookup}) => {
   );
 };
 
-export const Result = ({result, copied, onCopy, onOpen}: Props) => {
+export const Result = ({result, home, copied, onCopy, onOpen}: Props) => {
   const theme = useTheme();
   const {status} = result;
   return (
@@ -68,7 +69,7 @@ export const Result = ({result, copied, onCopy, onOpen}: Props) => {
       <Appear>
         <Card style={styles.card}>
           {status === 'valid' ? (
-            <Details result={result} />
+            <Details result={result} home={home} />
           ) : (
             <Text
               style={[

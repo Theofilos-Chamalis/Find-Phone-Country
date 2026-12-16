@@ -28,7 +28,7 @@ const CallCard = ({number, isUnverified}: Props) => {
     <Appear kind="drop" style={styles.space}>
       <CallerCard
         result={result}
-        warning={callWarningFor(result, isUnverified)}
+        warning={callWarningFor(result, home, isUnverified)}
         onClose={() => CallCardModule.hide()}
       />
     </Appear>

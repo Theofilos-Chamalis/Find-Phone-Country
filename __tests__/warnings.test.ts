@@ -3,12 +3,12 @@ import {callWarningFor, warningFor} from '../src/lib/warnings';
 
 const typed = (number: string, home?: string) => {
   const result = lookup(number, home);
-  return result && warningFor(result);
+  return result && warningFor(result, home);
 };
 
 const calling = (number: string, {home = 'GR', isUnverified = false} = {}) => {
   const result = lookup(number, home);
-  return result && callWarningFor(result, isUnverified);
+  return result && callWarningFor(result, home, isUnverified);
 };
 
 test.each([
@@ -21,6 +21,7 @@ test.each([
   ['+390844123456'],
   ['+553031234567'],
   ['+56809123456'],
+  ['+51500123456'],
 ])('recognises the sales prefix of %s', number => {
   expect(typed(number)).toBe('sales');
 });
@@ -45,6 +46,15 @@ test('warns about numbers that are expensive to call back', () => {
   expect(typed('+34803123456')).toBe('expensive');
   expect(typed('+8816123456789')).toBe('expensive');
   expect(typed('+979123456789')).toBe('expensive');
+});
+
+test('warns North Americans about countries that look like a local area code', () => {
+  expect(typed('+18762345678', 'US')).toBe('expensive');
+  expect(calling('+18762345678', {home: 'CA'})).toBe('expensive');
+  expect(typed('+17872345678', 'US')).toBeUndefined();
+  expect(typed('+14165551234', 'US')).toBeUndefined();
+  expect(typed('+18762345678', 'JM')).toBeUndefined();
+  expect(typed('+18762345678', 'GR')).toBeUndefined();
 });
 
 test('warns about calls from numbers that cannot exist', () => {
