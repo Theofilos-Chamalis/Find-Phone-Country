@@ -3,15 +3,15 @@ import {StyleSheet, Text, View} from 'react-native';
 
 import {displayName} from '../../app.json';
 import {useMinute} from '../hooks/useMinute';
-import {leftToRight, strings} from '../i18n';
+import {joinDetails, leftToRight, strings} from '../i18n';
 import {localTime} from '../lib/localTime';
 import type {Lookup} from '../lib/lookup';
-import {LINE_TYPES} from '../lib/lineTypes';
+import {LINE_TYPE_NAMES} from '../lib/lineTypeTexts';
 import type {Warning} from '../lib/warnings';
 import {WARNING_TEXTS} from '../lib/warningTexts';
-import {fonts, gradients, latinFonts} from '../theme';
+import {callColors, fonts, latinFonts} from '../theme';
 import {Flag} from './Flag';
-import {Icon, type IconName} from './Icon';
+import {Icon} from './Icon';
 import {RoundButton} from './RoundButton';
 
 type Props = {
@@ -21,46 +21,45 @@ type Props = {
 };
 
 const WHITE = '#FFFFFF';
-const FAINT = '#FFFFFF2B';
-const FAINT_PRESSED = '#FFFFFF59';
+const RULE = '#FFFFFF40';
+const PRESSED = '#FFFFFF33';
 const MAX_FONT_SCALE = 1.3;
 
 const BACKGROUNDS: Record<Warning, string> = {
-  fake: gradients.danger,
-  unverified: gradients.danger,
-  expensive: gradients.caution,
-  sales: gradients.caution,
+  fake: callColors.danger,
+  unverified: callColors.danger,
+  expensive: callColors.caution,
+  sales: callColors.caution,
 };
 
 const describe = ({status, area, lineType}: Lookup): string =>
   status === 'incomplete'
     ? strings.shortNumber
-    : [area, lineType && LINE_TYPES[lineType]].filter(Boolean).join(' · ');
+    : joinDetails(area, lineType && LINE_TYPE_NAMES[lineType]);
 
-const Chip = ({icon, text}: {icon: IconName; text: string}) => (
-  <View style={styles.chip}>
-    <Icon name={icon} color={WHITE} size={16} />
-    <Text
-      numberOfLines={1}
-      maxFontSizeMultiplier={MAX_FONT_SCALE}
-      style={styles.chipText}
-    >
-      {text}
-    </Text>
-  </View>
+const Line = ({text}: {text: string}) => (
+  <Text
+    numberOfLines={2}
+    maxFontSizeMultiplier={MAX_FONT_SCALE}
+    style={styles.line}
+  >
+    {text}
+  </Text>
 );
 
 export const CallerCard = ({result, warning, onClose}: Props) => {
   const {country, callingCode, carrier, timeZones} = result;
   const time = localTime(timeZones, useMinute());
-  const detail = describe(result);
+  const lines = [describe(result), joinDetails(time?.text, carrier)].filter(
+    Boolean,
+  );
   return (
     <View
       accessibilityLiveRegion="assertive"
       style={[
         styles.card,
         {
-          backgroundImage: warning ? BACKGROUNDS[warning] : gradients.calm,
+          backgroundColor: warning ? BACKGROUNDS[warning] : callColors.normal,
         },
       ]}
     >
@@ -74,7 +73,7 @@ export const CallerCard = ({result, warning, onClose}: Props) => {
             label={strings.close}
             onPress={onClose}
             color={WHITE}
-            pressedColor={FAINT_PRESSED}
+            pressedColor={PRESSED}
             size={36}
             iconSize={20}
             style={styles.close}
@@ -82,9 +81,7 @@ export const CallerCard = ({result, warning, onClose}: Props) => {
         )}
       </View>
       <View style={styles.place}>
-        <View style={styles.flag}>
-          <Flag country={country?.id} size={34} />
-        </View>
+        <Flag country={country?.id} size={40} />
         <View style={styles.texts}>
           <Text
             numberOfLines={2}
@@ -93,25 +90,11 @@ export const CallerCard = ({result, warning, onClose}: Props) => {
           >
             {country?.name ?? leftToRight(`+${callingCode}`)}
           </Text>
-          {detail !== '' && (
-            <Text
-              numberOfLines={2}
-              maxFontSizeMultiplier={MAX_FONT_SCALE}
-              style={styles.detail}
-            >
-              {detail}
-            </Text>
-          )}
+          {lines.map(text => (
+            <Line key={text} text={text} />
+          ))}
         </View>
       </View>
-      {(time || carrier) && (
-        <View style={styles.chips}>
-          {time && (
-            <Chip icon={time.isNight ? 'moon' : 'clock'} text={time.text} />
-          )}
-          {carrier && <Chip icon="radio_tower" text={carrier} />}
-        </View>
-      )}
       {warning && (
         <View style={styles.warning}>
           <Icon name="triangle_alert" color={WHITE} />
@@ -137,44 +120,32 @@ export const CallerCard = ({result, warning, onClose}: Props) => {
 
 const styles = StyleSheet.create({
   card: {
-    gap: 12,
     padding: 16,
-    paddingTop: 12,
-    borderRadius: 28,
-    borderWidth: 1,
-    borderColor: '#FFFFFF33',
+    paddingTop: 10,
+    borderRadius: 14,
     overflow: 'hidden',
   },
   top: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: -6,
-    minHeight: 28,
+    minHeight: 30,
   },
   app: {
-    ...latinFonts.bold,
+    ...latinFonts.medium,
     fontSize: 14,
     lineHeight: 20,
-    color: '#FFFFFFD9',
+    color: '#FFFFFFE0',
   },
   close: {
-    marginEnd: -6,
-    marginVertical: -4,
-    backgroundColor: FAINT,
+    marginEnd: -8,
+    marginVertical: -3,
   },
   place: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
-  },
-  flag: {
-    width: 60,
-    height: 60,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: FAINT,
+    marginTop: 2,
   },
   texts: {
     flex: 1,
@@ -185,40 +156,19 @@ const styles = StyleSheet.create({
     lineHeight: 33,
     color: WHITE,
   },
-  detail: {
+  line: {
     ...fonts.medium,
-    fontSize: 18,
-    lineHeight: 24,
-    color: WHITE,
-  },
-  chips: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 7,
-    maxWidth: '100%',
-    minHeight: 34,
-    paddingHorizontal: 12,
-    borderRadius: 17,
-    backgroundColor: FAINT,
-  },
-  chipText: {
-    flexShrink: 1,
-    ...fonts.bold,
-    fontSize: 16,
-    lineHeight: 22,
+    fontSize: 17,
+    lineHeight: 23,
     color: WHITE,
   },
   warning: {
     flexDirection: 'row',
     gap: 12,
-    padding: 14,
-    borderRadius: 18,
-    backgroundColor: '#00000038',
+    marginTop: 14,
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderColor: RULE,
   },
   warningTitle: {
     ...fonts.bold,

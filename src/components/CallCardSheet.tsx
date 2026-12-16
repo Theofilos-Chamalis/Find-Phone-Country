@@ -28,21 +28,9 @@ const TITLES: Record<CallCardStatus, string> = {
 };
 
 const FACTS: Fact[] = [
-  {
-    icon: 'phone_incoming',
-    title: strings.cardShowsTitle,
-    body: strings.cardShowsBody,
-  },
-  {
-    icon: 'triangle_alert',
-    title: strings.cardWarnsTitle,
-    body: strings.cardWarnsBody,
-  },
-  {
-    icon: 'shield_check',
-    title: strings.cardPrivateTitle,
-    body: strings.cardPrivateBody,
-  },
+  {body: strings.cardShowsBody},
+  {body: strings.cardWarnsBody},
+  {body: strings.cardPrivateBody},
 ];
 
 const Preview = () => {
@@ -125,8 +113,8 @@ const styles = StyleSheet.create({
     gap: 12,
     padding: 14,
     paddingTop: 16,
-    borderRadius: 28,
-    backgroundImage: 'linear-gradient(180deg, #2A3350, #0B1020)',
+    borderRadius: 14,
+    backgroundColor: '#23262B',
   },
   number: {
     ...latinFonts.medium,

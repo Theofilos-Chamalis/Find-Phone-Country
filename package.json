@@ -11,6 +11,7 @@
     "lint": "oxlint --deny-warnings",
     "typecheck": "tsc --noEmit",
     "data": "node scripts/build-data.mjs",
+    "data:us": "node scripts/build-us-voip.mjs",
     "build:apk": "cd android && ./gradlew assembleRelease",
     "build:aab": "cd android && ./gradlew bundleRelease"
   },

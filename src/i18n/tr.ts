@@ -2,6 +2,8 @@ import type {Strings} from './en';
 
 const tr: Strings = {
   aboutApp: 'Bu uygulama hakkında',
+  toDark: 'Koyu moda geç',
+  toLight: 'Açık moda geç',
   close: 'Kapat',
   cancel: 'Vazgeç',
   phoneNumber: 'Telefon numarası',
@@ -49,7 +51,12 @@ const tr: Strings = {
   typePremium: 'Özel ücretli',
   typeTollFree: 'Ücretsiz hat',
   typeSharedCost: 'Paylaşımlı ücret',
-  typeVoip: 'İnternet telefonu',
+  typeVoip: 'VoIP veya arama uygulaması',
+  typeVirtual: 'Sanal veya geçici numara',
+  typePromotional: 'Tanıtım aramaları',
+  typeOfficial: 'Banka veya kamu hizmeti',
+  voipNote: 'İnternet üzerinden çalışır',
+  virtualNote: 'Numara kiralayan bir şirketten',
   typePersonal: 'Kişisel numara',
   typePager: 'Çağrı cihazı',
   typeCompany: 'Şirket numarası',
@@ -92,18 +99,15 @@ const tr: Strings = {
   callCardTip: 'Telefon çalarken ülke, bölge ve şüpheli numara uyarısı.',
   turnOn: 'Aç',
   hideTip: 'Bu ipucunu gizle',
-  cardShowsTitle: 'Açmadan önce bilin',
   cardShowsBody:
     'Ülke, bölge ve yerel saat, telefon kilitliyken bile arama ekranında görünür. Kişileriniz için bir şey değişmez.',
-  cardWarnsTitle: 'Gerektiğinde uyarır',
   cardWarnsBody:
     'Sahte, pahalı ve satış amaçlı numaralara karşı uyarır. Her dolandırıcılığı yakalayamaz, dikkatli olun.',
-  cardPrivateTitle: 'Telefonunuzda kalır',
   cardPrivateBody:
     'İnternet olmadan çalışır. Uygulama aramalarınızı asla yanıtlamaz, engellemez veya kaydetmez.',
   oneCallerApp:
     'Android aynı anda tek bir arayan kimliği uygulamasına izin verir. Bu, Truecaller gibi uygulamaların yerini alır ve telefonun kendi spam filtresini kapatabilir.',
-  callCardReady: 'Her şey hazır',
+  callCardReady: 'Açık',
   callCardReadyBody:
     'Kişilerinizde olmayan bir numara aradığında kart görünür. Taşımak için sürükleyin, kapatmak için yana kaydırın.',
   showExample: 'Örnek göster',

@@ -2,6 +2,8 @@ import type {Strings} from './en';
 
 const ar: Strings = {
   aboutApp: 'حول هذا التطبيق',
+  toDark: 'التبديل إلى الوضع الداكن',
+  toLight: 'التبديل إلى الوضع الفاتح',
   close: 'إغلاق',
   cancel: 'إلغاء',
   phoneNumber: 'رقم الهاتف',
@@ -49,7 +51,12 @@ const ar: Strings = {
   typePremium: 'رقم بتكلفة إضافية',
   typeTollFree: 'رقم مجاني',
   typeSharedCost: 'تكلفة مشتركة',
-  typeVoip: 'هاتف عبر الإنترنت',
+  typeVoip: 'إنترنت (VoIP) أو تطبيق اتصال',
+  typeVirtual: 'رقم افتراضي أو مؤقت',
+  typePromotional: 'مكالمات ترويجية',
+  typeOfficial: 'خدمة بنكية أو حكومية',
+  voipNote: 'يعمل عبر الإنترنت',
+  virtualNote: 'من شركة تؤجر الأرقام',
   typePersonal: 'رقم شخصي',
   typePager: 'جهاز نداء',
   typeCompany: 'رقم شركة',
@@ -91,18 +98,15 @@ const ar: Strings = {
   callCardTip: 'البلد والمنطقة وتحذير من الأرقام المشبوهة أثناء رنين الهاتف.',
   turnOn: 'تفعيل',
   hideTip: 'إخفاء هذه النصيحة',
-  cardShowsTitle: 'اعرف قبل أن تجيب',
   cardShowsBody:
     'يظهر البلد والمنطقة والتوقيت المحلي على شاشة المكالمة، حتى عندما يكون الهاتف مقفلاً. لا يتغير شيء لجهات اتصالك.',
-  cardWarnsTitle: 'تحذير عند الحاجة',
   cardWarnsBody:
     'يحذّر من الأرقام المزيفة والمكلفة وأرقام المبيعات. لا يمكنه كشف كل عمليات الاحتيال، فابقَ حذراً.',
-  cardPrivateTitle: 'يبقى على هاتفك',
   cardPrivateBody:
     'يعمل دون إنترنت. لا يرد التطبيق على مكالماتك ولا يحظرها ولا يسجلها.',
   oneCallerApp:
     'يسمح Android بتطبيق واحد فقط لمعرفة المتصل. يحل هذا محل تطبيقات مثل Truecaller، وقد يوقف تصفية المكالمات المزعجة في هاتفك.',
-  callCardReady: 'كل شيء جاهز',
+  callCardReady: 'تم التفعيل',
   callCardReadyBody:
     'تظهر البطاقة عندما يتصل رقم غير موجود في جهات اتصالك. اسحبها لتحريكها، أو مررها جانباً لإغلاقها.',
   showExample: 'عرض مثال',

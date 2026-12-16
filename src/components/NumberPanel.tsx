@@ -3,6 +3,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  useColorScheme,
   useWindowDimensions,
   View,
   type TextInputInstance,
@@ -11,6 +12,7 @@ import {
 import {displayName} from '../../app.json';
 import {strings} from '../i18n';
 import type {Country} from '../lib/countries';
+import PhoneTools from '../native/NativePhoneTools';
 import {latinFonts, fonts, useTheme} from '../theme';
 import {Flag} from './Flag';
 import {Icon, type IconName} from './Icon';
@@ -58,11 +60,25 @@ const PanelButton = ({icon, label, onPress}: PanelButtonProps) => {
     <Touchable
       onPress={onPress}
       pressedColor={theme.headerPressed}
-      style={[styles.button, {backgroundColor: theme.headerButton}]}
+      style={styles.button}
     >
       <Icon name={icon} color={theme.onHeader} size={20} />
       <Text style={[styles.buttonLabel, {color: theme.onHeader}]}>{label}</Text>
     </Touchable>
+  );
+};
+
+const ThemeButton = () => {
+  const theme = useTheme();
+  const isDark = useColorScheme() === 'dark';
+  return (
+    <RoundButton
+      icon={isDark ? 'sun' : 'moon'}
+      label={isDark ? strings.toLight : strings.toDark}
+      onPress={() => PhoneTools.setDarkMode(!isDark)}
+      color={theme.onHeader}
+      pressedColor={theme.headerPressed}
+    />
   );
 };
 
@@ -85,7 +101,7 @@ export const NumberPanel = ({
     <View
       style={[
         styles.panel,
-        {backgroundImage: theme.header, paddingTop: top + 8},
+        {backgroundColor: theme.header, paddingTop: top + 8},
       ]}
     >
       <View style={styles.titleRow}>
@@ -95,6 +111,7 @@ export const NumberPanel = ({
         >
           {displayName}
         </Text>
+        <ThemeButton />
         <RoundButton
           icon="info"
           label={strings.aboutApp}
@@ -152,6 +169,7 @@ export const NumberPanel = ({
           label={strings.paste}
           onPress={onPaste}
         />
+        <View style={[styles.divider, {backgroundColor: theme.headerRule}]} />
         <PanelButton
           icon="contact_round"
           label={strings.contacts}
@@ -165,17 +183,14 @@ export const NumberPanel = ({
 const styles = StyleSheet.create({
   panel: {
     paddingHorizontal: 16,
-    paddingBottom: 18,
-    borderBottomLeftRadius: 28,
-    borderBottomRightRadius: 28,
-    overflow: 'hidden',
+    paddingBottom: 6,
   },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
   },
   title: {
+    flex: 1,
     ...latinFonts.bold,
     fontSize: 21,
   },
@@ -187,7 +202,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
     paddingStart: 14,
     paddingEnd: 6,
-    borderRadius: 20,
+    borderRadius: 10,
   },
   country: {
     flexDirection: 'row',
@@ -211,8 +226,12 @@ const styles = StyleSheet.create({
   },
   buttons: {
     flexDirection: 'row',
-    gap: 10,
-    marginTop: 12,
+    alignItems: 'center',
+    marginTop: 6,
+  },
+  divider: {
+    width: 1,
+    height: 20,
   },
   button: {
     flex: 1,
@@ -221,7 +240,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    borderRadius: 16,
+    borderRadius: 8,
   },
   buttonLabel: {
     ...fonts.bold,

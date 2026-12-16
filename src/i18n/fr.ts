@@ -2,6 +2,8 @@ import type {Strings} from './en';
 
 const fr: Strings = {
   aboutApp: 'À propos de cette appli',
+  toDark: 'Passer au mode sombre',
+  toLight: 'Passer au mode clair',
   close: 'Fermer',
   cancel: 'Annuler',
   phoneNumber: 'Numéro de téléphone',
@@ -50,7 +52,12 @@ const fr: Strings = {
   typePremium: 'Numéro surtaxé',
   typeTollFree: 'Numéro gratuit',
   typeSharedCost: 'Coût partagé',
-  typeVoip: 'Téléphonie Internet',
+  typeVoip: 'VoIP ou appli d’appel',
+  typeVirtual: 'Numéro virtuel ou jetable',
+  typePromotional: 'Appels publicitaires',
+  typeOfficial: 'Banque ou service public',
+  voipNote: 'Passe par Internet',
+  virtualNote: 'D’une société qui loue des numéros',
   typePersonal: 'Numéro personnel',
   typePager: 'Bipeur',
   typeCompany: 'Numéro d’entreprise',
@@ -94,18 +101,15 @@ const fr: Strings = {
     'Le pays, la région et une alerte si le numéro est suspect, pendant que le téléphone sonne.',
   turnOn: 'Activer',
   hideTip: 'Masquer ce conseil',
-  cardShowsTitle: 'Savoir avant de répondre',
   cardShowsBody:
     'Le pays, la région et l’heure locale s’affichent sur l’écran d’appel, même si le téléphone est verrouillé. Rien ne change pour vos contacts.',
-  cardWarnsTitle: 'Une alerte quand il le faut',
   cardWarnsBody:
     'Signale les numéros faux, coûteux et commerciaux. Toutes les arnaques ne sont pas détectées, restez prudent.',
-  cardPrivateTitle: 'Reste sur votre téléphone',
   cardPrivateBody:
     'Fonctionne hors ligne. L’appli ne répond jamais à vos appels, ne les bloque pas et ne les enregistre pas.',
   oneCallerApp:
     'Android n’autorise qu’une appli d’identification d’appels à la fois. Celle-ci remplace Truecaller ou une autre et peut désactiver le filtre anti-spam du téléphone.',
-  callCardReady: 'Tout est prêt',
+  callCardReady: 'C’est activé',
   callCardReadyBody:
     'La carte s’affiche quand un numéro absent de vos contacts vous appelle. Faites-la glisser pour la déplacer, ou balayez-la pour la fermer.',
   showExample: 'Voir un exemple',

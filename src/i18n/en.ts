@@ -1,5 +1,7 @@
 const en = {
   aboutApp: 'About this app',
+  toDark: 'Switch to dark mode',
+  toLight: 'Switch to light mode',
   close: 'Close',
   cancel: 'Cancel',
   phoneNumber: 'Phone number',
@@ -47,7 +49,12 @@ const en = {
   typePremium: 'Premium rate',
   typeTollFree: 'Toll-free',
   typeSharedCost: 'Shared cost',
-  typeVoip: 'Internet phone',
+  typeVoip: 'VoIP or calling app',
+  typeVirtual: 'Virtual or burner number',
+  typePromotional: 'Promotional calls',
+  typeOfficial: 'Bank or government service',
+  voipNote: 'Runs over the internet',
+  virtualNote: 'From a company that rents out numbers',
   typePersonal: 'Personal number',
   typePager: 'Pager',
   typeCompany: 'Company number',
@@ -91,18 +98,15 @@ const en = {
     'Get the country, area and a warning for suspicious numbers while the phone rings.',
   turnOn: 'Turn on',
   hideTip: 'Hide this tip',
-  cardShowsTitle: 'Know before you answer',
   cardShowsBody:
     'The country, area and local time appear on the call screen, even when the phone is locked. Your contacts are left alone.',
-  cardWarnsTitle: 'A heads-up when it matters',
   cardWarnsBody:
     'Warns about fake, expensive and sales numbers. It can’t catch every scam, so stay careful.',
-  cardPrivateTitle: 'Stays on your phone',
   cardPrivateBody:
     'It works offline. The app never answers, blocks or records your calls.',
   oneCallerApp:
     'Android allows one caller ID app at a time. This replaces apps like Truecaller and may turn off your phone’s own spam filter.',
-  callCardReady: 'You’re all set',
+  callCardReady: 'It’s on',
   callCardReadyBody:
     'The card appears when a number that isn’t in your contacts calls you. Drag it to move it, or swipe it away.',
   showExample: 'Show an example',

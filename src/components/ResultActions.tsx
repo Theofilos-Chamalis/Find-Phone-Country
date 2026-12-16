@@ -1,10 +1,11 @@
 import React from 'react';
-import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, Text, View} from 'react-native';
 
 import {strings} from '../i18n';
 import type {LinkAction} from '../lib/links';
 import {fonts, useTheme} from '../theme';
 import {Icon, type IconName} from './Icon';
+import {Touchable} from './Touchable';
 
 type Props = {
   copied: boolean;
@@ -22,31 +23,15 @@ type ActionButtonProps = {
 const ActionButton = ({icon, label, hint, onPress}: ActionButtonProps) => {
   const theme = useTheme();
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityHint={hint}
-      onPress={onPress}
-      style={styles.action}
-    >
-      {({pressed}) => (
-        <>
-          <View
-            style={[
-              styles.tile,
-              {backgroundColor: pressed ? theme.softPressed : theme.soft},
-            ]}
-          >
-            <Icon name={icon} color={theme.accent} />
-          </View>
-          <Text
-            maxFontSizeMultiplier={1.4}
-            style={[styles.label, {color: theme.ink}]}
-          >
-            {label}
-          </Text>
-        </>
-      )}
-    </Pressable>
+    <Touchable accessibilityHint={hint} onPress={onPress} style={styles.action}>
+      <Icon name={icon} color={theme.accent} />
+      <Text
+        maxFontSizeMultiplier={1.4}
+        style={[styles.label, {color: theme.ink}]}
+      >
+        {label}
+      </Text>
+    </Touchable>
   );
 };
 
@@ -84,22 +69,19 @@ export const ResultActions = ({copied, onCopy, onOpen}: Props) => {
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    marginTop: 16,
+    marginTop: 8,
+    marginHorizontal: -8,
   },
   action: {
     flex: 1,
-    alignItems: 'center',
-    gap: 6,
-  },
-  tile: {
-    width: 54,
-    height: 54,
-    borderRadius: 19,
+    minHeight: 64,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 5,
+    borderRadius: 8,
   },
   label: {
-    ...fonts.bold,
+    ...fonts.medium,
     fontSize: 15,
     textAlign: 'center',
   },

@@ -40,7 +40,7 @@ test('turns on from the tip, which then goes away', async () => {
     await screen.findByText('See who’s calling before you answer'),
   );
   await fireEvent.press(screen.getAllByText('Turn on').at(-1)!);
-  expect(await screen.findByText('You’re all set')).toBeOnTheScreen();
+  expect(await screen.findByText('It’s on')).toBeOnTheScreen();
   expect(screen.queryByLabelText('Hide this tip')).toBeNull();
   await fireEvent.press(screen.getByText('Show an example'));
   expect(CallCardModule.showExample).toHaveBeenCalledWith('+442079460958');

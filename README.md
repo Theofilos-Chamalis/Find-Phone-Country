@@ -16,6 +16,9 @@ Who called? Type or paste a phone number and see where it is from, instantly and
 
 - **Country and area**, such as Thessaloniki, Greece
 - **Type**: mobile, landline, toll-free, premium rate and more
+- **VoIP or calling app numbers**, in the US and the countries that keep them in their own range
+- **Virtual or burner numbers**, when the number was given to a company that rents numbers out
+- **India's reserved series**: 140 for promotional calls, 1600 for banks and government services
 - **Carrier** the number was first given to, for mobiles
 - **Local time** there, so you know before you call back
 - **Which digits mean what**: country, area or network, and line
@@ -39,7 +42,9 @@ These rules can't catch a scammer who uses an ordinary number, and a number with
 
 The card is off until you turn it on. Android allows one caller ID app at a time, so it replaces apps like Truecaller and may turn off the phone's own spam filter.
 
-## Languages
+## Look and languages
+
+The app starts in light mode, and the moon button switches to dark.
 
 The app speaks English, Arabic, French, German, Hindi, Indonesian, Portuguese, Russian, Spanish and Turkish. It follows the language of the phone, and on Android 13 or newer you can pick another one in the app’s system settings.
 
@@ -57,6 +62,7 @@ Version 5 is built with React Native 0.89 and TypeScript.
 | :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Number parsing and validation             | [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js)                                                                                                  |
 | Areas, carriers and time zones            | Google's [libphonenumber](https://github.com/google/libphonenumber) data, packed by [`scripts/build-data.mjs`](scripts/build-data.mjs)                                    |
+| US numbers held by VoIP companies         | Public [NANPA](https://nanpa.com/reports/thousands-block-reports/region) block records, packed by [`scripts/build-us-voip.mjs`](scripts/build-us-voip.mjs)                |
 | Lookup                                    | [`src/lib`](src/lib): a binary search over packed text. Only the country you look up is loaded                                                                            |
 | Warnings                                  | [`src/lib/warnings.ts`](src/lib/warnings.ts), with the sales prefixes in [`salesPrefixes.ts`](src/lib/salesPrefixes.ts)                                                   |
 | The card for incoming calls               | [`callcard`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/callcard) in Kotlin shows [`src/CallCard.tsx`](src/CallCard.tsx) in a window over the call |
@@ -89,11 +95,17 @@ git clone --depth 1 https://github.com/google/libphonenumber.git ../libphonenumb
 npm run data -- ../libphonenumber
 ```
 
-The current data is from libphonenumber 9.0.45.
+For US numbers, download the augmented file with all thousands-blocks from [NANPA](https://nanpa.com/reports/thousands-block-reports/region), unzip it and run:
+
+```bash
+npm run data:us -- ThousandsBlockAssignment_All_Augmented.txt
+```
+
+The current data is from libphonenumber 9.0.45 and NANPA's file of 16 December 2026. Neither knows when a number moves to another company, so the type of a US number is a good guess, not a fact.
 
 ## Credits
 
-Phone data © Google, Apache 2.0. Icons by [Lucide](https://lucide.dev), ISC. Typeface: IBM Plex Sans Condensed, SIL Open Font License.
+Phone data © Google, Apache 2.0. US block records from NANPA. Icons by [Lucide](https://lucide.dev), ISC. Typeface: IBM Plex Sans Condensed, SIL Open Font License.
 
 ## Licence
 

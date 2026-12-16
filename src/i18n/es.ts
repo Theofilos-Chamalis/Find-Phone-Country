@@ -2,6 +2,8 @@ import type {Strings} from './en';
 
 const es: Strings = {
   aboutApp: 'Acerca de esta app',
+  toDark: 'Cambiar al modo oscuro',
+  toLight: 'Cambiar al modo claro',
   close: 'Cerrar',
   cancel: 'Cancelar',
   phoneNumber: 'Número de teléfono',
@@ -49,7 +51,12 @@ const es: Strings = {
   typePremium: 'Tarificación especial',
   typeTollFree: 'Gratuito',
   typeSharedCost: 'Coste compartido',
-  typeVoip: 'Telefonía por internet',
+  typeVoip: 'VoIP o app de llamadas',
+  typeVirtual: 'Número virtual o temporal',
+  typePromotional: 'Llamadas publicitarias',
+  typeOfficial: 'Banco o servicio público',
+  voipNote: 'Funciona por internet',
+  virtualNote: 'De una empresa que alquila números',
   typePersonal: 'Número personal',
   typePager: 'Buscapersonas',
   typeCompany: 'Número de empresa',
@@ -93,18 +100,15 @@ const es: Strings = {
     'El país, la zona y un aviso si el número es sospechoso, mientras suena el teléfono.',
   turnOn: 'Activar',
   hideTip: 'Ocultar este consejo',
-  cardShowsTitle: 'Entérate antes de contestar',
   cardShowsBody:
     'El país, la zona y la hora local aparecen en la pantalla de llamada, incluso con el teléfono bloqueado. Tus contactos no cambian.',
-  cardWarnsTitle: 'Un aviso cuando importa',
   cardWarnsBody:
     'Avisa de números falsos, caros y comerciales. No detecta todas las estafas, así que ve con cuidado.',
-  cardPrivateTitle: 'Se queda en tu teléfono',
   cardPrivateBody:
     'Funciona sin conexión. La app nunca contesta, bloquea ni graba tus llamadas.',
   oneCallerApp:
     'Android solo permite una app de identificación de llamadas a la vez. Esta sustituye a otras como Truecaller y puede desactivar el filtro de spam del teléfono.',
-  callCardReady: 'Todo listo',
+  callCardReady: 'Activado',
   callCardReadyBody:
     'La tarjeta aparece cuando te llama un número que no está en tus contactos. Arrástrala para moverla o deslízala para quitarla.',
   showExample: 'Ver un ejemplo',

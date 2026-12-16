@@ -7,6 +7,7 @@ jest.mock('./src/native/NativePhoneTools', () => ({
     pickContactNumber: jest.fn(),
     readClipboard: jest.fn(),
     writeClipboard: jest.fn(),
+    setDarkMode: jest.fn(),
   },
 }));
 

@@ -3,7 +3,7 @@ import {StyleSheet, Text, View} from 'react-native';
 
 import {useMinute} from '../hooks/useMinute';
 import {leftToRight, strings} from '../i18n';
-import {LINE_TYPES} from '../lib/lineTypes';
+import {LINE_TYPE_NAMES, lineTypeNote} from '../lib/lineTypeTexts';
 import type {LinkAction} from '../lib/links';
 import {localTime} from '../lib/localTime';
 import type {Lookup, LookupStatus} from '../lib/lookup';
@@ -63,7 +63,7 @@ export const Result = ({result, copied, onCopy, onOpen}: Props) => {
         <Text
           style={[
             styles.status,
-            {color: status === 'incomplete' ? theme.muted : theme.dangerInk},
+            {color: status === 'incomplete' ? theme.muted : theme.error},
           ]}
         >
           {STATUS[status]}
@@ -72,15 +72,14 @@ export const Result = ({result, copied, onCopy, onOpen}: Props) => {
         <>
           <NumberParts segments={segments} />
           {warning && <WarningNote warning={warning} />}
-          <View
-            style={[
-              styles.card,
-              {backgroundColor: theme.card, borderColor: theme.rule},
-            ]}
-          >
+          <View style={[styles.listings, {borderColor: theme.rule}]}>
             {area && <Listing label={strings.area} value={area} />}
             {lineType && (
-              <Listing label={strings.type} value={LINE_TYPES[lineType]} />
+              <Listing
+                label={strings.type}
+                value={LINE_TYPE_NAMES[lineType]}
+                note={lineTypeNote(result)}
+              />
             )}
             {carrier && (
               <Listing
@@ -103,11 +102,9 @@ export const Result = ({result, copied, onCopy, onOpen}: Props) => {
 };
 
 const styles = StyleSheet.create({
-  card: {
-    paddingHorizontal: 16,
-    borderRadius: 22,
-    borderWidth: 1,
-    overflow: 'hidden',
+  listings: {
+    borderBottomWidth: 1,
+    marginTop: 4,
   },
   container: {
     paddingHorizontal: 16,

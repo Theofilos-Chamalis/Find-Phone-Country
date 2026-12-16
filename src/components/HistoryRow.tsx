@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
-import {language, leftToRight, strings} from '../i18n';
+import {joinDetails, joinPlaces, leftToRight, strings} from '../i18n';
 import type {HistoryEntry} from '../lib/history';
 import {whenSeen} from '../lib/localTime';
 import {lookup} from '../lib/lookup';
@@ -21,9 +21,7 @@ const MAX_FONT_SCALE = 1.15;
 export const HistoryRow = ({entry, onOpen, onRemove}: Props) => {
   const theme = useTheme();
   const result = lookup(entry.number, undefined);
-  const place = [result?.area, result?.country?.name]
-    .filter(Boolean)
-    .join(language === 'ar' ? '، ' : ', ');
+  const place = joinPlaces(result?.area, result?.country?.name);
   return (
     <View style={styles.row}>
       <Touchable
@@ -49,7 +47,7 @@ export const HistoryRow = ({entry, onOpen, onRemove}: Props) => {
             </Text>
           </View>
           <Text numberOfLines={1} style={[styles.place, {color: theme.muted}]}>
-            {[place, result?.carrier].filter(Boolean).join(' · ')}
+            {joinDetails(place, result?.carrier)}
           </Text>
         </View>
       </Touchable>

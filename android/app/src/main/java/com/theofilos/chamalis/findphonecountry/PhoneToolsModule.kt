@@ -11,6 +11,7 @@ import android.telephony.TelephonyManager
 import android.text.format.DateFormat
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
+import com.facebook.react.bridge.UiThreadUtil
 import com.theofilos.chamalis.findphonecountry.specs.NativePhoneToolsSpec
 import java.util.Locale
 import kotlin.concurrent.thread
@@ -48,6 +49,10 @@ class PhoneToolsModule(private val context: ReactApplicationContext) : NativePho
     } catch (error: ActivityNotFoundException) {
       promise.reject("NO_CONTACTS_APP", error)
     }
+  }
+
+  override fun setDarkMode(isOn: Boolean) {
+    UiThreadUtil.runOnUiThread { (context.applicationContext as MainApplication).darkMode.isOn = isOn }
   }
 
   override fun readClipboard(): String =

@@ -2,6 +2,8 @@ import type {Strings} from './en';
 
 const de: Strings = {
   aboutApp: 'Über diese App',
+  toDark: 'Zum dunklen Design wechseln',
+  toLight: 'Zum hellen Design wechseln',
   close: 'Schließen',
   cancel: 'Abbrechen',
   phoneNumber: 'Telefonnummer',
@@ -50,7 +52,12 @@ const de: Strings = {
   typePremium: 'Kostenpflichtige Sondernummer',
   typeTollFree: 'Gebührenfrei',
   typeSharedCost: 'Geteilte Kosten',
-  typeVoip: 'Internettelefonie',
+  typeVoip: 'VoIP oder Anruf-App',
+  typeVirtual: 'Virtuelle oder Wegwerfnummer',
+  typePromotional: 'Werbeanrufe',
+  typeOfficial: 'Bank oder Behörde',
+  voipNote: 'Läuft über das Internet',
+  virtualNote: 'Von einer Firma, die Nummern vermietet',
   typePersonal: 'Persönliche Nummer',
   typePager: 'Pager',
   typeCompany: 'Firmennummer',
@@ -94,18 +101,15 @@ const de: Strings = {
     'Land, Region und eine Warnung bei verdächtigen Nummern, während das Telefon klingelt.',
   turnOn: 'Einschalten',
   hideTip: 'Tipp ausblenden',
-  cardShowsTitle: 'Vor dem Abheben Bescheid wissen',
   cardShowsBody:
     'Land, Region und Ortszeit erscheinen auf dem Anrufbildschirm, auch wenn das Handy gesperrt ist. Bei deinen Kontakten ändert sich nichts.',
-  cardWarnsTitle: 'Warnung, wenn es darauf ankommt',
   cardWarnsBody:
     'Warnt vor gefälschten und teuren Nummern sowie Werbeanrufen. Nicht jeder Betrug wird erkannt, also bleib vorsichtig.',
-  cardPrivateTitle: 'Bleibt auf deinem Handy',
   cardPrivateBody:
     'Funktioniert offline. Die App nimmt keine Anrufe an, blockiert keine und zeichnet nichts auf.',
   oneCallerApp:
     'Android erlaubt nur eine Anrufer-ID-App gleichzeitig. Diese ersetzt Apps wie Truecaller und schaltet eventuell den Spamfilter deines Telefons aus.',
-  callCardReady: 'Alles bereit',
+  callCardReady: 'Eingeschaltet',
   callCardReadyBody:
     'Die Karte erscheint, wenn eine Nummer anruft, die nicht in deinen Kontakten ist. Zieh sie, um sie zu verschieben, oder wisch sie weg.',
   showExample: 'Beispiel anzeigen',

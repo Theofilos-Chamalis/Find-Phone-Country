@@ -16,7 +16,7 @@ export const Button = ({label, onPress, kind = 'primary'}: Props) => {
   const theme = useTheme();
   const [background, pressed, color] = {
     primary: [theme.accent, theme.accentPressed, theme.onAccent],
-    plain: [theme.soft, theme.softPressed, theme.accent],
+    plain: [theme.inset, theme.rule, theme.ink],
     danger: [theme.danger, theme.dangerPressed, theme.onDanger],
   }[kind];
   return (
@@ -34,8 +34,8 @@ const styles = StyleSheet.create({
   button: {
     flexGrow: 1,
     flexBasis: 0,
-    minHeight: 54,
-    borderRadius: 17,
+    minHeight: 50,
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 12,

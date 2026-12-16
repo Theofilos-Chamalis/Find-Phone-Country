@@ -3,18 +3,16 @@ import {
   parsePhoneNumberFromString,
   validatePhoneNumberLength,
   type CountryCode,
-  type NumberType,
 } from 'libphonenumber-js/max';
 
 import {codes} from '../data/codes';
 import {getCountry, mainCountryOf, type Country} from './countries';
+import {refineLineType, type LineType} from './lineType';
 import {cleanNumber} from './number';
 import {findArea, findTimeZones} from './places';
 import {findPrefix} from './prefixes';
 import {isSalesNumber} from './salesPrefixes';
 import {splitNumber, type Segment} from './segments';
-
-export type LineType = NonNullable<NumberType>;
 
 export type LookupStatus = 'incomplete' | 'too-long' | 'invalid' | 'valid';
 
@@ -104,7 +102,7 @@ const read = (
     country,
     area: area?.name,
     carrier: carrier?.name,
-    lineType: type,
+    lineType: refineLineType(type, callingCode, digits, carrier?.name),
     timeZones: valid ? findTimeZones(type, callingCode, digits) : [],
     segments: splitNumber(callingCode, digits, formatted, area, carrier),
   };

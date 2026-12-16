@@ -131,8 +131,7 @@ export const Sheet = ({title, visible, onClose, fill, children}: Props) => {
                 onPress={onClose}
                 color={theme.ink}
                 size={40}
-                iconSize={20}
-                style={{backgroundColor: theme.sheetCard}}
+                iconSize={22}
               />
             </View>
           )}
@@ -150,7 +149,7 @@ const styles = StyleSheet.create({
   scrim: {
     position: 'absolute',
     inset: 0,
-    backgroundColor: '#050A18B3',
+    backgroundColor: '#000000A6',
   },
   sheet: {
     position: 'absolute',
@@ -160,8 +159,8 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 600,
     marginHorizontal: 'auto',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    borderTopLeftRadius: 14,
+    borderTopRightRadius: 14,
     overflow: 'hidden',
   },
   handle: {
@@ -177,7 +176,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     paddingStart: 20,
-    paddingEnd: 16,
+    paddingEnd: 10,
     paddingBottom: 12,
   },
   title: {

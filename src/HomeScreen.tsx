@@ -191,7 +191,6 @@ export const HomeScreen = () => {
       />
       <ConfirmSheet
         visible={sheet === 'clear'}
-        icon="trash"
         title={strings.clearTitle}
         body={strings.clearBody}
         action={strings.clear}

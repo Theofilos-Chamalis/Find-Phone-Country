@@ -7,6 +7,7 @@ export interface Spec extends TurboModule {
   pickContactNumber(): Promise<string | null>;
   readClipboard(): string;
   writeClipboard(text: string): void;
+  setDarkMode(isOn: boolean): void;
 }
 
 export default TurboModuleRegistry.getEnforcing<Spec>('PhoneTools');

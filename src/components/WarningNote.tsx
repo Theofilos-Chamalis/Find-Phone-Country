@@ -26,9 +26,9 @@ const styles = StyleSheet.create({
     gap: 12,
     marginTop: 6,
     marginBottom: 12,
-    paddingHorizontal: 16,
+    paddingHorizontal: 14,
     paddingVertical: 12,
-    borderRadius: 18,
+    borderRadius: 8,
   },
   texts: {
     flex: 1,

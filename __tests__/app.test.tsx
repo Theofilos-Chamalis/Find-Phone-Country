@@ -137,3 +137,9 @@ test('finds and keeps another country', async () => {
   expect(screen.getByLabelText('Country: Germany. Change')).toBeOnTheScreen();
   expect(await storage.getItem('home')).toBe('DE');
 });
+
+test('switches between light and dark', async () => {
+  await render(<App />);
+  await fireEvent.press(await screen.findByLabelText('Switch to dark mode'));
+  expect(PhoneTools.setDarkMode).toHaveBeenCalledWith(true);
+});

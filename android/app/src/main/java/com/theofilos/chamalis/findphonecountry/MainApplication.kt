@@ -22,10 +22,13 @@ class MainApplication : Application(), ReactApplication {
 
   val callCard by lazy { CallCard(this, reactHost) }
 
+  val darkMode by lazy { DarkMode(this) }
+
   private lateinit var language: String
 
   override fun onCreate() {
     super.onCreate()
+    darkMode.apply()
     useLanguage(getString(R.string.language))
     loadReactNative(this)
   }

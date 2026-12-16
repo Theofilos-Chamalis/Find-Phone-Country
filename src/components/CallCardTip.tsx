@@ -3,7 +3,7 @@ import {StyleSheet, Text, View} from 'react-native';
 
 import {strings} from '../i18n';
 import {fonts, useTheme} from '../theme';
-import {Badge} from './Badge';
+import {CallSketch} from './CallSketch';
 import {RoundButton} from './RoundButton';
 import {Touchable} from './Touchable';
 
@@ -15,14 +15,9 @@ type Props = {
 export const CallCardTip = ({onOpen, onHide}: Props) => {
   const theme = useTheme();
   return (
-    <View
-      style={[
-        styles.card,
-        {backgroundColor: theme.card, borderColor: theme.rule},
-      ]}
-    >
+    <View style={[styles.tip, {borderColor: theme.rule}]}>
       <Touchable onPress={onOpen} style={styles.main}>
-        <Badge icon="phone_incoming" />
+        <CallSketch />
         <View style={styles.texts}>
           <Text style={[styles.title, {color: theme.ink}]}>
             {strings.callCardTitle}
@@ -48,17 +43,15 @@ export const CallCardTip = ({onOpen, onHide}: Props) => {
 };
 
 const styles = StyleSheet.create({
-  card: {
-    marginHorizontal: 16,
-    marginTop: 16,
-    borderRadius: 22,
-    borderWidth: 1,
-    overflow: 'hidden',
+  tip: {
+    borderBottomWidth: 1,
   },
   main: {
     flexDirection: 'row',
-    gap: 14,
-    padding: 16,
+    alignItems: 'center',
+    gap: 18,
+    paddingVertical: 16,
+    paddingStart: 18,
     paddingEnd: 48,
   },
   texts: {

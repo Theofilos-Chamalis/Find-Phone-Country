@@ -2,6 +2,8 @@ import type {Strings} from './en';
 
 const id: Strings = {
   aboutApp: 'Tentang aplikasi ini',
+  toDark: 'Beralih ke mode gelap',
+  toLight: 'Beralih ke mode terang',
   close: 'Tutup',
   cancel: 'Batal',
   phoneNumber: 'Nomor telepon',
@@ -50,7 +52,12 @@ const id: Strings = {
   typePremium: 'Tarif premium',
   typeTollFree: 'Bebas pulsa',
   typeSharedCost: 'Biaya bersama',
-  typeVoip: 'Telepon internet',
+  typeVoip: 'VoIP atau aplikasi telepon',
+  typeVirtual: 'Nomor virtual atau sementara',
+  typePromotional: 'Panggilan promosi',
+  typeOfficial: 'Layanan bank atau pemerintah',
+  voipNote: 'Berjalan lewat internet',
+  virtualNote: 'Dari perusahaan yang menyewakan nomor',
   typePersonal: 'Nomor pribadi',
   typePager: 'Pager',
   typeCompany: 'Nomor perusahaan',
@@ -94,18 +101,15 @@ const id: Strings = {
     'Negara, wilayah, dan peringatan untuk nomor mencurigakan saat telepon berdering.',
   turnOn: 'Aktifkan',
   hideTip: 'Sembunyikan tips ini',
-  cardShowsTitle: 'Tahu sebelum menjawab',
   cardShowsBody:
     'Negara, wilayah, dan waktu setempat muncul di layar panggilan, bahkan saat ponsel terkunci. Kontak Anda tidak terpengaruh.',
-  cardWarnsTitle: 'Peringatan saat diperlukan',
   cardWarnsBody:
     'Memperingatkan nomor palsu, mahal, dan penjualan. Tidak semua penipuan terdeteksi, jadi tetap waspada.',
-  cardPrivateTitle: 'Tetap di ponsel Anda',
   cardPrivateBody:
     'Bekerja offline. Aplikasi tidak pernah menjawab, memblokir, atau merekam panggilan Anda.',
   oneCallerApp:
     'Android hanya mengizinkan satu aplikasi ID penelepon. Ini menggantikan aplikasi seperti Truecaller dan dapat mematikan filter spam bawaan ponsel.',
-  callCardReady: 'Semua siap',
+  callCardReady: 'Sudah aktif',
   callCardReadyBody:
     'Kartu muncul saat nomor yang tidak ada di kontak Anda menelepon. Seret untuk memindahkan, atau geser ke samping untuk menutup.',
   showExample: 'Lihat contoh',

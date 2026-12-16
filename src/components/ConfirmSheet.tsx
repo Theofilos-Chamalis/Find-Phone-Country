@@ -4,12 +4,10 @@ import {StyleSheet, Text, View} from 'react-native';
 import {strings} from '../i18n';
 import {fonts, useTheme} from '../theme';
 import {Button} from './Button';
-import {Icon, type IconName} from './Icon';
 import {Sheet} from './Sheet';
 
 type Props = {
   visible: boolean;
-  icon: IconName;
   title: string;
   body: string;
   action: string;
@@ -19,7 +17,6 @@ type Props = {
 
 export const ConfirmSheet = ({
   visible,
-  icon,
   title,
   body,
   action,
@@ -30,9 +27,6 @@ export const ConfirmSheet = ({
   return (
     <Sheet visible={visible} onClose={onClose}>
       <View style={styles.content}>
-        <View style={[styles.badge, {backgroundColor: theme.dangerSoft}]}>
-          <Icon name={icon} color={theme.dangerInk} size={26} />
-        </View>
         <Text
           accessibilityRole="header"
           style={[styles.title, {color: theme.ink}]}
@@ -58,29 +52,18 @@ export const ConfirmSheet = ({
 
 const styles = StyleSheet.create({
   content: {
-    alignItems: 'center',
     paddingHorizontal: 20,
-    paddingTop: 8,
-  },
-  badge: {
-    width: 60,
-    height: 60,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 14,
+    paddingTop: 4,
   },
   title: {
     ...fonts.bold,
     fontSize: 23,
     lineHeight: 30,
-    textAlign: 'center',
   },
   body: {
     ...fonts.medium,
     fontSize: 17,
     lineHeight: 24,
-    textAlign: 'center',
     marginTop: 4,
   },
   buttons: {

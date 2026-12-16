@@ -2,6 +2,8 @@ import type {Strings} from './en';
 
 const hi: Strings = {
   aboutApp: 'इस ऐप के बारे में',
+  toDark: 'डार्क मोड पर जाएँ',
+  toLight: 'लाइट मोड पर जाएँ',
   close: 'बंद करें',
   cancel: 'रद्द करें',
   phoneNumber: 'फ़ोन नंबर',
@@ -49,7 +51,12 @@ const hi: Strings = {
   typePremium: 'प्रीमियम दर',
   typeTollFree: 'टोल-फ़्री',
   typeSharedCost: 'साझा शुल्क',
-  typeVoip: 'इंटरनेट फ़ोन',
+  typeVoip: 'VoIP या कॉलिंग ऐप',
+  typeVirtual: 'वर्चुअल या अस्थायी नंबर',
+  typePromotional: 'प्रचार कॉल',
+  typeOfficial: 'बैंक या सरकारी सेवा',
+  voipNote: 'इंटरनेट से चलता है',
+  virtualNote: 'नंबर किराए पर देने वाली कंपनी से',
   typePersonal: 'निजी नंबर',
   typePager: 'पेजर',
   typeCompany: 'कंपनी का नंबर',
@@ -91,18 +98,15 @@ const hi: Strings = {
   callCardTip: 'फ़ोन बजते समय देश, इलाक़ा और संदिग्ध नंबर की चेतावनी देखें।',
   turnOn: 'चालू करें',
   hideTip: 'यह सुझाव छिपाएँ',
-  cardShowsTitle: 'जवाब देने से पहले जानें',
   cardShowsBody:
     'देश, इलाक़ा और वहाँ का समय कॉल स्क्रीन पर दिखता है, फ़ोन लॉक होने पर भी। आपके संपर्कों के लिए कुछ नहीं बदलता।',
-  cardWarnsTitle: 'ज़रूरत पर चेतावनी',
   cardWarnsBody:
     'नकली, महंगे और बिक्री वाले नंबरों की चेतावनी देता है। हर धोखाधड़ी पकड़ना संभव नहीं, इसलिए सावधान रहें।',
-  cardPrivateTitle: 'सब आपके फ़ोन में रहता है',
   cardPrivateBody:
     'बिना इंटरनेट के काम करता है। ऐप आपकी कॉल न उठाता है, न रोकता है, न रिकॉर्ड करता है।',
   oneCallerApp:
     'Android एक समय में एक ही कॉलर आईडी ऐप की अनुमति देता है। यह Truecaller जैसे ऐप की जगह लेगा और आपके फ़ोन का अपना स्पैम फ़िल्टर बंद हो सकता है।',
-  callCardReady: 'सब तैयार है',
+  callCardReady: 'चालू है',
   callCardReadyBody:
     'जब कोई ऐसा नंबर कॉल करे जो आपके संपर्कों में नहीं है, तब कार्ड दिखेगा। हटाने के लिए किनारे स्वाइप करें, जगह बदलने के लिए खींचें।',
   showExample: 'उदाहरण देखें',

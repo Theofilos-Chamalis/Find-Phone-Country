@@ -14,10 +14,9 @@ import {version} from '../../package.json';
 import type {CallCardStatus} from '../hooks/useCallCard';
 import {strings} from '../i18n';
 import {ignoreError} from '../lib/ignoreError';
-import {fonts, latinFonts, gradients, useTheme} from '../theme';
-import {Badge} from './Badge';
+import {fonts, latinFonts, LOGO_BACKGROUND, useTheme} from '../theme';
 import {Facts, type Fact} from './Facts';
-import {Icon, type IconName} from './Icon';
+import {Icon} from './Icon';
 import {Sheet} from './Sheet';
 import {Touchable} from './Touchable';
 
@@ -29,23 +28,17 @@ type Props = {
 };
 
 const FACTS: Fact[] = [
-  {
-    icon: 'shield_check',
-    title: strings.privateTitle,
-    body: strings.privateBody,
-  },
-  {icon: 'text_select', title: strings.selectTitle, body: strings.selectBody},
-  {icon: 'database', title: strings.dataTitle, body: strings.dataBody},
+  {title: strings.privateTitle, body: strings.privateBody},
+  {title: strings.selectTitle, body: strings.selectBody},
+  {title: strings.dataTitle, body: strings.dataBody},
 ];
 
-const LINKS: {icon: IconName; label: string; url: string}[] = [
+const LINKS: {label: string; url: string}[] = [
   {
-    icon: 'code_xml',
     label: strings.sourceCode,
     url: 'https://github.com/Theofilos-Chamalis/Find-Phone-Country',
   },
   {
-    icon: 'mail',
     label: strings.writeDeveloper,
     url: 'mailto:theofxam@gmail.com?subject=Find%20Phone%20Country',
   },
@@ -82,9 +75,8 @@ export const AboutSheet = ({
         </View>
 
         {callCardStatus !== 'unsupported' && (
-          <View style={[styles.card, {backgroundColor: theme.sheetCard}]}>
+          <View style={[styles.links, {borderColor: theme.rule}]}>
             <Touchable onPress={onCallCard} style={styles.link}>
-              <Badge icon="phone_incoming" />
               <Text style={[styles.linkLabel, {color: theme.ink}]}>
                 {strings.callCard}
               </Text>
@@ -97,15 +89,14 @@ export const AboutSheet = ({
 
         <Facts facts={FACTS} />
 
-        <View style={[styles.card, {backgroundColor: theme.sheetCard}]}>
-          {LINKS.map(({icon, label, url}) => (
+        <View style={[styles.links, {borderColor: theme.rule}]}>
+          {LINKS.map(({label, url}) => (
             <Touchable
               key={url}
               accessibilityRole="link"
               onPress={() => Linking.openURL(url).catch(ignoreError)}
               style={styles.link}
             >
-              <Badge icon={icon} />
               <Text style={[styles.linkLabel, {color: theme.ink}]}>
                 {label}
               </Text>
@@ -135,11 +126,11 @@ const styles = StyleSheet.create({
   logo: {
     width: 76,
     height: 76,
-    borderRadius: 22,
+    borderRadius: 18,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundImage: gradients.logo,
+    backgroundImage: LOGO_BACKGROUND,
   },
   logoImage: {
     width: 114,
@@ -150,10 +141,10 @@ const styles = StyleSheet.create({
     fontSize: 22,
     lineHeight: 29,
   },
-  card: {
-    borderRadius: 20,
-    overflow: 'hidden',
-    paddingVertical: 4,
+  links: {
+    marginHorizontal: -16,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
   },
   texts: {
     flex: 1,
@@ -164,11 +155,11 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   link: {
-    minHeight: 60,
+    minHeight: 54,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
-    paddingHorizontal: 14,
+    paddingHorizontal: 20,
     paddingVertical: 10,
   },
   linkLabel: {
