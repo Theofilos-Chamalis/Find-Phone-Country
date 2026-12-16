@@ -1,4 +1,4 @@
 <resources>
     <string name="language">ru</string>
-    <string name="process_text">Найти страну номера</string>
+    <string name="process_text">Проверить номер</string>
 </resources>

@@ -1,4 +1,4 @@
 <resources>
     <string name="language">id</string>
-    <string name="process_text">Cari negara nomor ini</string>
+    <string name="process_text">Cek nomor</string>
 </resources>

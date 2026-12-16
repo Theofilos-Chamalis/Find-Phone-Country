@@ -1,4 +1,4 @@
 <resources>
     <string name="language">ar</string>
-    <string name="process_text">معرفة بلد الرقم</string>
+    <string name="process_text">البحث عن الرقم</string>
 </resources>

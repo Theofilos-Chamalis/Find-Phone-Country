@@ -88,7 +88,7 @@ test('opens the phone, messages and web search', async () => {
   await render(<App />);
   await type('+302310123456');
   await fireEvent.press(screen.getByText('Call'));
-  await fireEvent.press(screen.getByText('Message'));
+  await fireEvent.press(screen.getByText('Text'));
   await fireEvent.press(screen.getByText('Search'));
   expect(jest.mocked(Linking.openURL).mock.calls.flat()).toEqual([
     'tel:+302310123456',
@@ -102,7 +102,7 @@ test('pastes numbers and refuses other text', async () => {
   jest.mocked(PhoneTools.readClipboard).mockReturnValueOnce('hello');
   await fireEvent.press(screen.getByText('Paste'));
   expect(
-    screen.getByText('There’s no phone number to paste'),
+    screen.getByText('No number to paste'),
   ).toBeOnTheScreen();
   jest.mocked(PhoneTools.readClipboard).mockReturnValueOnce('+4989123456');
   await fireEvent.press(screen.getByText('Paste'));
@@ -120,7 +120,7 @@ test('removes one recent number, then all of them', async () => {
   await saveHistory('+302310123456', '+4989123456', '+390612345678');
   await render(<App />);
   await fireEvent.press(
-    await screen.findByLabelText('Remove +4989123456 from recent'),
+    await screen.findByLabelText('Remove +4989123456'),
   );
   expect(await savedNumbers()).toEqual(['+302310123456', '+390612345678']);
   await fireEvent.press(screen.getByLabelText('Clear recent numbers'));
@@ -131,15 +131,15 @@ test('removes one recent number, then all of them', async () => {
 
 test('finds and keeps another country', async () => {
   await render(<App />);
-  await fireEvent.press(screen.getByLabelText('Country: Greece. Change'));
+  await fireEvent.press(screen.getByLabelText('Greece. Change country'));
   await fireEvent.changeText(screen.getByLabelText('Search countries'), 'germ');
   await fireEvent.press(screen.getByText('Germany'));
-  expect(screen.getByLabelText('Country: Germany. Change')).toBeOnTheScreen();
+  expect(screen.getByLabelText('Germany. Change country')).toBeOnTheScreen();
   expect(await storage.getItem('home')).toBe('DE');
 });
 
 test('switches between light and dark', async () => {
   await render(<App />);
-  await fireEvent.press(await screen.findByLabelText('Switch to dark mode'));
+  await fireEvent.press(await screen.findByLabelText('Dark mode'));
   expect(PhoneTools.setDarkMode).toHaveBeenCalledWith(true);
 });

@@ -1,4 +1,4 @@
 <resources>
     <string name="language">de</string>
-    <string name="process_text">Land der Nummer finden</string>
+    <string name="process_text">Nummer nachschlagen</string>
 </resources>

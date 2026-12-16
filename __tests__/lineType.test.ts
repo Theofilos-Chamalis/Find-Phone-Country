@@ -13,7 +13,7 @@ test('recognises internet numbers that a country keeps apart', () => {
 test('recognises US blocks held by internet phone companies', () => {
   expect(typeOf('+12022273000')).toBe('VOIP');
   expect(typeOf('+12022078000')).toBe('FIXED_LINE_OR_MOBILE');
-  expect(noteOf('+12022273000')).toBe('May have switched since');
+  expect(noteOf('+12022273000')).toBe('May have changed');
 });
 
 test('recognises companies that rent out numbers', () => {
@@ -56,6 +56,6 @@ test('names the Indian series for promotions and banks', () => {
 });
 
 test('explains the types people may not know', () => {
-  expect(noteOf('+815012345678')).toBe('Runs over the internet');
+  expect(noteOf('+815012345678')).toBe('Used by calling apps');
   expect(noteOf('+919876543210')).toBeUndefined();
 });

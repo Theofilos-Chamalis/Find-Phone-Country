@@ -17,19 +17,19 @@ Who called? Type or paste a phone number and see where it is from, instantly and
 - **Country and area**, such as Thessaloniki, Greece
 - **Type**: mobile, landline, toll-free, premium rate and more
 - **VoIP or calling app numbers**, in the US, Canada and the countries that keep them in their own range
-- **Virtual or burner numbers**, when the number was given to a company that rents numbers out. Covers mobiles in many countries, and landlines in France, Germany, Greece, the Netherlands, Spain and the United Kingdom
+- **Virtual numbers**, when the number was given to a company that rents numbers out. Covers mobiles in many countries, and landlines in France, Germany, Greece, the Netherlands, Spain and the United Kingdom
 - **India's reserved series**: 140 for promotional calls, 1600 for banks and government services
 - **Carrier** the number was first given to, for mobiles and rented numbers
 - **Local time** there, so you know before you call back
-- **Which digits mean what**: country, area or network, and line
+- **Which digits mean what**: country, area or carrier, and number
 
-Results appear while you type. You can also paste a number, pick a contact, or select a number in any other app and choose **Find phone country**. From the result you can call, message, copy or search the web.
+Results appear while you type. You can also paste a number, pick a contact, or select a number in any other app and choose **Look up number**. From the result you can call, text, copy or search the web.
 
 ## While the phone rings
 
 On Android 10 or newer, the app can show a card when a number outside your contacts calls: the country, area, type and local time, before you answer. Drag it to move it, or swipe it away. It never blocks a call.
 
-Saved contacts don't show the card at first, because Android tells a caller ID app about their calls only if the app has access to contacts. To include them, turn on **Show it for saved contacts too** and allow that access. The app never reads your contacts; to turn the setting off, take the permission back.
+Saved contacts don't show the card at first, because Android tells a caller ID app about their calls only if the app has access to contacts. To include them, turn on **Include saved contacts** and allow that access. The app never reads your contacts; to turn the setting off, take the permission back.
 
 The card warns about four things:
 
