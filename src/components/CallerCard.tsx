@@ -19,14 +19,22 @@ import {WorldMap} from './WorldMap';
 type Props = {
   result: Lookup;
   warning: Warning | undefined;
+  margins?: number;
   onClose?: () => void;
 };
 
 const MAX_FONT_SCALE = 1.3;
-const MARGINS = 24;
+const DEFAULT_MARGINS = 24;
+const PADDING = 16;
+const FLAG_SIZE = 40;
+const FLAG_GAP = 14;
 const MAP_HEIGHT = 150;
 const PIN_FROM_END = 54;
 const PIN_FROM_TOP = 78;
+const PIN_SPACE = 2 * PIN_FROM_END - 28;
+const NAME_SIZE = 27;
+const NAME_LINE_HEIGHT = 1.22;
+const WIDEST_LETTER = 0.62;
 
 const BACKGROUNDS: Record<Warning, string> = {
   fake: callBackgrounds.danger,
@@ -40,6 +48,12 @@ const describe = ({status, area, lineType}: Lookup): string =>
     ? strings.shortNumber
     : joinDetails(area, lineType && LINE_TYPE_NAMES[lineType]);
 
+const nameTextFor = (name: string, width: number) => {
+  const longestWord = Math.max(...name.split(' ').map(word => word.length));
+  const fontSize = Math.min(NAME_SIZE, width / (longestWord * WIDEST_LETTER));
+  return {fontSize, lineHeight: fontSize * NAME_LINE_HEIGHT};
+};
+
 const Line = ({text}: {text: string}) => (
   <Text
     numberOfLines={2}
@@ -50,10 +64,19 @@ const Line = ({text}: {text: string}) => (
   </Text>
 );
 
-export const CallerCard = ({result, warning, onClose}: Props) => {
+export const CallerCard = ({
+  result,
+  warning,
+  margins = DEFAULT_MARGINS,
+  onClose,
+}: Props) => {
   const {country, callingCode, carrier, timeZones} = result;
   const time = localTime(timeZones, useMinute());
-  const width = useWindowDimensions().width - MARGINS;
+  const screen = useWindowDimensions();
+  const width = screen.width - margins;
+  const textWidth = width - 2 * PADDING - FLAG_SIZE - FLAG_GAP - PIN_SPACE;
+  const fontScale = Math.min(screen.fontScale, MAX_FONT_SCALE);
+  const name = country?.name ?? leftToRight(`+${callingCode}`);
   const lines = [describe(result), joinDetails(time?.text, carrier)].filter(
     Boolean,
   );
@@ -95,15 +118,15 @@ export const CallerCard = ({result, warning, onClose}: Props) => {
       </View>
       <View style={styles.place}>
         <Appear kind="pop" delay={90}>
-          <Flag country={country?.id} size={40} />
+          <Flag country={country?.id} size={FLAG_SIZE} />
         </Appear>
         <View style={styles.texts}>
           <Text
             numberOfLines={2}
             maxFontSizeMultiplier={MAX_FONT_SCALE}
-            style={styles.country}
+            style={[styles.country, nameTextFor(name, textWidth / fontScale)]}
           >
-            {country?.name ?? leftToRight(`+${callingCode}`)}
+            {name}
           </Text>
           {lines.map(text => (
             <Line key={text} text={text} />
@@ -137,7 +160,7 @@ export const CallerCard = ({result, warning, onClose}: Props) => {
 
 const styles = StyleSheet.create({
   card: {
-    padding: 16,
+    padding: PADDING,
     paddingTop: 10,
     borderRadius: radii.card,
     overflow: 'hidden',
@@ -161,17 +184,15 @@ const styles = StyleSheet.create({
   place: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
+    gap: FLAG_GAP,
     marginTop: 2,
-    paddingEnd: 2 * PIN_FROM_END - 28,
+    paddingEnd: PIN_SPACE,
   },
   texts: {
     flex: 1,
   },
   country: {
     ...fonts.bold,
-    fontSize: 27,
-    lineHeight: 33,
     color: callColors.ink,
   },
   line: {

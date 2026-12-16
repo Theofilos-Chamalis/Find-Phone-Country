@@ -19,6 +19,8 @@ type Props = {
 };
 
 const EXAMPLE = '+442079460958';
+const CONTENT_PADDING = 16;
+const PHONE_PADDING = 14;
 
 const TITLES: Record<CallCardStatus, string> = {
   unsupported: strings.callCard,
@@ -40,7 +42,11 @@ const Preview = () => {
       <Text maxFontSizeMultiplier={1} style={styles.number}>
         {leftToRight(result.international)}
       </Text>
-      <CallerCard result={result} warning={undefined} />
+      <CallerCard
+        result={result}
+        warning={undefined}
+        margins={2 * (CONTENT_PADDING + PHONE_PADDING)}
+      />
     </View>
   ) : null;
 };
@@ -107,11 +113,11 @@ export const CallCardSheet = ({visible, status, onTurnOn, onClose}: Props) => {
 const styles = StyleSheet.create({
   content: {
     gap: 12,
-    paddingHorizontal: 16,
+    paddingHorizontal: CONTENT_PADDING,
   },
   phone: {
     gap: 12,
-    padding: 14,
+    padding: PHONE_PADDING,
     paddingTop: 16,
     borderRadius: radii.card,
     backgroundColor: callColors.screen,
