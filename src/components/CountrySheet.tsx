@@ -1,9 +1,18 @@
 import React, {useState} from 'react';
-import {FlatList, Pressable, StyleSheet, Text, TextInput} from 'react-native';
+import {
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
-import {flagOf, listCountries} from '../lib/countries';
-import {fonts, useTheme} from '../theme';
+import {leftToRight, strings} from '../i18n';
+import {englishName, flagOf, listCountries} from '../lib/countries';
+import {latinFonts, fonts, useTheme} from '../theme';
+import {Icon} from './Icon';
 import {Sheet} from './Sheet';
 
 type Props = {
@@ -28,36 +37,47 @@ const CountryList = ({
   const wanted = fold(query.trim()).replace(/^\+/, '');
   const matches = wanted
     ? COUNTRIES.filter(
-        ({name, code}) =>
-          fold(name).includes(wanted) || code.startsWith(wanted),
+        ({id, name, code}) =>
+          fold(name).includes(wanted) ||
+          fold(englishName(id)).includes(wanted) ||
+          code.startsWith(wanted),
       ).sort(
         (a, b) =>
           Number(fold(b.name).startsWith(wanted)) -
           Number(fold(a.name).startsWith(wanted)),
       )
-    : COUNTRIES;
+    : COUNTRIES.filter(({id}) => id === selected).concat(
+        COUNTRIES.filter(({id}) => id !== selected),
+      );
   return (
     <>
-      <TextInput
-        value={query}
-        onChangeText={setQuery}
-        accessibilityLabel="Search countries"
-        placeholder="Country or code"
-        placeholderTextColor={theme.muted}
-        autoCorrect={false}
-        cursorColor={theme.area}
-        selectionColor={theme.area}
-        style={[styles.search, {color: theme.ink, borderColor: theme.ink}]}
-      />
+      <View style={[styles.search, {backgroundColor: theme.card}]}>
+        <Icon name="search" color={theme.muted} size={20} />
+        <TextInput
+          value={query}
+          onChangeText={setQuery}
+          accessibilityLabel={strings.searchCountries}
+          placeholder={strings.countryOrCode}
+          placeholderTextColor={theme.muted}
+          autoCorrect={false}
+          cursorColor={theme.area}
+          selectionColor={theme.area}
+          style={[styles.input, {color: theme.ink}]}
+        />
+      </View>
       <FlatList
         data={matches}
         keyExtractor={({id}) => id}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
         initialNumToRender={14}
-        contentContainerStyle={{paddingBottom: insets.bottom + 16}}
+        contentContainerStyle={[
+          styles.list,
+          {paddingBottom: insets.bottom + 16},
+        ]}
         ListEmptyComponent={
           <Text style={[styles.empty, {color: theme.muted}]}>
-            No country matches “{query.trim()}”.
+            {strings.noCountry(query.trim())}
           </Text>
         }
         renderItem={({item}) => (
@@ -67,9 +87,8 @@ const CountryList = ({
             onPress={() => onSelect(item.id)}
             style={({pressed}) => [
               styles.row,
-              (pressed || item.id === selected) && {
-                backgroundColor: theme.pressed,
-              },
+              item.id === selected && {backgroundColor: theme.card},
+              pressed && {backgroundColor: theme.pressed},
             ]}
           >
             <Text style={styles.flag}>{flagOf(item.id)}</Text>
@@ -77,8 +96,13 @@ const CountryList = ({
               {item.name}
             </Text>
             <Text style={[styles.code, {color: theme.muted}]}>
-              +{item.code}
+              {leftToRight(`+${item.code}`)}
             </Text>
+            <View style={styles.check}>
+              {item.id === selected && (
+                <Icon name="check" color={theme.ink} size={20} />
+              )}
+            </View>
           </Pressable>
         )}
       />
@@ -87,27 +111,38 @@ const CountryList = ({
 };
 
 export const CountrySheet = ({visible, selected, onSelect, onClose}: Props) => (
-  <Sheet title="Your country" visible={visible} onClose={onClose}>
+  <Sheet fill title={strings.yourCountry} visible={visible} onClose={onClose}>
     <CountryList selected={selected} onSelect={onSelect} />
   </Sheet>
 );
 
 const styles = StyleSheet.create({
   search: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
     marginHorizontal: 16,
     marginBottom: 8,
+    paddingHorizontal: 16,
+    borderRadius: 16,
+  },
+  input: {
+    flex: 1,
     minHeight: 52,
-    borderBottomWidth: 2,
     paddingHorizontal: 0,
-    fontFamily: fonts.medium,
-    fontSize: 20,
+    ...fonts.medium,
+    fontSize: 18,
+  },
+  list: {
+    paddingHorizontal: 8,
   },
   row: {
     minHeight: 56,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
+    borderRadius: 16,
   },
   flag: {
     fontSize: 24,
@@ -115,17 +150,20 @@ const styles = StyleSheet.create({
   },
   name: {
     flex: 1,
-    fontFamily: fonts.medium,
+    ...fonts.medium,
     fontSize: 18,
   },
   code: {
-    fontFamily: fonts.bold,
+    ...latinFonts.bold,
     fontSize: 18,
     fontVariant: ['tabular-nums'],
   },
+  check: {
+    width: 20,
+  },
   empty: {
     padding: 16,
-    fontFamily: fonts.medium,
+    ...fonts.medium,
     fontSize: 18,
   },
 });

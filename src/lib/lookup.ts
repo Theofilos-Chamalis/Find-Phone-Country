@@ -7,8 +7,10 @@ import {
 } from 'libphonenumber-js/max';
 
 import {codes} from '../data/codes';
+import {localNames} from '../data/names';
 import timezones from '../data/timezones.json';
-import {getCountry, type Country} from './countries';
+import {language} from '../i18n';
+import {englishName, getCountry, type Country} from './countries';
 import {findPrefix, type PrefixMatch, type PrefixTable} from './prefixes';
 
 export type Segment = {
@@ -16,6 +18,8 @@ export type Segment = {
   digits: string;
   text: string;
 };
+
+export type LineType = NonNullable<NumberType>;
 
 export type LookupStatus = 'incomplete' | 'too-long' | 'invalid' | 'valid';
 
@@ -28,23 +32,9 @@ export type Lookup = {
   country?: Country;
   area?: string;
   carrier?: string;
-  lineType?: string;
+  lineType?: LineType;
   timeZones: string[];
   segments: Segment[];
-};
-
-const LINE_TYPES: Record<NonNullable<NumberType>, string> = {
-  MOBILE: 'Mobile',
-  FIXED_LINE: 'Landline',
-  FIXED_LINE_OR_MOBILE: 'Landline or mobile',
-  PREMIUM_RATE: 'Premium rate',
-  TOLL_FREE: 'Toll-free',
-  SHARED_COST: 'Shared cost',
-  VOIP: 'Internet phone',
-  PERSONAL_NUMBER: 'Personal number',
-  PAGER: 'Pager',
-  UAN: 'Company number',
-  VOICEMAIL: 'Voicemail',
 };
 
 const MOBILES_WITH_AREA = new Set(['52', '54', '55', '62', '86']);
@@ -86,8 +76,16 @@ const findArea = (
     return undefined;
   }
   const isArgentineMobile = callingCode === '54' && digits.startsWith('9');
-  const match = findPrefix(table, isArgentineMobile ? digits.slice(1) : digits);
-  return match?.name === country?.name ? undefined : match;
+  const localDigits = isArgentineMobile ? digits.slice(1) : digits;
+  const match = findPrefix(table, localDigits);
+  if (!match || (country && match.name === englishName(country.id))) {
+    return undefined;
+  }
+  const local = findPrefix(
+    localNames[language]?.areas[callingCode]?.(),
+    localDigits,
+  );
+  return {prefix: match.prefix, name: local?.name ?? match.name};
 };
 
 const findTimeZones = (
@@ -120,6 +118,17 @@ const takeDigits = (formatted: string, from: number, to: number): string => {
   return text.replace(/^\D+/, '');
 };
 
+const endOfGroup = (formatted: string, from: number, at: number): number => {
+  let end = -from;
+  for (const group of formatted.match(/\d+/g) ?? []) {
+    end += group.length;
+    if (end >= at) {
+      return end;
+    }
+  }
+  return at;
+};
+
 const splitNumber = (
   callingCode: string,
   digits: string,
@@ -135,7 +144,9 @@ const splitNumber = (
   const matched = match
     ? digits.indexOf(match.prefix) + match.prefix.length
     : 0;
-  const end = callingCode === '1' ? Math.min(matched, 3) : matched;
+  const grouped = matched && endOfGroup(formatted, start, matched);
+  const known = grouped < digits.length ? grouped : matched;
+  const end = callingCode === '1' ? Math.min(matched, 3) : known;
   if (end) {
     segments.push({
       kind: area ? 'area' : 'carrier',
@@ -217,7 +228,7 @@ const read = (
     country,
     area: area?.name,
     carrier: carrier?.name,
-    lineType: type && LINE_TYPES[type],
+    lineType: type,
     timeZones: valid ? findTimeZones(type, callingCode, digits) : [],
     segments: splitNumber(callingCode, digits, formatted, area, carrier),
   };

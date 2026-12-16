@@ -4,13 +4,16 @@ import {nextText} from '../src/lib/typing';
 const type = (keys: string, home?: string) =>
   [...keys].reduce((text, key) => nextText(text, text + key, home), '');
 
+const parts = (number: string) =>
+  lookup(number, undefined)?.segments.map(({text}) => text);
+
 describe('lookup', () => {
   test('finds the area of a landline', () => {
     expect(lookup('+302310123456', undefined)).toMatchObject({
       status: 'valid',
       country: {id: 'GR', name: 'Greece'},
       area: 'Thessaloniki',
-      lineType: 'Landline',
+      lineType: 'FIXED_LINE',
       timeZones: ['Europe/Athens'],
       segments: [
         {kind: 'country', digits: '30', text: '+30'},
@@ -24,7 +27,7 @@ describe('lookup', () => {
     expect(lookup('+306971234567', undefined)).toMatchObject({
       status: 'valid',
       carrier: 'Cosmote',
-      lineType: 'Mobile',
+      lineType: 'MOBILE',
       country: {portable: true},
       segments: [{kind: 'country'}, {kind: 'carrier'}, {kind: 'line'}],
     });
@@ -53,6 +56,13 @@ describe('lookup', () => {
   test('reads the area of Argentine and Brazilian mobiles', () => {
     expect(lookup('+5491143214321', undefined)?.area).toMatch(/Buenos Aires/);
     expect(lookup('+5511961234567', undefined)?.area).toMatch(/São Paulo/);
+  });
+
+  test('splits a number where people do', () => {
+    expect(parts('+5511961234567')).toEqual(['+55', '11', '96123 4567']);
+    expect(parts('+393331234567')).toEqual(['+39', '333', '123 4567']);
+    expect(parts('+919876543210')).toEqual(['+91', '98765', '43210']);
+    expect(parts('+33612345678')).toEqual(['+33', '6 12', '34 56 78']);
   });
 
   test('tells shared calling codes apart', () => {

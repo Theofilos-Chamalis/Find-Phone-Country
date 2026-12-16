@@ -1,0 +1,4 @@
+<resources>
+    <string name="language">fr</string>
+    <string name="process_text">Trouver le pays du numéro</string>
+</resources>

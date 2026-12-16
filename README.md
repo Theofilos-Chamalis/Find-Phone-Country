@@ -21,6 +21,8 @@ Who called? Type or paste a phone number and see where it is from, instantly and
 
 Results appear while you type. You can also paste a number, pick a contact, or select a number in any other app and choose **Find phone country**. From the result you can call, message, copy or search the web.
 
+The app speaks English, Arabic, French, German, Hindi, Indonesian, Portuguese, Russian, Spanish and Turkish. It follows the language of the phone, and on Android 13 or newer you can pick another one in the app’s system settings.
+
 ## Private by design
 
 The app asks for no permissions, not even internet access. Lookups use data that ships inside the app, so numbers never leave the phone.
@@ -34,6 +36,7 @@ Version 5 is built with React Native 0.89 and TypeScript.
 | Number parsing and validation             | [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js)                                                               |
 | Areas, carriers and time zones            | Google's [libphonenumber](https://github.com/google/libphonenumber) data, packed by [`scripts/build-data.mjs`](scripts/build-data.mjs) |
 | Lookup                                    | [`src/lib`](src/lib): a binary search over packed text. Only the country you look up is loaded                                         |
+| Texts                                     | [`src/i18n`](src/i18n): one typed file per language                                                                                    |
 | Contact picker, clipboard and SIM country | A small Kotlin module, [`PhoneToolsModule.kt`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/PhoneToolsModule.kt)  |
 
 ## Run it

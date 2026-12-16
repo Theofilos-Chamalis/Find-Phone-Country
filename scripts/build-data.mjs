@@ -19,6 +19,11 @@ if (!source || !existsSync(join(source, 'resources/PhoneNumberMetadata.xml'))) {
 const resources = join(source, 'resources');
 const out = new URL('../src/data/', import.meta.url).pathname;
 const OFFSET_WIDTH = 4;
+const LANGUAGES = ['ar', 'de', 'es', 'fr', 'hi', 'id', 'pt', 'ru', 'tr'];
+const CORRECTIONS = {
+  ru: {7495: 'г. Москва', 7496: 'Московская обл.'},
+};
+const SHORT_NAMES = new Set(['HK', 'MO', 'PS']);
 
 const readPrefixes = file =>
   readFileSync(file, 'utf8')
@@ -66,6 +71,9 @@ const pack = (entries, skip) => {
 
 const readFolder = folder => {
   const result = {};
+  if (!existsSync(join(resources, folder))) {
+    return result;
+  }
   for (const file of readdirSync(join(resources, folder))) {
     if (file.endsWith('.txt')) {
       result[file.slice(0, -4)] = readPrefixes(join(resources, folder, file));
@@ -108,20 +116,73 @@ writeFileSync(
 );
 
 const xml = readFileSync(join(resources, 'PhoneNumberMetadata.xml'), 'utf8');
-const displayNames = new Intl.DisplayNames('en', {type: 'region'});
+const countryNamer = language => {
+  const long = new Intl.DisplayNames(language, {type: 'region'});
+  const short = new Intl.DisplayNames(language, {
+    type: 'region',
+    style: 'short',
+  });
+  return id => (SHORT_NAMES.has(id) ? short : long).of(id);
+};
+const englishName = countryNamer('en');
 const countries = {};
 for (const [tag] of xml.matchAll(/<territory\b[^>]*>/g)) {
   const id = tag.match(/\bid="([A-Z]{2})"/)?.[1];
   const code = tag.match(/countryCode="(\d+)"/)?.[1];
   if (id && code) {
     countries[id] = {
-      name: displayNames.of(id).replace(' SAR China', ''),
+      name: englishName(id),
       code,
       portable: /mobileNumberPortableRegion="true"/.test(tag),
     };
   }
 }
 writeFileSync(join(out, 'countries.json'), `${JSON.stringify(countries)}\n`);
+
+rmSync(join(out, 'names'), {recursive: true, force: true});
+for (const language of LANGUAGES) {
+  const folder = join(out, 'names', language);
+  const nameOf = countryNamer(language);
+  mkdirSync(folder, {recursive: true});
+  writeFileSync(
+    join(folder, 'countries.json'),
+    `${JSON.stringify(
+      Object.fromEntries(Object.keys(countries).map(id => [id, nameOf(id)])),
+    )}\n`,
+  );
+  const localAreas = Object.entries(readFolder(`geocoding/${language}`))
+    .map(([code, entries]) => [
+      code,
+      pack(
+        entries.map(([prefix, name]) => [
+          prefix,
+          CORRECTIONS[language]?.[prefix] ?? name,
+        ]),
+        code.length,
+      ),
+    ])
+    .filter(([, table]) => table);
+  for (const [code, table] of localAreas) {
+    writeFileSync(join(folder, `${code}.json`), `${JSON.stringify(table)}\n`);
+  }
+  writeFileSync(
+    join(folder, 'index.ts'),
+    `import type {LocalNames} from '..';\n\ndeclare const require: (path: string) => never;\n\nexport const names: LocalNames = {\n  countries: () => require('./countries.json'),\n  areas: {\n${localAreas
+      .map(([code]) => `    ${code}: () => require('./${code}.json'),`)
+      .join('\n')}\n  },\n};\n`,
+  );
+}
+writeFileSync(
+  join(out, 'names', 'index.ts'),
+  `import type {PrefixTable} from '../../lib/prefixes';\n${LANGUAGES.map(
+    language => `import {names as ${language}} from './${language}';`,
+  ).join(
+    '\n',
+  )}\n\nexport type LocalNames = {\n  countries: () => Record<string, string>;\n  areas: Record<string, (() => PrefixTable) | undefined>;\n};\n\nexport const localNames: Record<string, LocalNames | undefined> = {\n${LANGUAGES.map(
+    language => `  ${language},`,
+  ).join('\n')}\n};\n`,
+);
+
 console.log(
   `${codes.length} calling codes, ${Object.keys(countries).length} countries`,
 );

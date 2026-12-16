@@ -9,8 +9,9 @@ import {
   type TextInputInstance,
 } from 'react-native';
 
+import {strings} from '../i18n';
 import {flagOf, type Country} from '../lib/countries';
-import {fonts, useTheme} from '../theme';
+import {latinFonts, fonts, useTheme} from '../theme';
 import {Icon, type IconName} from './Icon';
 
 type Props = {
@@ -97,7 +98,7 @@ export const NumberPanel = ({
         </Text>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="About this app"
+          accessibilityLabel={strings.aboutApp}
           onPress={onAbout}
           style={({pressed}) => [
             styles.round,
@@ -111,7 +112,9 @@ export const NumberPanel = ({
       <View style={[styles.field, {borderColor: theme.panelInk}]}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Country: ${country?.name ?? 'not set'}. Change`}
+          accessibilityLabel={strings.countryButton(
+            country?.name ?? strings.notSet,
+          )}
           onPress={onPickCountry}
           style={({pressed}) => [
             styles.country,
@@ -126,8 +129,8 @@ export const NumberPanel = ({
           value={text}
           onChangeText={onChangeText}
           onSubmitEditing={onSubmit}
-          accessibilityLabel="Phone number"
-          placeholder="Phone number"
+          accessibilityLabel={strings.phoneNumber}
+          placeholder={strings.phoneNumber}
           placeholderTextColor={theme.panelMuted}
           keyboardType="phone-pad"
           inputMode="tel"
@@ -142,7 +145,7 @@ export const NumberPanel = ({
         {text !== '' && (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Clear number"
+            accessibilityLabel={strings.clearNumber}
             onPress={onClear}
             style={({pressed}) => [
               styles.round,
@@ -155,10 +158,14 @@ export const NumberPanel = ({
       </View>
 
       <View style={styles.buttons}>
-        <PanelButton icon="clipboard_paste" label="Paste" onPress={onPaste} />
+        <PanelButton
+          icon="clipboard_paste"
+          label={strings.paste}
+          onPress={onPaste}
+        />
         <PanelButton
           icon="contact_round"
-          label="Contacts"
+          label={strings.contacts}
           onPress={onPickContact}
         />
       </View>
@@ -177,10 +184,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   title: {
-    fontFamily: fonts.bold,
+    ...latinFonts.bold,
     fontSize: 19,
   },
   field: {
+    direction: 'ltr',
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: 64,
@@ -190,8 +198,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: 48,
-    paddingRight: 6,
-    marginRight: 6,
+    paddingEnd: 6,
+    marginEnd: 6,
     gap: 2,
     borderRadius: 8,
   },
@@ -201,15 +209,16 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    fontFamily: fonts.bold,
-    paddingHorizontal: 0,
-    paddingVertical: 8,
+    ...latinFonts.bold,
+    height: 60,
+    padding: 0,
+    textAlignVertical: 'center',
     fontVariant: ['tabular-nums'],
   },
   round: {
     width: 48,
     height: 48,
-    marginRight: -12,
+    marginEnd: -12,
     borderRadius: 24,
     alignItems: 'center',
     justifyContent: 'center',
@@ -230,7 +239,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   buttonLabel: {
-    fontFamily: fonts.bold,
+    ...fonts.bold,
     fontSize: 17,
   },
 });

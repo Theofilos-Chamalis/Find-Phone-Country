@@ -2,14 +2,23 @@ import React from 'react';
 import {Image} from 'react-native';
 
 export type IconName =
+  | 'arrow_up_right'
+  | 'check'
   | 'chevron_down'
+  | 'circle_alert'
   | 'clipboard_paste'
+  | 'code_xml'
   | 'contact_round'
   | 'copy'
+  | 'database'
   | 'info'
+  | 'mail'
   | 'message_square'
   | 'phone'
   | 'search'
+  | 'shield_check'
+  | 'text_select'
+  | 'trash'
   | 'x';
 
 type Props = {

@@ -1,10 +1,12 @@
 import React from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
 
+import {language, leftToRight, strings} from '../i18n';
 import {flagOf} from '../lib/countries';
 import type {HistoryEntry} from '../lib/history';
+import {whenSeen} from '../lib/localTime';
 import {lookup} from '../lib/lookup';
-import {fonts, useTheme} from '../theme';
+import {latinFonts, fonts, useTheme} from '../theme';
 import {Icon} from './Icon';
 
 type Props = {
@@ -13,39 +15,19 @@ type Props = {
   onRemove: (number: string) => void;
 };
 
-const DAY = 86_400_000;
-
-const whenSeen = (at: number): string => {
-  const date = new Date(at);
-  const today = new Date().setHours(0, 0, 0, 0);
-  if (at >= today) {
-    return date.toLocaleTimeString('en-GB', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  }
-  if (at >= today - DAY) {
-    return 'Yesterday';
-  }
-  return date.toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year:
-      date.getFullYear() === new Date().getFullYear() ? undefined : 'numeric',
-  });
-};
+const MAX_FONT_SCALE = 1.15;
 
 export const HistoryRow = ({entry, onOpen, onRemove}: Props) => {
   const theme = useTheme();
   const result = lookup(entry.number, undefined);
   const place = [result?.area, result?.country?.name]
     .filter(Boolean)
-    .join(', ');
+    .join(language === 'ar' ? '، ' : ', ');
   return (
     <View style={styles.row}>
       <Pressable
         accessibilityRole="button"
-        accessibilityHint="Shows the details again"
+        accessibilityHint={strings.showsDetails}
         onPress={() => onOpen(entry.number)}
         style={({pressed}) => [
           styles.main,
@@ -57,11 +39,18 @@ export const HistoryRow = ({entry, onOpen, onRemove}: Props) => {
         </Text>
         <View style={styles.texts}>
           <View style={styles.top}>
-            <Text numberOfLines={1} style={[styles.number, {color: theme.ink}]}>
-              {result?.international ?? entry.number}
+            <Text
+              numberOfLines={1}
+              maxFontSizeMultiplier={MAX_FONT_SCALE}
+              style={[styles.number, {color: theme.ink}]}
+            >
+              {leftToRight(result?.international ?? entry.number)}
             </Text>
-            <Text style={[styles.place, {color: theme.muted}]}>
-              {whenSeen(entry.at)}
+            <Text
+              maxFontSizeMultiplier={MAX_FONT_SCALE}
+              style={[styles.place, {color: theme.muted}]}
+            >
+              {whenSeen(entry.at, strings.yesterday)}
             </Text>
           </View>
           <Text numberOfLines={1} style={[styles.place, {color: theme.muted}]}>
@@ -71,7 +60,7 @@ export const HistoryRow = ({entry, onOpen, onRemove}: Props) => {
       </Pressable>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Remove ${entry.number} from recent`}
+        accessibilityLabel={strings.removeRecent(entry.number)}
         onPress={() => onRemove(entry.number)}
         style={({pressed}) => [
           styles.remove,
@@ -95,7 +84,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    paddingLeft: 16,
+    paddingStart: 16,
     paddingVertical: 8,
   },
   flag: {
@@ -112,13 +101,13 @@ const styles = StyleSheet.create({
   },
   number: {
     flex: 1,
-    fontFamily: fonts.bold,
+    ...latinFonts.bold,
     fontSize: 19,
     lineHeight: 25,
     fontVariant: ['tabular-nums'],
   },
   place: {
-    fontFamily: fonts.medium,
+    ...fonts.medium,
     fontSize: 15,
     lineHeight: 21,
   },

@@ -9,6 +9,7 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.telephony.TelephonyManager
+import android.text.format.DateFormat
 import com.facebook.react.bridge.BaseActivityEventListener
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
@@ -45,6 +46,10 @@ class PhoneToolsModule(private val context: ReactApplicationContext) : NativePho
     context.removeActivityEventListener(pickListener)
     super.invalidate()
   }
+
+  override fun getLanguage(): String = context.applicationContext.getString(R.string.language)
+
+  override fun uses24HourClock(): Boolean = DateFormat.is24HourFormat(context)
 
   override fun getDeviceCountry(): String {
     val telephony = context.getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager

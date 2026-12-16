@@ -25,6 +25,10 @@ android {
         versionName packageJson.version
     }
 
+    androidResources {
+        generateLocaleConfig = true
+    }
+
     signingConfigs {
         debug {
             storeFile file("debug.keystore")

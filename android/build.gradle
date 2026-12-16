@@ -5,16 +5,16 @@ buildscript {
         compileSdkVersion = 37
         targetSdkVersion = 37
         ndkVersion = "30.0.16248370"
-        kotlinVersion = "2.3.21"
+        kotlinVersion = "2.5.0"
     }
     repositories {
         google()
         mavenCentral()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle")
+        classpath("com.android.tools.build:gradle:9.5.3")
         classpath("com.facebook.react:react-native-gradle-plugin")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
     }
 }
 

@@ -1,14 +1,15 @@
 import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
+import {strings} from '../i18n';
 import type {Segment} from '../lib/lookup';
-import {fonts, useTheme} from '../theme';
+import {latinFonts, fonts, useTheme} from '../theme';
 
 const LABELS: Record<Segment['kind'], string> = {
-  country: 'country',
-  area: 'area',
-  carrier: 'network',
-  line: 'line',
+  country: strings.partCountry,
+  area: strings.partArea,
+  carrier: strings.partCarrier,
+  line: strings.partLine,
 };
 
 export const NumberParts = ({segments}: {segments: Segment[]}) => {
@@ -50,20 +51,21 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    direction: 'ltr',
     gap: 8,
     marginTop: 14,
     marginBottom: 8,
   },
   digits: {
     minWidth: 48,
-    fontFamily: fonts.bold,
+    ...latinFonts.bold,
     fontSize: 26,
     lineHeight: 34,
     borderBottomWidth: 4,
     fontVariant: ['tabular-nums'],
   },
   label: {
-    fontFamily: fonts.medium,
+    ...fonts.medium,
     fontSize: 15,
     lineHeight: 22,
   },

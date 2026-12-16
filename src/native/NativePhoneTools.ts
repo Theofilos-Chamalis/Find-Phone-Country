@@ -1,6 +1,8 @@
 import {TurboModuleRegistry, type TurboModule} from 'react-native';
 
 export interface Spec extends TurboModule {
+  getLanguage(): string;
+  uses24HourClock(): boolean;
   getDeviceCountry(): string;
   pickContactNumber(): Promise<string | null>;
   readClipboard(): string;

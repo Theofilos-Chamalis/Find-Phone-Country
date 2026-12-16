@@ -1,4 +1,6 @@
-import {useColorScheme} from 'react-native';
+import {useColorScheme, type TextStyle} from 'react-native';
+
+import {language} from './i18n';
 
 const light = {
   dark: false,
@@ -15,6 +17,16 @@ const light = {
   country: '#15171A',
   area: '#C8202B',
   line: '#A9B0B7',
+  sheet: '#FFFFFF',
+  card: '#F1F3F5',
+  badge: '#FFEDA3',
+  badgeInk: '#5C4B00',
+  danger: '#C8202B',
+  dangerPressed: '#A81822',
+  dangerBadge: '#FCE4E5',
+  onDanger: '#FFFFFF',
+  notice: '#22272B',
+  noticeInk: '#F2F3F4',
 };
 
 const dark: typeof light = {
@@ -32,6 +44,16 @@ const dark: typeof light = {
   country: '#FFD21F',
   area: '#FF7A80',
   line: '#5A626A',
+  sheet: '#1B1F22',
+  card: '#272C30',
+  badge: '#3A3413',
+  badgeInk: '#FFD21F',
+  danger: '#D93A44',
+  dangerPressed: '#B92D37',
+  dangerBadge: '#42201F',
+  onDanger: '#FFFFFF',
+  notice: '#F2F3F4',
+  noticeInk: '#15171A',
 };
 
 export type Theme = typeof light;
@@ -39,7 +61,20 @@ export type Theme = typeof light;
 export const useTheme = (): Theme =>
   useColorScheme() === 'dark' ? dark : light;
 
-export const fonts = {
-  medium: 'IBMPlexSansCondensed-Medium',
-  bold: 'IBMPlexSansCondensed-Bold',
+type Fonts = Record<'medium' | 'bold', TextStyle>;
+
+export const latinFonts: Fonts = {
+  medium: {fontFamily: 'IBMPlexSansCondensed-Medium'},
+  bold: {fontFamily: 'IBMPlexSansCondensed-Bold'},
 };
+
+const systemFonts: Fonts = {
+  medium: {fontFamily: 'sans-serif', fontWeight: '500'},
+  bold: {fontFamily: 'sans-serif', fontWeight: '700'},
+};
+
+export const fonts = ['ar', 'hi', 'ru'].includes(language)
+  ? systemFonts
+  : latinFonts;
+
+export const launcherYellow = '#FFD21F';

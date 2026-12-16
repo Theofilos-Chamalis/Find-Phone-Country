@@ -1,9 +1,10 @@
 import React, {useEffect, useState} from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
 
+import {leftToRight, strings} from '../i18n';
 import {flagOf} from '../lib/countries';
 import {localTime} from '../lib/localTime';
-import type {Lookup, LookupStatus} from '../lib/lookup';
+import type {LineType, Lookup, LookupStatus} from '../lib/lookup';
 import {fonts, useTheme} from '../theme';
 import {Icon, type IconName} from './Icon';
 import {Listing} from './Listing';
@@ -13,30 +14,45 @@ export type Action = 'call' | 'message' | 'copy' | 'search';
 
 type Props = {
   result: Lookup;
+  copied: boolean;
   onAction: (action: Action) => void;
 };
 
 const ACTIONS: {id: Action; icon: IconName; label: string; hint: string}[] = [
-  {id: 'call', icon: 'phone', label: 'Call', hint: 'Opens your phone app'},
+  {id: 'call', icon: 'phone', label: strings.call, hint: strings.callHint},
   {
     id: 'message',
     icon: 'message_square',
-    label: 'Message',
-    hint: 'Opens your messages app',
+    label: strings.message,
+    hint: strings.messageHint,
   },
-  {id: 'copy', icon: 'copy', label: 'Copy', hint: 'Copies the full number'},
+  {id: 'copy', icon: 'copy', label: strings.copy, hint: strings.copyHint},
   {
     id: 'search',
     icon: 'search',
-    label: 'Search',
-    hint: 'Searches the web for this number',
+    label: strings.search,
+    hint: strings.searchHint,
   },
 ];
 
 const STATUS: Record<Exclude<LookupStatus, 'valid'>, string> = {
-  incomplete: 'Keep typing. This number isn’t complete yet.',
-  'too-long': 'This number has too many digits.',
-  invalid: 'No real number looks like this. Check the digits.',
+  incomplete: strings.incomplete,
+  'too-long': strings.tooLong,
+  invalid: strings.invalid,
+};
+
+const LINE_TYPES: Record<LineType, string> = {
+  MOBILE: strings.typeMobile,
+  FIXED_LINE: strings.typeLandline,
+  FIXED_LINE_OR_MOBILE: strings.typeLandlineOrMobile,
+  PREMIUM_RATE: strings.typePremium,
+  TOLL_FREE: strings.typeTollFree,
+  SHARED_COST: strings.typeSharedCost,
+  VOIP: strings.typeVoip,
+  PERSONAL_NUMBER: strings.typePersonal,
+  PAGER: strings.typePager,
+  UAN: strings.typeCompany,
+  VOICEMAIL: strings.typeVoicemail,
 };
 
 const useMinute = () => {
@@ -52,14 +68,14 @@ const TimeListing = ({zones}: {zones: string[]}) => {
   const time = localTime(zones, useMinute());
   return time ? (
     <Listing
-      label="Local time"
+      label={strings.localTime}
       value={time.text}
-      note={time.isNight ? 'It’s night there' : undefined}
+      note={time.isNight ? strings.nightThere : undefined}
     />
   ) : null;
 };
 
-export const Result = ({result, onAction}: Props) => {
+export const Result = ({result, copied, onAction}: Props) => {
   const theme = useTheme();
   const {status, country, area, carrier, lineType, timeZones, segments} =
     result;
@@ -72,7 +88,9 @@ export const Result = ({result, onAction}: Props) => {
           style={[styles.country, {color: theme.ink}]}
         >
           {country?.name ??
-            (status === 'valid' ? 'International' : `+${result.callingCode}`)}
+            (status === 'valid'
+              ? strings.international
+              : leftToRight(`+${result.callingCode}`))}
         </Text>
       </View>
 
@@ -88,17 +106,22 @@ export const Result = ({result, onAction}: Props) => {
       ) : (
         <>
           <NumberParts segments={segments} />
-          {area && <Listing label="Area" value={area} />}
-          {lineType && <Listing label="Type" value={lineType} />}
+          {area && <Listing label={strings.area} value={area} />}
+          {lineType && (
+            <Listing label={strings.type} value={LINE_TYPES[lineType]} />
+          )}
           {carrier && (
             <Listing
-              label="Carrier"
+              label={strings.carrier}
               value={carrier}
-              note={country?.portable ? 'May have switched since' : undefined}
+              note={country?.portable ? strings.mayHaveSwitched : undefined}
             />
           )}
           <TimeListing zones={timeZones} />
-          <Listing label="Dialled locally" value={result.national} />
+          <Listing
+            label={strings.dialledLocally}
+            value={leftToRight(result.national)}
+          />
           <View style={[styles.actions, {borderColor: theme.rule}]}>
             {ACTIONS.map(({id, icon, label, hint}) => (
               <Pressable
@@ -111,12 +134,15 @@ export const Result = ({result, onAction}: Props) => {
                   pressed && {backgroundColor: theme.pressed},
                 ]}
               >
-                <Icon name={icon} color={theme.ink} />
+                <Icon
+                  name={id === 'copy' && copied ? 'check' : icon}
+                  color={theme.ink}
+                />
                 <Text
                   maxFontSizeMultiplier={1.4}
                   style={[styles.actionLabel, {color: theme.ink}]}
                 >
-                  {label}
+                  {id === 'copy' && copied ? strings.copied : label}
                 </Text>
               </Pressable>
             ))}
@@ -144,12 +170,12 @@ const styles = StyleSheet.create({
   },
   country: {
     flex: 1,
-    fontFamily: fonts.bold,
+    ...fonts.bold,
     fontSize: 32,
     lineHeight: 38,
   },
   status: {
-    fontFamily: fonts.medium,
+    ...fonts.medium,
     fontSize: 18,
     lineHeight: 25,
     marginTop: 10,
@@ -170,7 +196,8 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   actionLabel: {
-    fontFamily: fonts.bold,
+    ...fonts.bold,
     fontSize: 15,
+    textAlign: 'center',
   },
 });
