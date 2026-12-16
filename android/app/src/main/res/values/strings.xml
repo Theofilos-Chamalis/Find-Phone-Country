@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Find Phone Country</string>
+    <string name="process_text">Find phone country</string>
 </resources>

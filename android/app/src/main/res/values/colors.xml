@@ -1,5 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary_dark">#212121</color>
-    <color name="status_bar_color">#B71C1C</color>
+    <color name="directory_yellow">#FFD21F</color>
+    <color name="pin_red">#C8202B</color>
+    <color name="ink">#15171A</color>
+    <color name="window">#F5F6F7</color>
 </resources>

@@ -1,54 +1,69 @@
-# Find-Phone-Country
-A React Native based mobile app for retrieving information about phone numbers.
-This app was designed as a port of the already existing Find Phone Country Android Application which was written in the native Java/Android Studio based approach, and will replace the version 2.5 with the revamped 3.0+ . This app could be also compiled for iOS since it is written using React Native and uploaded in the Apple App Store.
+<img src="docs/icon.png" width="96" align="right" alt="">
 
-## Features
-* Identify the country and city of the caller based on the phone type
-* Identify the phone type (e.g. Mobile, Landline)
-* For Mobile phone numbers, get information about the caller's carrier
-* Load a phone number from the contact list
-* Access the history of your searches
+# Find Phone Country
 
+Who called? Type or paste a phone number and see where it is from, instantly and offline.
 
-## How to use the mobile application
-1. Enter the phone number you want in the main screen with the appropriate prefix of the country.
-2. The prefix is usually in the form of +xx or 00xx where the x is the digits of the country code.
-For example, Greece has the prefix +30 or 0030.
-3. You can also load a phone number from your contacts list so you don't have to manually copy it down.
+<a href="https://play.google.com/store/apps/details?id=com.theofilos.chamalis.findphonecountry"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="64"></a>
 
+<p>
+  <img src="docs/light.png" width="320" alt="A Greek number split into country, area and line, with its area, type and local time">
+  <img src="docs/dark.png" width="320" alt="An Italian mobile number in dark mode, with its carrier">
+</p>
 
-Downloads
----------------------
+## What it tells you
 
-<strong>Find Phone Country on Google Play</strong>
-<br /><br />
-<a href="https://play.google.com/store/apps/details?id=com.theofilos.chamalis.findphonecountry">
-  <img alt="Get it on Google Play" src="https://developer.android.com/images/brand/en_generic_rgb_wo_45.png" />
-</a>
+- **Country and area**, such as Thessaloniki, Greece
+- **Type**: mobile, landline, toll-free, premium rate and more
+- **Carrier** the number was first given to, for mobiles
+- **Local time** there, so you know before you call back
+- **Which digits mean what**: country, area or network, and line
 
-## Screenshots
+Results appear while you type. You can also paste a number, pick a contact, or select a number in any other app and choose **Find phone country**. From the result you can call, message, copy or search the web.
 
-![Alt text](https://play-lh.googleusercontent.com/dKus1kD1vmTILiSwSzPeOHpN9gjEOzFYZSwUieUPaI3KrW10WpBsyVO9hGyCe-1XMco=w720-h380-rw "Screenshot0") 
-![Alt text](https://play-lh.googleusercontent.com/ASm9snd3PHLPWEhWV3sIoNMOxi7GcU7aSi_ml3MrKLX4em7XqwuL1-hjxsOev90HuNY=w720-h380-rw "Screenshot1")
-![Alt text](https://play-lh.googleusercontent.com/jggLMFLB0FUAcf6ZC76INiAPK8ktWxO598oiW23vbHF1NGzhlOEdoB6b0cDrqRc7pzQ=w720-h380-rw "Screenshot2")
-![Alt text](https://play-lh.googleusercontent.com/TtQH4ZJgrUxpzqCY9P6VgIc2w86JrT6TipciVU1C3_JXn6tXlz04X0WLBIgwFtJUVg=w720-h380-rw "Screenshot3")
-<br/>
-<br/>
+## Private by design
 
-## Quick Start
+The app asks for no permissions, not even internet access. Lookups use data that ships inside the app, so numbers never leave the phone.
+
+## How it works
+
+Version 5 is built with React Native 0.89 and TypeScript.
+
+| Part | Where |
+| :-- | :-- |
+| Number parsing and validation | [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js) |
+| Areas, carriers and time zones | Google's [libphonenumber](https://github.com/google/libphonenumber) data, packed by [`scripts/build-data.mjs`](scripts/build-data.mjs) |
+| Lookup | [`src/lib`](src/lib): a binary search over packed text. Only the country you look up is loaded |
+| Contact picker, clipboard and SIM country | A small Kotlin module, [`PhoneToolsModule.kt`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/PhoneToolsModule.kt) |
+
+## Run it
+
+You need Node.js 22.13 or newer and the [React Native Android setup](https://reactnative.dev/docs/set-up-your-environment).
 
 ```bash
-# clone repository
 git clone https://github.com/Theofilos-Chamalis/Find-Phone-Country.git
-
-# Install dependencies
-cd Find-Phone-Country && npm install
-
-# Register your personal API keys at numverify.com and create a keys file
-Directory: api/keys.ts
+cd Find-Phone-Country
+npm install
+npm start          # in one terminal
+npm run android    # in another
 ```
 
 ```bash
-# To run the development server
-npm run dev
+npm test           # unit tests
+npm run typecheck
+npm run lint
+npm run build:apk  # release APK
 ```
+
+## Update the phone data
+
+```bash
+git clone --depth 1 https://github.com/google/libphonenumber.git ../libphonenumber
+npm run data -- ../libphonenumber
+```
+
+The current data is from libphonenumber 9.0.45.
+
+## Credits
+
+Phone data © Google, Apache 2.0. Icons by [Lucide](https://lucide.dev), ISC. Typeface: IBM Plex Sans Condensed, SIL Open Font License.
