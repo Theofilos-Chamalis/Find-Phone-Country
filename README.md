@@ -23,13 +23,24 @@ Who called? Type or paste a phone number and see where it is from, instantly and
 - **Local time** there, so you know before you call back
 - **Which digits mean what**: country, area or carrier, and number
 
-Results appear while you type. You can also paste a number, pick a contact, or select a number in any other app and choose **Look up number**. From the result you can call, text, copy or search the web.
+Results appear while you type. You can also:
+
+- **Paste** a number, or a whole message with a number in it
+- Pick a number from **Contacts**
+- Select a number or share a text in any other app and choose **Look up number**
+- Hold the app's icon for **Paste and look up** and **Country codes**
+
+From the result you can call, text, copy or search the web. **Chat** opens a conversation without saving the number first. It appears only if a chat app is installed: WhatsApp, Telegram, Viber, Signal, Arattai or Zalo. LINE, WeChat and KakaoTalk can't open a chat from a number, so the app copies it for you to paste there.
+
+## Country and area codes
+
+The country list shows every country code. Tap a country to choose it, or tap the map icon next to it to see its area codes and search them by city or code. The same page opens from the country name in a result. It covers 129 countries. The others have no area codes, or no public list of them.
 
 ## While the phone rings
 
-On Android 10 or newer, the app can show a card when a number outside your contacts calls: the country, area, type and local time, before you answer. Drag it to move it, or swipe it away. It never blocks a call.
+On Android 10 or newer, the app can show a card when a number outside your contacts calls: the country, area, type and local time, before you answer. Drag it to move it, or swipe it away. The caller then stays in **Recent**, with how many times they called.
 
-Saved contacts don't show the card at first, because Android tells a caller ID app about their calls only if the app has access to contacts. To include them, turn on **Include saved contacts** and allow that access. The app never reads your contacts; to turn the setting off, take the permission back.
+Saved contacts don't show the card at first, because Android tells a caller ID app about their calls only if the app has access to contacts. To include them, turn on **Include saved contacts** and allow that access. The app uses it only to check whether a caller is saved. Saved contacts are never silenced or added to **Recent**. To turn the setting off, take the permission back.
 
 The card warns about four things:
 
@@ -43,6 +54,11 @@ The card warns about four things:
 These rules can't catch a scammer who uses an ordinary number, and a number without a warning isn't proof of an honest caller.
 
 The app has no list of reported numbers on purpose. In the US complaint records from July to September 2026, 93% of the numbers were reported only once, and fewer than 2% of those from early July were still being reported in late August. Such a list would mostly blame people whose number was faked.
+
+Two more settings appear once the card is on. Both start off:
+
+- **Silence calls** stops the ringing for likely fake numbers, likely sales calls or countries you choose. The card still appears and the call stays in the call log. The app never blocks or answers a call.
+- **Missed call notifications** show where a missed call came from, on Android 11 or newer. Tap one to open the number in the app.
 
 The card is off until you turn it on. Android allows one caller ID app at a time, so it replaces apps like Truecaller and may turn off the phone's own spam filter.
 
@@ -58,7 +74,7 @@ The app speaks English, Arabic, French, German, Hindi, Indonesian, Portuguese, R
 
 The app has no internet permission. Lookups use data that ships inside it, so numbers never leave the phone. Looking up a number needs no permissions at all.
 
-The card needs two things, and only if you turn it on: to be the phone's caller ID app, which tells it the calling number, and to display over other apps. Showing it for saved contacts needs a third, access to contacts, which is off until you ask for it. The app doesn't read your contacts or call history.
+The card needs two things, and only if you turn it on: to be the phone's caller ID app, which tells it the calling number, and to display over other apps. Two settings need one more permission each, and only when you turn them on: saved contacts need access to contacts, and missed calls may need notifications. The app doesn't read your call history.
 
 The [privacy policy](PRIVACY.md) has the details.
 
@@ -66,18 +82,21 @@ The [privacy policy](PRIVACY.md) has the details.
 
 Version 5 is built with React Native 0.89 and TypeScript.
 
-| Part                                           | Where                                                                                                                                                                                                      |
-| :--------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Number parsing and validation                  | [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js)                                                                                                                                   |
-| Areas, carriers and time zones                 | Google's [libphonenumber](https://github.com/google/libphonenumber) data, packed by [`scripts/build-data.mjs`](scripts/build-data.mjs)                                                                     |
-| US and Canadian numbers held by VoIP companies | Public [NANPA](https://nanpa.com/reports/thousands-block-reports/region) and [CNAC](https://www.cnac.ca/co_codes/co_code_status.htm) records, packed by [`scripts/build-voip.mjs`](scripts/build-voip.mjs) |
-| European numbers held by rental companies      | The public registers of six regulators, packed by [`scripts/build-renters.mjs`](scripts/build-renters.mjs). The companies are in [`numberRenters.json`](src/lib/numberRenters.json)                        |
-| The world map                                  | Public domain [Natural Earth](https://www.naturalearthdata.com) shapes, drawn by [`scripts/build-map.mjs`](scripts/build-map.mjs)                                                                          |
-| Lookup                                         | [`src/lib`](src/lib): a binary search over packed text. Only the country you look up is loaded                                                                                                             |
-| Warnings                                       | [`src/lib/warnings.ts`](src/lib/warnings.ts), with the sales prefixes in [`salesPrefixes.ts`](src/lib/salesPrefixes.ts)                                                                                    |
-| The card for incoming calls                    | [`callcard`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/callcard) in Kotlin shows [`src/CallCard.tsx`](src/CallCard.tsx) in a window over the call                                  |
-| Texts                                          | [`src/i18n`](src/i18n): one typed file per language                                                                                                                                                        |
-| Contact picker, clipboard and SIM country      | A small Kotlin module, [`PhoneToolsModule.kt`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/PhoneToolsModule.kt)                                                                      |
+| Part                                                          | Where                                                                                                                                                                                                      |
+| :------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Number parsing and validation                                 | [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js)                                                                                                                                   |
+| Areas, area codes, carriers and time zones                    | Google's [libphonenumber](https://github.com/google/libphonenumber) data, packed by [`scripts/build-data.mjs`](scripts/build-data.mjs)                                                                     |
+| US and Canadian numbers held by VoIP companies                | Public [NANPA](https://nanpa.com/reports/thousands-block-reports/region) and [CNAC](https://www.cnac.ca/co_codes/co_code_status.htm) records, packed by [`scripts/build-voip.mjs`](scripts/build-voip.mjs) |
+| European numbers held by rental companies                     | The public registers of six regulators, packed by [`scripts/build-renters.mjs`](scripts/build-renters.mjs). The companies are in [`numberRenters.json`](src/lib/numberRenters.json)                        |
+| The world map                                                 | Public domain [Natural Earth](https://www.naturalearthdata.com) shapes, drawn by [`scripts/build-map.mjs`](scripts/build-map.mjs)                                                                          |
+| Lookup                                                        | [`src/lib`](src/lib): a binary search over packed text. Only the country you look up is loaded                                                                                                             |
+| Numbers inside a text                                         | [`src/lib/findNumber.ts`](src/lib/findNumber.ts)                                                                                                                                                           |
+| Chat apps and their links                                     | [`src/lib/chatApps.ts`](src/lib/chatApps.ts)                                                                                                                                                               |
+| Warnings                                                      | [`src/lib/warnings.ts`](src/lib/warnings.ts), with the sales prefixes in [`salesPrefixes.ts`](src/lib/salesPrefixes.ts)                                                                                    |
+| The card for incoming calls                                   | [`callcard`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/callcard) in Kotlin shows [`src/CallCard.tsx`](src/CallCard.tsx) in a window over the call                                  |
+| Silencing and missed calls                                    | [`src/lib/screenCall.ts`](src/lib/screenCall.ts) decides, and `callcard` tells Android                                                                                                                     |
+| Texts                                                         | [`src/i18n`](src/i18n): one typed file per language                                                                                                                                                        |
+| Contact picker, clipboard, SIM country and opening other apps | A small Kotlin module, [`PhoneToolsModule.kt`](android/app/src/main/java/com/theofilos/chamalis/findphonecountry/PhoneToolsModule.kt)                                                                      |
 
 ## Run it
 
