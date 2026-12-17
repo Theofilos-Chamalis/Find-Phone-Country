@@ -16,7 +16,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {strings} from '../i18n';
 import {timing} from '../lib/motion';
-import {fonts, radii, useTheme} from '../theme';
+import {edges, radii, texts, useTheme} from '../theme';
 import {RoundButton} from './RoundButton';
 
 type Props = {
@@ -175,14 +175,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    paddingStart: 20,
-    paddingEnd: 16,
+    paddingStart: edges.text,
+    paddingEnd: edges.box,
     paddingBottom: 12,
   },
   title: {
     flex: 1,
-    ...fonts.bold,
-    fontSize: 24,
-    lineHeight: 32,
+    ...texts.title,
   },
 });

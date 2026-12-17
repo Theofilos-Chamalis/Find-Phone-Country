@@ -11,7 +11,7 @@ import {
   type AreaCode,
 } from '../lib/areaCodes';
 import {flagOf, getCountry, type Country} from '../lib/countries';
-import {fonts, latinFonts, radii, useTheme} from '../theme';
+import {edges, latinFonts, radii, texts, useTheme} from '../theme';
 import {KeyboardBacking} from './KeyboardBacking';
 import {Listing} from './Listing';
 import {SearchField} from './SearchField';
@@ -123,7 +123,7 @@ export const AreaCodesSheet = ({country: id, visible, onClose}: Props) => {
 
 const styles = StyleSheet.create({
   facts: {
-    paddingHorizontal: 20,
+    paddingHorizontal: edges.text,
   },
   country: {
     flexDirection: 'row',
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
     gap: 12,
     marginHorizontal: -4,
     marginBottom: 8,
-    paddingHorizontal: 18,
+    paddingHorizontal: 16,
     paddingVertical: 12,
     borderRadius: radii.control,
   },
@@ -143,19 +143,15 @@ const styles = StyleSheet.create({
   },
   label: {
     flexShrink: 1,
-    ...fonts.medium,
-    fontSize: 17,
-    lineHeight: 24,
+    ...texts.item,
   },
   title: {
-    ...fonts.bold,
-    fontSize: 18,
-    lineHeight: 24,
+    ...texts.heading,
     marginTop: 8,
     marginBottom: 10,
   },
   list: {
-    paddingHorizontal: 20,
+    paddingHorizontal: edges.text,
   },
   row: {
     minHeight: 48,
@@ -169,24 +165,16 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   place: {
-    ...fonts.medium,
-    fontSize: 17,
-    lineHeight: 24,
+    ...texts.item,
   },
   others: {
-    ...fonts.medium,
-    fontSize: 15,
-    lineHeight: 20,
+    ...texts.note,
   },
   code: {
-    ...latinFonts.bold,
-    fontSize: 18,
-    lineHeight: 24,
-    fontVariant: ['tabular-nums'],
+    ...texts.number,
   },
   empty: {
     paddingVertical: 16,
-    ...fonts.medium,
-    fontSize: 18,
+    ...texts.item,
   },
 });

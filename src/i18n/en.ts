@@ -1,4 +1,7 @@
 const en = {
+  settings: 'Settings',
+  calls: 'Calls',
+  app: 'App',
   aboutApp: 'About this app',
   toDark: 'Dark mode',
   toLight: 'Light mode',
@@ -127,13 +130,14 @@ const en = {
   oneCallerAppBody: 'Your phone’s spam filter may turn off.',
   callCardReady: 'Ready for calls',
   callCardReadyBody: 'Drag to move. Swipe to close.',
+  callCardOptions: 'Contacts, missed calls and silencing are in Settings.',
   contactCalls: 'Include saved contacts',
   contactCallsOff:
     'Needs access to contacts, only to see if a caller is saved.',
   contactCallsBlocked: 'Tap, then allow Contacts under Permissions.',
   contactCallsOn: 'To turn off, tap and remove access to contacts.',
   missedCalls: 'Missed call notifications',
-  missedCallsBody: 'Shows where a missed call came from.',
+  missedCallsBody: 'Shows where it came from.',
   missedCallsBlocked: 'Tap, then allow notifications.',
   silenceCalls: 'Silence calls',
   silenceCallsBody: 'Choose which calls don’t ring.',
@@ -146,7 +150,7 @@ const en = {
     'These calls don’t ring. You still see them, and they stay in your call log.',
   silenceNote: 'Saved contacts and hidden numbers always ring.',
   showExample: 'Try it',
-  turnOff: 'Turn off in settings',
+  turnOff: 'Turn off in Android settings',
   callCardBlocked: 'One permission missing',
   callCardBlockedBody:
     'To see where calls come from, let Find Phone Country “Display over other apps”.',

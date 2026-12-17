@@ -13,7 +13,7 @@ import {displayName} from '../../app.json';
 import {strings} from '../i18n';
 import type {Country} from '../lib/countries';
 import PhoneTools from '../native/NativePhoneTools';
-import {latinFonts, fonts, radii, useTheme} from '../theme';
+import {edges, latinFonts, radii, texts, useTheme} from '../theme';
 import {Appear} from './Appear';
 import {Flag} from './Flag';
 import {Icon, type IconName} from './Icon';
@@ -31,7 +31,7 @@ type Props = {
   onPaste: () => void;
   onPickContact: () => void;
   onPickCountry: () => void;
-  onAbout: () => void;
+  onSettings: () => void;
 };
 
 type PanelButtonProps = {
@@ -42,7 +42,7 @@ type PanelButtonProps = {
 
 const MAX_FONT_SCALE = 1.2;
 const SPACE_AROUND_NUMBER = 176;
-const DIGIT_WIDTH = 0.5;
+const DIGIT_WIDTH = 0.55;
 
 const useNumberSize = (text: string) => {
   const {width, fontScale} = useWindowDimensions();
@@ -93,7 +93,7 @@ export const NumberPanel = ({
   onPaste,
   onPickContact,
   onPickCountry,
-  onAbout,
+  onSettings,
 }: Props) => {
   const theme = useTheme();
   const fontSize = useNumberSize(text || strings.phoneNumber);
@@ -113,9 +113,9 @@ export const NumberPanel = ({
         </Text>
         <ThemeButton />
         <RoundButton
-          icon="info"
-          label={strings.aboutApp}
-          onPress={onAbout}
+          icon="settings"
+          label={strings.settings}
+          onPress={onSettings}
           color={theme.onHeader}
           pressedColor={theme.headerPressed}
           style={styles.atEdge}
@@ -188,17 +188,18 @@ export const NumberPanel = ({
 
 const styles = StyleSheet.create({
   panel: {
-    paddingHorizontal: 16,
+    paddingHorizontal: edges.box,
     paddingBottom: 10,
   },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    paddingStart: edges.text - edges.box,
   },
   title: {
     flex: 1,
+    ...texts.heading,
     ...latinFonts.bold,
-    fontSize: 21,
   },
   field: {
     direction: 'ltr',
@@ -231,7 +232,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 4,
   },
   atEdge: {
-    marginEnd: -12,
+    marginEnd: -9,
   },
   buttons: {
     flexDirection: 'row',
@@ -248,7 +249,6 @@ const styles = StyleSheet.create({
     borderRadius: radii.control,
   },
   buttonLabel: {
-    ...fonts.bold,
-    fontSize: 17,
+    ...texts.label,
   },
 });

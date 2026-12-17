@@ -5,7 +5,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {leftToRight, strings} from '../i18n';
 import {englishName, listCountries} from '../lib/countries';
 import {fold} from '../lib/fold';
-import {latinFonts, fonts, radii, useTheme} from '../theme';
+import {edges, radii, texts, useTheme} from '../theme';
 import {Flag} from './Flag';
 import {Icon} from './Icon';
 import {KeyboardBacking} from './KeyboardBacking';
@@ -80,7 +80,7 @@ const CountryList = ({
             ]}
           >
             <Touchable
-              pressedScale={0.98}
+              pressedScale={1}
               accessibilityState={{selected: item.id === selected}}
               onPress={() => onSelect(item.id)}
               style={styles.country}
@@ -129,7 +129,7 @@ export const CountrySheet = ({
 
 const styles = StyleSheet.create({
   list: {
-    paddingHorizontal: 8,
+    paddingHorizontal: edges.box,
   },
   row: {
     flexDirection: 'row',
@@ -142,25 +142,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    paddingHorizontal: 12,
+    paddingHorizontal: 16,
     borderRadius: radii.control,
   },
   name: {
     flex: 1,
-    ...fonts.medium,
-    fontSize: 18,
+    ...texts.item,
   },
   code: {
-    ...latinFonts.bold,
-    fontSize: 18,
-    fontVariant: ['tabular-nums'],
+    ...texts.number,
   },
   codes: {
     width: 52,
   },
   empty: {
     padding: 16,
-    ...fonts.medium,
-    fontSize: 18,
+    ...texts.item,
   },
 });

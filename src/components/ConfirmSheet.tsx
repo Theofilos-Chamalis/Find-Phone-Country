@@ -2,7 +2,7 @@ import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
 import {strings} from '../i18n';
-import {fonts, useTheme} from '../theme';
+import {edges, texts, useTheme} from '../theme';
 import {Button} from './Button';
 import {Sheet} from './Sheet';
 
@@ -52,18 +52,16 @@ export const ConfirmSheet = ({
 
 const styles = StyleSheet.create({
   content: {
-    paddingHorizontal: 20,
+    paddingHorizontal: edges.box,
     paddingTop: 4,
   },
   title: {
-    ...fonts.bold,
-    fontSize: 23,
-    lineHeight: 30,
+    ...texts.title,
+    paddingHorizontal: 4,
   },
   body: {
-    ...fonts.medium,
-    fontSize: 17,
-    lineHeight: 24,
+    ...texts.body,
+    paddingHorizontal: 4,
     marginTop: 4,
   },
   buttons: {

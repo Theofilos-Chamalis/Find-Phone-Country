@@ -1,6 +1,9 @@
 import type {Strings} from './en';
 
 const es: Strings = {
+  settings: 'Ajustes',
+  calls: 'Llamadas',
+  app: 'Aplicación',
   aboutApp: 'Acerca de esta app',
   toDark: 'Modo oscuro',
   toLight: 'Modo claro',
@@ -131,6 +134,8 @@ const es: Strings = {
   oneCallerAppBody: 'El filtro de spam del teléfono puede desactivarse.',
   callCardReady: 'Listo para las llamadas',
   callCardReadyBody: 'Arrastra para mover. Desliza para cerrar.',
+  callCardOptions:
+    'Los contactos, las llamadas perdidas y el silencio están en Ajustes.',
   contactCalls: 'Incluir contactos guardados',
   contactCallsOff:
     'Necesita acceso a los contactos, solo para ver si quien llama está guardado.',
@@ -150,7 +155,7 @@ const es: Strings = {
     'Estas llamadas no suenan. Las sigues viendo y quedan en el registro.',
   silenceNote: 'Los contactos guardados y los números ocultos siempre suenan.',
   showExample: 'Probar',
-  turnOff: 'Desactivar en ajustes',
+  turnOff: 'Desactivar en los ajustes de Android',
   callCardBlocked: 'Falta un permiso',
   callCardBlockedBody:
     'Para ver de dónde te llaman, permite a Find Phone Country “Mostrar sobre otras aplicaciones”.',

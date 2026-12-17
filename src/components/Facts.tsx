@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
-import {fonts, useTheme} from '../theme';
+import {texts, useTheme} from '../theme';
 
 export type Fact = {
   title?: string;
@@ -33,13 +33,9 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   title: {
-    ...fonts.bold,
-    fontSize: 17,
-    lineHeight: 24,
+    ...texts.label,
   },
   body: {
-    ...fonts.medium,
-    fontSize: 16,
-    lineHeight: 23,
+    ...texts.body,
   },
 });

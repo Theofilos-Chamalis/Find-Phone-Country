@@ -1,6 +1,9 @@
 import type {Strings} from './en';
 
 const hi: Strings = {
+  settings: 'सेटिंग',
+  calls: 'कॉल',
+  app: 'ऐप',
   aboutApp: 'इस ऐप के बारे में',
   toDark: 'डार्क मोड',
   toLight: 'लाइट मोड',
@@ -129,6 +132,7 @@ const hi: Strings = {
   oneCallerAppBody: 'फ़ोन का स्पैम फ़िल्टर बंद हो सकता है।',
   callCardReady: 'कॉल के लिए तैयार',
   callCardReadyBody: 'जगह बदलने के लिए खींचें। हटाने के लिए स्वाइप करें।',
+  callCardOptions: 'संपर्क, मिस्ड कॉल और घंटी बंद रखने के विकल्प सेटिंग में हैं।',
   contactCalls: 'सेव किए संपर्क भी दिखाएँ',
   contactCallsOff:
     'संपर्कों की अनुमति चाहिए, सिर्फ़ यह देखने के लिए कि कॉलर सेव है या नहीं।',
@@ -148,7 +152,7 @@ const hi: Strings = {
     'इन कॉल पर घंटी नहीं बजती। कॉल फिर भी दिखती है और कॉल लॉग में रहती है।',
   silenceNote: 'सेव किए संपर्कों और छिपे नंबरों पर घंटी हमेशा बजती है।',
   showExample: 'आज़माएँ',
-  turnOff: 'सेटिंग में बंद करें',
+  turnOff: 'Android सेटिंग में बंद करें',
   callCardBlocked: 'एक अनुमति बाकी है',
   callCardBlockedBody:
     'कॉल कहाँ से आ रही है, यह देखने के लिए Find Phone Country को “दूसरे ऐप्लिकेशन के ऊपर दिखाएं” की अनुमति दें।',

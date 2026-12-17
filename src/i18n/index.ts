@@ -31,7 +31,7 @@ export const comma = isRightToLeft ? '، ' : ', ';
 
 const joinWith =
   (separator: string) =>
-  (...parts: (string | undefined)[]): string => {
+  (...parts: (string | false | undefined)[]): string => {
     const known = parts.filter((part): part is string => !!part);
     return known.length && isRightToLeft
       ? `\u200F${known.map(part => `\u2068${part}\u2069`).join(separator)}`

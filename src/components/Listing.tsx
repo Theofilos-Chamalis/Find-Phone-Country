@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
-import {fonts, useTheme} from '../theme';
+import {texts, useTheme} from '../theme';
 
 type Props = {
   label: string;
@@ -37,23 +37,17 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
   },
   label: {
-    ...fonts.medium,
-    fontSize: 17,
-    lineHeight: 24,
+    ...texts.item,
   },
   values: {
     flex: 1,
   },
   value: {
-    ...fonts.bold,
-    fontSize: 18,
-    lineHeight: 24,
+    ...texts.label,
     textAlign: 'right',
   },
   note: {
-    ...fonts.medium,
-    fontSize: 15,
-    lineHeight: 20,
+    ...texts.note,
     textAlign: 'right',
   },
 });

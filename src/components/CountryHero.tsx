@@ -10,7 +10,7 @@ import {
 import {useTimeThere} from '../hooks/useTimeThere';
 import {leftToRight, strings} from '../i18n';
 import type {Lookup} from '../lib/lookup';
-import {fonts, radii, useTheme} from '../theme';
+import {edges, fonts, radii, texts, useTheme} from '../theme';
 import {Appear} from './Appear';
 import {Backdrop} from './Backdrop';
 import {Flag} from './Flag';
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     transform: [{scaleX: -1}],
   },
   place: {
-    paddingHorizontal: 20,
+    paddingHorizontal: edges.text,
     paddingTop: 48,
     paddingBottom: 44,
   },
@@ -152,9 +152,7 @@ const styles = StyleSheet.create({
     lineHeight: 40,
   },
   time: {
-    ...fonts.medium,
-    fontSize: 17,
-    lineHeight: 23,
+    ...texts.item,
     marginTop: 2,
   },
 });

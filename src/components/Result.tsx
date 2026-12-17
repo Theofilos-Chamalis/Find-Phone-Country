@@ -6,7 +6,7 @@ import {LINE_TYPE_NAMES, lineTypeNote} from '../lib/lineTypeTexts';
 import type {LinkAction} from '../lib/links';
 import type {Lookup, LookupStatus} from '../lib/lookup';
 import {warningFor} from '../lib/warnings';
-import {fonts, useTheme} from '../theme';
+import {texts, useTheme} from '../theme';
 import {Appear} from './Appear';
 import {Card} from './Card';
 import {Listing} from './Listing';
@@ -106,7 +106,7 @@ export const Result = ({
 
 const styles = StyleSheet.create({
   card: {
-    paddingHorizontal: 18,
+    paddingHorizontal: 16,
     paddingTop: 16,
     paddingBottom: 6,
   },
@@ -114,9 +114,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
   },
   status: {
-    ...fonts.medium,
-    fontSize: 18,
-    lineHeight: 25,
+    ...texts.item,
     paddingBottom: 10,
   },
 });

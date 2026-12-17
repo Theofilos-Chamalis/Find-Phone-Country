@@ -1,6 +1,9 @@
 import type {Strings} from './en';
 
 const ar: Strings = {
+  settings: 'الإعدادات',
+  calls: 'المكالمات',
+  app: 'التطبيق',
   aboutApp: 'حول هذا التطبيق',
   toDark: 'الوضع الداكن',
   toLight: 'الوضع الفاتح',
@@ -130,6 +133,8 @@ const ar: Strings = {
   oneCallerAppBody: 'قد تتوقف تصفية المكالمات المزعجة في هاتفك.',
   callCardReady: 'جاهز للمكالمات',
   callCardReadyBody: 'اسحب للتحريك. مرّر للإغلاق.',
+  callCardOptions:
+    'خيارات جهات الاتصال والمكالمات الفائتة والكتم موجودة في الإعدادات.',
   contactCalls: 'تضمين جهات الاتصال المحفوظة',
   contactCallsOff:
     'يحتاج إلى الوصول إلى جهات الاتصال، فقط ليعرف إن كان المتصل محفوظاً.',
@@ -148,7 +153,7 @@ const ar: Strings = {
   silenceBody: 'لا ترن هذه المكالمات. تظل تراها، وتبقى في سجل المكالمات.',
   silenceNote: 'جهات الاتصال المحفوظة والأرقام المخفية ترن دائماً.',
   showExample: 'تجربة',
-  turnOff: 'إيقاف من الإعدادات',
+  turnOff: 'إيقاف من إعدادات Android',
   callCardBlocked: 'إذن واحد ناقص',
   callCardBlockedBody:
     'لمعرفة من أين تأتي المكالمات، اسمح لتطبيق Find Phone Country بـ«الظهور فوق التطبيقات الأخرى».',

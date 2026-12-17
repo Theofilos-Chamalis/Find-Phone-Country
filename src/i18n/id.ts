@@ -1,6 +1,9 @@
 import type {Strings} from './en';
 
 const id: Strings = {
+  settings: 'Setelan',
+  calls: 'Panggilan',
+  app: 'Aplikasi',
   aboutApp: 'Tentang aplikasi ini',
   toDark: 'Mode gelap',
   toLight: 'Mode terang',
@@ -131,6 +134,8 @@ const id: Strings = {
   oneCallerAppBody: 'Filter spam ponsel mungkin nonaktif.',
   callCardReady: 'Siap untuk panggilan',
   callCardReadyBody: 'Seret untuk memindahkan. Geser untuk menutup.',
+  callCardOptions:
+    'Opsi kontak, panggilan tak terjawab, dan senyap ada di Setelan.',
   contactCalls: 'Sertakan kontak tersimpan',
   contactCallsOff:
     'Perlu akses ke kontak, hanya untuk melihat apakah penelepon tersimpan.',
@@ -150,7 +155,7 @@ const id: Strings = {
     'Panggilan ini tidak berdering. Anda tetap melihatnya, dan tetap ada di log panggilan.',
   silenceNote: 'Kontak tersimpan dan nomor tersembunyi selalu berdering.',
   showExample: 'Coba',
-  turnOff: 'Nonaktifkan di setelan',
+  turnOff: 'Nonaktifkan di setelan Android',
   callCardBlocked: 'Satu izin belum diberikan',
   callCardBlockedBody:
     'Untuk melihat asal panggilan, izinkan Find Phone Country “Tampilkan menindih aplikasi lain”.',

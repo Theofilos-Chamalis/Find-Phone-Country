@@ -1,6 +1,9 @@
 import type {Strings} from './en';
 
 const fr: Strings = {
+  settings: 'Paramètres',
+  calls: 'Appels',
+  app: 'Application',
   aboutApp: 'À propos de cette appli',
   toDark: 'Mode sombre',
   toLight: 'Mode clair',
@@ -132,6 +135,8 @@ const fr: Strings = {
   oneCallerAppBody: 'Le filtre anti-spam du téléphone peut se désactiver.',
   callCardReady: 'Prêt pour les appels',
   callCardReadyBody: 'Glissez pour déplacer. Balayez pour fermer.',
+  callCardOptions:
+    'Contacts, appels manqués et appels silencieux se règlent dans Paramètres.',
   contactCalls: 'Inclure les contacts enregistrés',
   contactCallsOff:
     'Nécessite l’accès aux contacts, uniquement pour voir si l’appelant est enregistré.',
@@ -152,7 +157,7 @@ const fr: Strings = {
   silenceNote:
     'Les contacts enregistrés et les numéros masqués sonnent toujours.',
   showExample: 'Essayer',
-  turnOff: 'Désactiver dans les paramètres',
+  turnOff: 'Désactiver dans les paramètres Android',
   callCardBlocked: 'Il manque une autorisation',
   callCardBlockedBody:
     'Pour voir d’où viennent les appels, accordez à Find Phone Country « Superposition sur d’autres applis ».',

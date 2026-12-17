@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, TextInput, View} from 'react-native';
 
-import {fonts, radii, useTheme} from '../theme';
+import {edges, fonts, radii, texts, useTheme} from '../theme';
 import {Icon} from './Icon';
 
 type Props = {
@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    marginHorizontal: 16,
+    marginHorizontal: edges.box,
     marginBottom: 8,
     paddingHorizontal: 16,
     borderRadius: radii.control,
@@ -46,6 +46,6 @@ const styles = StyleSheet.create({
     minHeight: 52,
     paddingHorizontal: 0,
     ...fonts.medium,
-    fontSize: 18,
+    fontSize: texts.item.fontSize,
   },
 });

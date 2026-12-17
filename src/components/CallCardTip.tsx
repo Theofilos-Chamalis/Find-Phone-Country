@@ -3,7 +3,7 @@ import {Pressable, StyleSheet, Text, View} from 'react-native';
 
 import {usePress} from '../hooks/usePress';
 import {strings} from '../i18n';
-import {fonts, useTheme} from '../theme';
+import {texts, useTheme} from '../theme';
 import {Card} from './Card';
 import {CallSketch} from './CallSketch';
 import {RoundButton} from './RoundButton';
@@ -63,27 +63,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 18,
     paddingVertical: 16,
-    paddingStart: 18,
+    paddingStart: 16,
     paddingEnd: 48,
   },
   texts: {
     flex: 1,
   },
   title: {
-    ...fonts.bold,
-    fontSize: 18,
-    lineHeight: 24,
+    ...texts.label,
   },
   body: {
-    ...fonts.medium,
-    fontSize: 16,
-    lineHeight: 22,
+    ...texts.body,
     marginTop: 2,
   },
   action: {
-    ...fonts.bold,
-    fontSize: 17,
-    lineHeight: 23,
+    ...texts.label,
     marginTop: 8,
   },
   hide: {

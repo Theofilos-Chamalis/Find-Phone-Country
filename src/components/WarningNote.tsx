@@ -3,7 +3,7 @@ import {StyleSheet, Text, View} from 'react-native';
 
 import type {Warning} from '../lib/warnings';
 import {WARNING_TEXTS} from '../lib/warningTexts';
-import {fonts, radii, useTheme} from '../theme';
+import {radii, texts, useTheme} from '../theme';
 import {Icon} from './Icon';
 
 export const WarningNote = ({warning}: {warning: Warning}) => {
@@ -34,13 +34,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   title: {
-    ...fonts.bold,
-    fontSize: 17,
-    lineHeight: 23,
+    ...texts.label,
   },
   body: {
-    ...fonts.medium,
-    fontSize: 16,
-    lineHeight: 22,
+    ...texts.body,
   },
 });

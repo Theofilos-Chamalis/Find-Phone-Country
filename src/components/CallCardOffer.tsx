@@ -2,7 +2,7 @@ import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
 import {strings} from '../i18n';
-import {fonts, radii, useTheme} from '../theme';
+import {radii, texts, useTheme} from '../theme';
 import {FeatureTiles, type Feature} from './FeatureTiles';
 import {Icon} from './Icon';
 
@@ -79,13 +79,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   title: {
-    ...fonts.bold,
-    fontSize: 16,
-    lineHeight: 22,
+    ...texts.label,
   },
   body: {
-    ...fonts.medium,
-    fontSize: 15,
-    lineHeight: 20,
+    ...texts.note,
   },
 });

@@ -7,7 +7,7 @@ import type {HistoryEntry} from '../lib/history';
 import {whenSeen} from '../lib/localTime';
 import {lookup} from '../lib/lookup';
 import {WARNING_TEXTS} from '../lib/warningTexts';
-import {latinFonts, fonts, radii, useTheme} from '../theme';
+import {edges, radii, texts, useTheme} from '../theme';
 import {Flag} from './Flag';
 import {RoundButton} from './RoundButton';
 
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginHorizontal: 12,
+    marginHorizontal: edges.box,
     marginBottom: 2,
     borderRadius: 4,
     overflow: 'hidden',
@@ -143,14 +143,9 @@ const styles = StyleSheet.create({
   },
   number: {
     flex: 1,
-    ...latinFonts.bold,
-    fontSize: 19,
-    lineHeight: 25,
-    fontVariant: ['tabular-nums'],
+    ...texts.number,
   },
   place: {
-    ...fonts.medium,
-    fontSize: 15,
-    lineHeight: 21,
+    ...texts.note,
   },
 });

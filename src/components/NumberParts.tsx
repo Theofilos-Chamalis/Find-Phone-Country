@@ -3,7 +3,7 @@ import {StyleSheet, Text, View} from 'react-native';
 
 import {strings} from '../i18n';
 import type {Segment} from '../lib/segments';
-import {latinFonts, fonts, useTheme} from '../theme';
+import {latinFonts, texts, useTheme} from '../theme';
 import {Appear} from './Appear';
 
 const LABELS: Record<Segment['kind'], string> = {
@@ -61,7 +61,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     direction: 'ltr',
-    gap: 8,
+    alignSelf: 'flex-start',
+    gap: 14,
     marginBottom: 10,
   },
   digits: {
@@ -74,11 +75,10 @@ const styles = StyleSheet.create({
   underline: {
     height: 4,
     borderRadius: 2,
+    marginBottom: 4,
     transformOrigin: 'left',
   },
   label: {
-    ...fonts.medium,
-    fontSize: 15,
-    lineHeight: 22,
+    ...texts.note,
   },
 });

@@ -9,11 +9,9 @@ import {
 } from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
-import {AboutSheet} from './components/AboutSheet';
 import {AreaCodesSheet} from './components/AreaCodesSheet';
 import {Appear} from './components/Appear';
 import {CallCardTip} from './components/CallCardTip';
-import {CallSettings} from './components/CallSettings';
 import {ChatSheet} from './components/ChatSheet';
 import {ConfirmSheet} from './components/ConfirmSheet';
 import {CountryHero} from './components/CountryHero';
@@ -24,6 +22,7 @@ import {Notice} from './components/Notice';
 import {NumberPanel} from './components/NumberPanel';
 import {RecentHeader} from './components/RecentHeader';
 import {Result} from './components/Result';
+import {Settings} from './components/Settings';
 import {useAfter} from './hooks/useAfter';
 import {useAppLink} from './hooks/useAppLink';
 import {useCallCard} from './hooks/useCallCard';
@@ -31,6 +30,7 @@ import {useChatApps} from './hooks/useChatApps';
 import {useHistory} from './hooks/useHistory';
 import {useHomeCountry} from './hooks/useHomeCountry';
 import {useNumberActions} from './hooks/useNumberActions';
+import {useSheets} from './hooks/useSheets';
 import {strings} from './i18n';
 import type {ChatApp} from './lib/chatApps';
 import {getCountry} from './lib/countries';
@@ -44,7 +44,7 @@ import {askForRating} from './lib/rating';
 import {nextText} from './lib/typing';
 import CallCard from './native/NativeCallCard';
 import PhoneTools from './native/NativePhoneTools';
-import {useTheme} from './theme';
+import {edges, useTheme} from './theme';
 
 const REMEMBER_AFTER = 1500;
 const RATING_AFTER = 6000;
@@ -59,9 +59,7 @@ export const HomeScreen = () => {
   const callCard = useCallCard();
   const entries = useHistory();
   const [text, setText] = useState('');
-  const [sheet, setSheet] = useState<
-    'country' | 'codes' | 'chat' | 'about' | 'clear' | 'callCard'
-  >();
+  const sheets = useSheets();
   const [codes, setCodes] = useState<{country: string; visible: boolean}>();
   const [notice, setNotice] = useState<{text: string; at: number}>();
   const result = lookup(text, home);
@@ -82,8 +80,6 @@ export const HomeScreen = () => {
 
   const actions = useNumberActions(tell);
 
-  const closeSheet = () => setSheet(undefined);
-
   const showCodes = (country: string) => setCodes({country, visible: true});
 
   const hideCodes = () => setCodes(codes && {...codes, visible: false});
@@ -101,7 +97,7 @@ export const HomeScreen = () => {
 
   const follow = (link: AppLink) => {
     hideCodes();
-    setSheet(link.page === 'codes' ? 'codes' : undefined);
+    sheets.reset(...(link.page === 'codes' ? ['codes' as const] : []));
     if (link.page === 'lookup') {
       lookUp(link.text);
     } else if (link.page === 'paste') {
@@ -113,7 +109,7 @@ export const HomeScreen = () => {
   useAfter(REMEMBER_AFTER, validNumber, rememberLookup);
   useAfter(
     RATING_AFTER,
-    sheet || codes?.visible ? undefined : validNumber,
+    sheets.current || codes?.visible ? undefined : validNumber,
     () => askForRating(entries?.length ?? 0).catch(ignoreError),
   );
 
@@ -134,24 +130,26 @@ export const HomeScreen = () => {
   };
 
   const openCallCard = () => {
-    setSheet('callCard');
+    sheets.open('callCard');
     if (callCard.status === 'blocked') {
       CallCard.openOverlaySettings();
     }
   };
 
   const chatIn = (app: ChatApp, found: Lookup) => {
-    closeSheet();
+    sheets.back();
     actions.chatIn(app, found);
   };
 
   const chat = (found: Lookup) =>
-    chatApps.length === 1 ? chatIn(chatApps[0], found) : setSheet('chat');
+    chatApps.length === 1
+      ? actions.chatIn(chatApps[0], found)
+      : sheets.open('chat');
 
   const changeCountry = (id: string) => {
     chooseHome(id);
     setText(text.startsWith('+') ? '' : formatTyped(text, id));
-    closeSheet();
+    sheets.back();
   };
 
   return (
@@ -167,8 +165,8 @@ export const HomeScreen = () => {
         onClear={clear}
         onPaste={paste}
         onPickContact={pickContact}
-        onPickCountry={() => setSheet('country')}
-        onAbout={() => setSheet('about')}
+        onPickCountry={() => sheets.open('country')}
+        onSettings={() => sheets.open('settings')}
       />
       <FlatList
         ref={list}
@@ -216,7 +214,7 @@ export const HomeScreen = () => {
               )}
             </View>
             {!!entries?.length && (
-              <RecentHeader onClear={() => setSheet('clear')} />
+              <RecentHeader onClear={() => sheets.open('clear')} />
             )}
           </>
         }
@@ -224,16 +222,16 @@ export const HomeScreen = () => {
       <KeyboardBacking />
       <CountrySheet
         title={strings.yourCountry}
-        visible={sheet === 'country'}
+        visible={sheets.current === 'country'}
         selected={home}
-        onClose={closeSheet}
+        onClose={sheets.back}
         onSelect={changeCountry}
         onShowCodes={showCodes}
       />
       <CountrySheet
         title={strings.countryCodes}
-        visible={sheet === 'codes'}
-        onClose={closeSheet}
+        visible={sheets.current === 'codes'}
+        onClose={sheets.back}
         onSelect={showCodes}
         onShowCodes={showCodes}
       />
@@ -243,30 +241,25 @@ export const HomeScreen = () => {
         onClose={hideCodes}
       />
       <ChatSheet
-        visible={sheet === 'chat'}
+        visible={sheets.current === 'chat'}
         apps={chatApps}
         onChoose={app => result && chatIn(app, result)}
-        onClose={closeSheet}
+        onClose={sheets.back}
       />
-      <AboutSheet
-        visible={sheet === 'about'}
+      <Settings
+        sheet={sheets.current}
         callCardStatus={callCard.status}
-        onCallCard={() => setSheet('callCard')}
-        onClose={closeSheet}
-      />
-      <CallSettings
-        visible={sheet === 'callCard'}
-        status={callCard.status}
-        onTurnOn={callCard.turnOn}
-        onClose={closeSheet}
+        onTurnOnCallCard={callCard.turnOn}
+        onOpen={sheets.open}
+        onBack={sheets.back}
       />
       <ConfirmSheet
-        visible={sheet === 'clear'}
+        visible={sheets.current === 'clear'}
         title={strings.clearTitle}
         body={strings.clearBody}
         action={strings.clear}
         onConfirm={forgetAll}
-        onClose={closeSheet}
+        onClose={sheets.back}
       />
       {notice && (
         <Notice
@@ -286,7 +279,7 @@ const styles = StyleSheet.create({
   },
   cards: {
     gap: 12,
-    paddingHorizontal: 12,
+    paddingHorizontal: edges.box,
   },
   overHero: {
     marginTop: -OVERLAP,

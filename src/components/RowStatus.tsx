@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
-import {fonts, useTheme} from '../theme';
+import {texts, useTheme} from '../theme';
 import {Icon} from './Icon';
 
 type Props = {
@@ -39,8 +39,6 @@ const styles = StyleSheet.create({
     borderRadius: 14,
   },
   label: {
-    ...fonts.bold,
-    fontSize: 15,
-    lineHeight: 21,
+    ...texts.caption,
   },
 });

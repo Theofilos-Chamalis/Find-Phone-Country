@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
-import {fonts, radii, useTheme} from '../theme';
+import {radii, texts, useTheme} from '../theme';
 import {Icon, type IconName} from './Icon';
 
 export type Feature = {
@@ -56,14 +56,10 @@ const styles = StyleSheet.create({
     borderRadius: radii.control,
   },
   title: {
-    ...fonts.bold,
-    fontSize: 17,
-    lineHeight: 23,
+    ...texts.label,
     marginTop: 6,
   },
   body: {
-    ...fonts.medium,
-    fontSize: 15,
-    lineHeight: 20,
+    ...texts.note,
   },
 });

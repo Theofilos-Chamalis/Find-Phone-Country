@@ -2,7 +2,7 @@ import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
 import {strings} from '../i18n';
-import {fonts, useTheme} from '../theme';
+import {fonts, texts, useTheme} from '../theme';
 import {Appear} from './Appear';
 import {Icon} from './Icon';
 
@@ -62,9 +62,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   body: {
-    ...fonts.medium,
-    fontSize: 18,
-    lineHeight: 25,
+    ...texts.item,
     textAlign: 'center',
   },
   badge: {
@@ -78,8 +76,6 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   badgeLabel: {
-    ...fonts.bold,
-    fontSize: 15,
-    lineHeight: 21,
+    ...texts.caption,
   },
 });

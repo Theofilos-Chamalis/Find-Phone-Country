@@ -9,7 +9,14 @@ import type {Lookup} from '../lib/lookup';
 import {LINE_TYPE_NAMES} from '../lib/lineTypeTexts';
 import type {Warning} from '../lib/warnings';
 import {WARNING_TEXTS} from '../lib/warningTexts';
-import {callBackgrounds, callColors, fonts, latinFonts, radii} from '../theme';
+import {
+  callBackgrounds,
+  callColors,
+  fonts,
+  latinFonts,
+  radii,
+  texts,
+} from '../theme';
 import {Appear} from './Appear';
 import {Flag} from './Flag';
 import {Icon} from './Icon';
@@ -28,6 +35,7 @@ const MAX_FONT_SCALE = 1.3;
 const DEFAULT_MARGINS = 24;
 const PADDING = 16;
 const FLAG_SIZE = 40;
+const FLAG_WIDTH = 48;
 const FLAG_GAP = 14;
 const MAP_HEIGHT = 150;
 const PIN_FROM_END = 54;
@@ -76,7 +84,7 @@ export const CallerCard = ({
   const time = localTime(timeZones, useMinute());
   const screen = useWindowDimensions();
   const width = screen.width - margins;
-  const textWidth = width - 2 * PADDING - FLAG_SIZE - FLAG_GAP - PIN_SPACE;
+  const textWidth = width - 2 * PADDING - FLAG_WIDTH - FLAG_GAP - PIN_SPACE;
   const fontScale = Math.min(screen.fontScale, MAX_FONT_SCALE);
   const name = country?.name ?? leftToRight(`+${callingCode}`);
   const lines = [describe(result), joinDetails(time?.text, carrier)].filter(
@@ -119,7 +127,7 @@ export const CallerCard = ({
         )}
       </View>
       <View style={styles.place}>
-        <Appear kind="pop" delay={90}>
+        <Appear kind="pop" delay={90} style={styles.leading}>
           <Flag country={country?.id} size={FLAG_SIZE} />
         </Appear>
         <View style={styles.texts}>
@@ -137,7 +145,7 @@ export const CallerCard = ({
       </View>
       {warning && (
         <View style={styles.warning}>
-          <Appear kind="pop" delay={270}>
+          <Appear kind="pop" delay={270} style={styles.leading}>
             <Icon name="triangle_alert" color={callColors.ink} />
           </Appear>
           <View style={styles.texts}>
@@ -190,6 +198,10 @@ const styles = StyleSheet.create({
     marginTop: 2,
     paddingEnd: PIN_SPACE,
   },
+  leading: {
+    width: FLAG_WIDTH,
+    alignItems: 'center',
+  },
   texts: {
     flex: 1,
   },
@@ -198,29 +210,23 @@ const styles = StyleSheet.create({
     color: callColors.ink,
   },
   line: {
-    ...fonts.medium,
-    fontSize: 17,
-    lineHeight: 23,
+    ...texts.item,
     color: callColors.ink,
   },
   warning: {
     flexDirection: 'row',
-    gap: 12,
+    gap: FLAG_GAP,
     marginTop: 14,
     paddingTop: 12,
     borderTopWidth: 1,
     borderColor: callColors.rule,
   },
   warningTitle: {
-    ...fonts.bold,
-    fontSize: 18,
-    lineHeight: 24,
+    ...texts.label,
     color: callColors.ink,
   },
   warningBody: {
-    ...fonts.medium,
-    fontSize: 16,
-    lineHeight: 22,
+    ...texts.body,
     color: callColors.ink,
   },
 });

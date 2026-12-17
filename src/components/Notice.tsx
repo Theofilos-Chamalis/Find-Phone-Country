@@ -2,7 +2,7 @@ import React, {useEffect, useEffectEvent} from 'react';
 import {Animated, StyleSheet, Text, useAnimatedValue} from 'react-native';
 
 import {timing} from '../lib/motion';
-import {fonts, radii, useTheme} from '../theme';
+import {radii, texts, useTheme} from '../theme';
 import {Icon} from './Icon';
 
 type Props = {
@@ -76,8 +76,6 @@ const styles = StyleSheet.create({
   },
   text: {
     flexShrink: 1,
-    ...fonts.medium,
-    fontSize: 16,
-    lineHeight: 22,
+    ...texts.body,
   },
 });

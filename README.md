@@ -55,20 +55,20 @@ These rules can't catch a scammer who uses an ordinary number, and a number with
 
 The app has no list of reported numbers on purpose. In the US complaint records from July to September 2026, 93% of the numbers were reported only once, and fewer than 2% of those from early July were still being reported in late August. Such a list would mostly blame people whose number was faked.
 
-Two more settings appear once the card is on. Both start off:
+The gear button opens **Settings**. Once the card is on, it has two more choices besides saved contacts:
 
 - **Silence calls** stops the ringing for likely fake numbers, likely sales calls or countries you choose. The card still appears and the call stays in the call log. The app never blocks or answers a call.
 - **Missed call notifications** show where a missed call came from, on Android 11 or newer. Tap one to open the number in the app.
 
 The card is off until you turn it on. Android allows one caller ID app at a time, so it replaces apps like Truecaller and may turn off the phone's own spam filter.
 
-If you installed the APK from GitHub, Android may call “Display over other apps” a restricted setting. Open the app's info page in Android's settings, tap **⋮** and choose **Allow restricted settings**, then try again. The Google Play version doesn't need this.
+If you installed the APK from GitHub, Android 13 to 15 may call “Display over other apps” a restricted setting. Open the app's info page in Android's settings, tap **⋮** and choose **Allow restricted settings**, then try again. The Google Play version doesn't need this.
 
 ## Look and languages
 
 The map at the top travels to the country behind the number and drops a pin on it. Movement follows the phone's setting for removing animations.
 
-The app starts in light mode, and the moon button switches to dark.
+The app starts in light mode, and the moon button switches to dark. Text sizes, colours and the edges everything lines up with come from [`src/theme.ts`](src/theme.ts).
 
 The app speaks English, Arabic, French, German, Hindi, Indonesian, Portuguese, Russian, Spanish and Turkish. It follows the language of the phone, and on Android 13 or newer you can pick another one in the app’s system settings.
 

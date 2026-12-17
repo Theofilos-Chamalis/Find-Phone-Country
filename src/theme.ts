@@ -142,3 +142,24 @@ const systemFonts: Fonts = {
 export const fonts = ['ar', 'hi', 'ru'].includes(language)
   ? systemFonts
   : latinFonts;
+
+export const texts = {
+  title: {...fonts.bold, fontSize: 24, lineHeight: 32},
+  heading: {...fonts.bold, fontSize: 20, lineHeight: 26},
+  label: {...fonts.bold, fontSize: 17, lineHeight: 24},
+  item: {...fonts.medium, fontSize: 17, lineHeight: 24},
+  body: {...fonts.medium, fontSize: 16, lineHeight: 22},
+  note: {...fonts.medium, fontSize: 15, lineHeight: 20},
+  caption: {...fonts.bold, fontSize: 15, lineHeight: 20},
+  number: {
+    ...latinFonts.bold,
+    fontSize: 18,
+    lineHeight: 24,
+    fontVariant: ['tabular-nums'],
+  },
+} satisfies Record<string, TextStyle>;
+
+export const edges = {
+  box: 16,
+  text: 20,
+};

@@ -26,11 +26,10 @@ const answerRequest = (
   answer: Awaited<ReturnType<typeof PermissionsAndroid.request>>,
 ) => jest.spyOn(PermissionsAndroid, 'request').mockResolvedValueOnce(answer);
 
-const openReadySheet = async () => {
-  setStatus('on');
+const openSettings = async (status: string) => {
+  setStatus(status);
   await render(<App />);
-  await fireEvent.press(screen.getByLabelText('About this app'));
-  await fireEvent.press(screen.getByText('Show on calls'));
+  await fireEvent.press(screen.getByLabelText('Settings'));
 };
 
 const setStatus = (status: string) =>
@@ -138,7 +137,6 @@ test('turns on from the tip, which then goes away', async () => {
   await fireEvent.press(await screen.findByText('See where calls come from'));
   await fireEvent.press(screen.getAllByText('Turn on').at(-1)!);
   expect(await screen.findByText('Ready for calls')).toBeOnTheScreen();
-  expect(contactCalls()).not.toBeChecked();
   expect(screen.queryByLabelText('Hide tip')).toBeNull();
   await fireEvent.press(screen.getByText('Try it'));
   expect(CallCardModule.showExample).toHaveBeenCalledWith('+442079460958');
@@ -164,7 +162,7 @@ test('keeps a hidden tip hidden', async () => {
 test('reminds you of the missing permission, even after hiding the tip', async () => {
   const first = await render(<App />);
   await fireEvent.press(await screen.findByLabelText('Hide tip'));
-  await fireEvent.press(screen.getByLabelText('About this app'));
+  await fireEvent.press(screen.getByLabelText('Settings'));
   await fireEvent.press(screen.getByText('Show on calls'));
   jest.mocked(CallCardModule.turnOn).mockResolvedValueOnce('blocked');
   await fireEvent.press(screen.getByText('Turn on'));
@@ -177,17 +175,29 @@ test('reminds you of the missing permission, even after hiding the tip', async (
 });
 
 test('offers nothing on phones that cannot do it', async () => {
-  setStatus('unsupported');
-  await render(<App />);
-  await screen.findByText(/^Who called\?/);
+  await openSettings('unsupported');
   expect(screen.queryByLabelText('Hide tip')).toBeNull();
-  await fireEvent.press(screen.getByLabelText('About this app'));
+  expect(screen.getByText('About this app')).toBeOnTheScreen();
   expect(screen.queryByText('Show on calls')).toBeNull();
+});
+
+test('keeps the call options out of the settings until it is on', async () => {
+  await openSettings('off');
+  expect(screen.getByText('Show on calls')).toBeOnTheScreen();
+  expect(screen.queryByText('Silence calls')).toBeNull();
+});
+
+test('goes back to the settings from a page opened there', async () => {
+  await openSettings('on');
+  await fireEvent.press(screen.getByText('Show on calls'));
+  expect(screen.getByText('Ready for calls')).toBeOnTheScreen();
+  await fireEvent.press(screen.getAllByLabelText('Close').at(-1)!);
+  expect(await screen.findByText('Include saved contacts')).toBeOnTheScreen();
 });
 
 test('includes saved contacts once Android allows it', async () => {
   const request = answerRequest('granted');
-  await openReadySheet();
+  await openSettings('on');
   expect(contactCalls()).not.toBeChecked();
   await fireEvent.press(contactCalls());
   expect(request).toHaveBeenCalledWith('android.permission.READ_CONTACTS');
@@ -196,7 +206,7 @@ test('includes saved contacts once Android allows it', async () => {
 
 test('leaves saved contacts out when the request is declined', async () => {
   answerRequest('denied');
-  await openReadySheet();
+  await openSettings('on');
   await fireEvent.press(contactCalls());
   expect(contactCalls()).not.toBeChecked();
   expect(Linking.openSettings).not.toHaveBeenCalled();
@@ -204,7 +214,7 @@ test('leaves saved contacts out when the request is declined', async () => {
 
 test('points to the settings when Android no longer asks', async () => {
   answerRequest('never_ask_again');
-  await openReadySheet();
+  await openSettings('on');
   await fireEvent.press(contactCalls());
   expect(screen.getByText(/Tap, then allow Contacts/)).toBeOnTheScreen();
   expect(Linking.openSettings).not.toHaveBeenCalled();
@@ -214,14 +224,14 @@ test('points to the settings when Android no longer asks', async () => {
 
 test('turns saved contacts off in the settings', async () => {
   jest.mocked(CallCardModule.canSeeContacts).mockReturnValue(true);
-  await openReadySheet();
+  await openSettings('on');
   expect(contactCalls()).toBeChecked();
   await fireEvent.press(contactCalls());
   expect(Linking.openSettings).toHaveBeenCalledTimes(1);
 });
 
 test('chooses which calls to silence', async () => {
-  await openReadySheet();
+  await openSettings('on');
   await fireEvent.press(screen.getByText('Silence calls'));
   await fireEvent.press(
     screen.getByRole('switch', {name: 'Likely sales calls'}),
@@ -230,6 +240,10 @@ test('chooses which calls to silence', async () => {
   await fireEvent.press(screen.getByText('Albania'));
   expect(CallCardModule.setSilenceRules).toHaveBeenLastCalledWith(
     JSON.stringify({fake: false, sales: true, countries: ['AL']}),
+  );
+  await fireEvent.press(screen.getAllByLabelText('Close').at(-1)!);
+  await fireEvent.press(
+    await screen.findByText('Likely sales calls · Albania'),
   );
   await fireEvent.press(screen.getByLabelText('Remove Albania'));
   await fireEvent.press(
@@ -253,7 +267,7 @@ describe('missed call notifications', () => {
         setMissedCallsStatus('on');
         return 'granted';
       });
-    await openReadySheet();
+    await openSettings('on');
     await fireEvent.press(missedCalls());
     expect(missedCalls()).toBeChecked();
     await fireEvent.press(missedCalls());
@@ -262,7 +276,7 @@ describe('missed call notifications', () => {
 
   test('stay off when the request is declined', async () => {
     answerRequest('denied');
-    await openReadySheet();
+    await openSettings('on');
     await fireEvent.press(missedCalls());
     expect(CallCardModule.setMissedCalls).toHaveBeenLastCalledWith(false);
     expect(missedCalls()).not.toBeChecked();
@@ -270,7 +284,7 @@ describe('missed call notifications', () => {
 
   test('point to the settings when Android no longer asks', async () => {
     answerRequest('never_ask_again');
-    await openReadySheet();
+    await openSettings('on');
     await fireEvent.press(missedCalls());
     expect(
       screen.getByText('Tap, then allow notifications.'),

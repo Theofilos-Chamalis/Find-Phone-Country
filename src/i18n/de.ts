@@ -1,6 +1,9 @@
 import type {Strings} from './en';
 
 const de: Strings = {
+  settings: 'Einstellungen',
+  calls: 'Anrufe',
+  app: 'App',
   aboutApp: 'Über diese App',
   toDark: 'Dunkles Design',
   toLight: 'Helles Design',
@@ -132,6 +135,8 @@ const de: Strings = {
   oneCallerAppBody: 'Der Spamfilter deines Handys geht eventuell aus.',
   callCardReady: 'Bereit für Anrufe',
   callCardReadyBody: 'Ziehen zum Verschieben, wischen zum Schließen.',
+  callCardOptions:
+    'Kontakte, verpasste Anrufe und Stummschalten findest du in den Einstellungen.',
   contactCalls: 'Auch gespeicherte Kontakte',
   contactCallsOff:
     'Braucht Zugriff auf Kontakte, nur um zu sehen, ob ein Anrufer gespeichert ist.',
@@ -152,7 +157,7 @@ const de: Strings = {
     'Diese Anrufe klingeln nicht. Du siehst sie trotzdem, auch in der Anrufliste.',
   silenceNote: 'Gespeicherte Kontakte und unterdrückte Nummern klingeln immer.',
   showExample: 'Ausprobieren',
-  turnOff: 'In Einstellungen ausschalten',
+  turnOff: 'In Android-Einstellungen ausschalten',
   callCardBlocked: 'Eine Berechtigung fehlt',
   callCardBlockedBody:
     'Damit du siehst, woher Anrufe kommen, erlaube Find Phone Country „Über anderen Apps einblenden“.',

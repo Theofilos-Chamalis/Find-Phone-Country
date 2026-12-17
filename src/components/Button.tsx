@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, Text} from 'react-native';
 
-import {fonts, radii, useTheme} from '../theme';
+import {radii, texts, useTheme} from '../theme';
 import {Touchable} from './Touchable';
 
 type Kind = 'primary' | 'plain' | 'danger';
@@ -42,9 +42,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   label: {
-    ...fonts.bold,
-    fontSize: 17,
-    lineHeight: 23,
+    ...texts.label,
     textAlign: 'center',
   },
 });

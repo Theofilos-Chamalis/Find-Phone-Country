@@ -5,7 +5,7 @@ import {
   type ContactCallsStatus,
 } from '../hooks/useContactCalls';
 import {strings} from '../i18n';
-import {SwitchRow} from './SettingRow';
+import {RowIcon, SwitchRow} from './Row';
 
 const BODIES: Record<ContactCallsStatus, string> = {
   off: strings.contactCallsOff,
@@ -17,6 +17,7 @@ export const ContactCalls = () => {
   const {status, change} = useContactCalls();
   return (
     <SwitchRow
+      leading={<RowIcon name="contact_round" />}
       title={strings.contactCalls}
       body={BODIES[status]}
       isOn={status === 'on'}

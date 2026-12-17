@@ -3,7 +3,7 @@ import {StyleSheet, Text, View} from 'react-native';
 
 import {strings} from '../i18n';
 import type {LinkAction} from '../lib/links';
-import {fonts, radii, useTheme} from '../theme';
+import {radii, texts, useTheme} from '../theme';
 import {Appear} from './Appear';
 import {Icon, type IconName} from './Icon';
 import {Touchable} from './Touchable';
@@ -104,8 +104,7 @@ const styles = StyleSheet.create({
     borderRadius: 27,
   },
   label: {
-    ...fonts.medium,
-    fontSize: 15,
+    ...texts.note,
     textAlign: 'center',
   },
 });

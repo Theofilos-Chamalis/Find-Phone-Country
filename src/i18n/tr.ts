@@ -1,6 +1,9 @@
 import type {Strings} from './en';
 
 const tr: Strings = {
+  settings: 'Ayarlar',
+  calls: 'Aramalar',
+  app: 'Uygulama',
   aboutApp: 'Bu uygulama hakkında',
   toDark: 'Koyu mod',
   toLight: 'Açık mod',
@@ -132,6 +135,7 @@ const tr: Strings = {
   oneCallerAppBody: 'Telefonun spam filtresi kapanabilir.',
   callCardReady: 'Aramalara hazır',
   callCardReadyBody: 'Taşımak için sürükleyin. Kapatmak için kaydırın.',
+  callCardOptions: 'Kişiler, cevapsız aramalar ve sessize alma Ayarlar’da.',
   contactCalls: 'Kayıtlı kişileri dahil et',
   contactCallsOff:
     'Kişilere erişim gerekir, yalnızca arayanın kayıtlı olup olmadığını görmek için.',
@@ -150,7 +154,7 @@ const tr: Strings = {
   silenceBody: 'Bu aramalar çalmaz. Yine de görünür ve arama kaydında kalır.',
   silenceNote: 'Kayıtlı kişiler ve gizli numaralar her zaman çalar.',
   showExample: 'Deneyin',
-  turnOff: 'Ayarlardan kapat',
+  turnOff: 'Android ayarlarından kapat',
   callCardBlocked: 'Bir izin eksik',
   callCardBlockedBody:
     'Aramaların nereden geldiğini görmek için Find Phone Country’ye “Diğer uygulamaların üzerinde göster” iznini verin.',

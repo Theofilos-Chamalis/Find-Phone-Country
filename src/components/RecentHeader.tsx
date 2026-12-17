@@ -2,7 +2,7 @@ import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
 import {strings} from '../i18n';
-import {fonts, radii, useTheme} from '../theme';
+import {edges, radii, texts, useTheme} from '../theme';
 import {Touchable} from './Touchable';
 
 export const RecentHeader = ({onClear}: {onClear: () => void}) => {
@@ -33,13 +33,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingStart: 18,
+    paddingStart: edges.text,
     paddingEnd: 8,
     paddingTop: 10,
   },
   title: {
-    ...fonts.bold,
-    fontSize: 20,
+    ...texts.heading,
   },
   clear: {
     minHeight: 48,
@@ -48,7 +47,6 @@ const styles = StyleSheet.create({
     borderRadius: radii.control,
   },
   clearLabel: {
-    ...fonts.bold,
-    fontSize: 16,
+    ...texts.label,
   },
 });

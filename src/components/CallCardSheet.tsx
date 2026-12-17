@@ -5,27 +5,20 @@ import type {CallCardStatus} from '../hooks/useCallCard';
 import {leftToRight, strings} from '../i18n';
 import {lookup} from '../lib/lookup';
 import CallCard from '../native/NativeCallCard';
-import {callColors, fonts, latinFonts, radii, useTheme} from '../theme';
+import {callColors, edges, latinFonts, radii, texts, useTheme} from '../theme';
 import {Button} from './Button';
 import {CallCardOffer} from './CallCardOffer';
 import {CallerCard} from './CallerCard';
-import {ContactCalls} from './ContactCalls';
-import {MissedCalls} from './MissedCalls';
-import {RowStatus} from './RowStatus';
-import {SettingRow} from './SettingRow';
 import {Sheet} from './Sheet';
 
 type Props = {
   visible: boolean;
   status: CallCardStatus;
-  isSilencing: boolean;
   onTurnOn: () => Promise<CallCardStatus>;
-  onSilence: () => void;
   onClose: () => void;
 };
 
 const EXAMPLE = '+442079460958';
-const CONTENT_PADDING = 16;
 const PHONE_PADDING = 14;
 
 const TITLES: Record<CallCardStatus, string> = {
@@ -45,7 +38,7 @@ const Preview = () => {
       <CallerCard
         result={result}
         warning={undefined}
-        margins={2 * (CONTENT_PADDING + PHONE_PADDING)}
+        margins={2 * (edges.box + PHONE_PADDING)}
       />
     </View>
   ) : null;
@@ -73,14 +66,7 @@ const TurnOn = ({onTurnOn}: Pick<Props, 'onTurnOn'>) => {
   );
 };
 
-export const CallCardSheet = ({
-  visible,
-  status,
-  isSilencing,
-  onTurnOn,
-  onSilence,
-  onClose,
-}: Props) => {
+export const CallCardSheet = ({visible, status, onTurnOn, onClose}: Props) => {
   const theme = useTheme();
   return (
     <Sheet title={TITLES[status]} visible={visible} onClose={onClose}>
@@ -97,18 +83,9 @@ export const CallCardSheet = ({
             <Text style={[styles.body, {color: theme.ink}]}>
               {strings.callCardReadyBody}
             </Text>
-            <ContactCalls />
-            <MissedCalls />
-            <SettingRow
-              title={strings.silenceCalls}
-              body={strings.silenceCallsBody}
-              onPress={onSilence}
-            >
-              <RowStatus
-                label={isSilencing ? strings.on : strings.off}
-                tone={isSilencing ? 'on' : 'off'}
-              />
-            </SettingRow>
+            <Text style={[styles.body, {color: theme.muted}]}>
+              {strings.callCardOptions}
+            </Text>
           </>
         )}
       </ScrollView>
@@ -141,7 +118,7 @@ export const CallCardSheet = ({
 const styles = StyleSheet.create({
   content: {
     gap: 12,
-    paddingHorizontal: CONTENT_PADDING,
+    paddingHorizontal: edges.box,
   },
   phone: {
     gap: 12,
@@ -158,21 +135,16 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   body: {
-    ...fonts.medium,
-    fontSize: 17,
-    lineHeight: 25,
+    ...texts.body,
     paddingHorizontal: 4,
-    paddingVertical: 4,
   },
   footer: {
     gap: 10,
-    paddingHorizontal: 16,
+    paddingHorizontal: edges.box,
     paddingTop: 14,
   },
   stillOff: {
-    ...fonts.medium,
-    fontSize: 15,
-    lineHeight: 20,
+    ...texts.note,
     paddingHorizontal: 4,
   },
 });
