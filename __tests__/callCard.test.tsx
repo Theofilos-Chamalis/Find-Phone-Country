@@ -161,7 +161,7 @@ test('keeps a hidden tip hidden', async () => {
   expect(screen.queryByLabelText('Hide tip')).toBeNull();
 });
 
-test('reminds you of the last step, even after hiding the tip', async () => {
+test('reminds you of the missing permission, even after hiding the tip', async () => {
   const first = await render(<App />);
   await fireEvent.press(await screen.findByLabelText('Hide tip'));
   await fireEvent.press(screen.getByLabelText('About this app'));
@@ -173,7 +173,7 @@ test('reminds you of the last step, even after hiding the tip', async () => {
   await render(<App />);
   await fireEvent.press(await screen.findByText('Open settings'));
   expect(CallCardModule.openOverlaySettings).toHaveBeenCalledTimes(1);
-  expect(screen.getAllByText('Last step')).toHaveLength(2);
+  expect(screen.getAllByText('One permission missing')).toHaveLength(2);
 });
 
 test('offers nothing on phones that cannot do it', async () => {

@@ -23,21 +23,41 @@ const FEATURES: Feature[] = [
   {icon: 'history', title: strings.cardRecent, body: strings.cardRecentBody},
 ];
 
+const TERMS: Feature[] = [
+  {
+    icon: 'contact_round',
+    title: strings.unsavedOnly,
+    body: strings.unsavedOnlyBody,
+  },
+  {
+    icon: 'phone',
+    title: strings.oneCallerApp,
+    body: strings.oneCallerAppBody,
+  },
+];
+
+const Term = ({icon, title, body}: Feature) => {
+  const theme = useTheme();
+  return (
+    <View accessible style={styles.term}>
+      <Icon name={icon} color={theme.muted} size={22} />
+      <View style={styles.termTexts}>
+        <Text style={[styles.title, {color: theme.ink}]}>{title}</Text>
+        <Text style={[styles.body, {color: theme.muted}]}>{body}</Text>
+      </View>
+    </View>
+  );
+};
+
 export const CallCardOffer = () => {
   const theme = useTheme();
   return (
     <>
       <FeatureTiles features={FEATURES} />
       <View style={[styles.terms, {backgroundColor: theme.inset}]}>
-        <Icon name="info" color={theme.muted} size={20} />
-        <View style={styles.termTexts}>
-          <Text style={[styles.note, {color: theme.muted}]}>
-            {strings.cardContactsBody}
-          </Text>
-          <Text style={[styles.note, {color: theme.muted}]}>
-            {strings.oneCallerApp}
-          </Text>
-        </View>
+        {TERMS.map(term => (
+          <Term key={term.title} {...term} />
+        ))}
       </View>
     </>
   );
@@ -45,16 +65,25 @@ export const CallCardOffer = () => {
 
 const styles = StyleSheet.create({
   terms: {
-    flexDirection: 'row',
     gap: 10,
-    padding: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
     borderRadius: radii.control,
+  },
+  term: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
   },
   termTexts: {
     flex: 1,
-    gap: 4,
   },
-  note: {
+  title: {
+    ...fonts.bold,
+    fontSize: 16,
+    lineHeight: 22,
+  },
+  body: {
     ...fonts.medium,
     fontSize: 15,
     lineHeight: 20,

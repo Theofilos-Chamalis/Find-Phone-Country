@@ -121,15 +121,15 @@ const fr: Strings = {
   cardShowsBody: 'Pays, région et heure locale',
   cardRecent: 'Appelants récents',
   cardRecentBody: 'Numéros non enregistrés, uniquement sur ce téléphone',
-  cardContactsBody:
-    'Pour les numéros non enregistrés. Vous pourrez ajouter vos contacts ensuite.',
   cardWarns: 'Alertes',
   cardWarnsBody: 'Pour de nombreux appels suspects, coûteux ou commerciaux',
   cardPrivate: 'Privé',
   cardPrivateBody:
     'Hors ligne. Ne répond pas, ne bloque pas et n’enregistre pas les appels',
-  oneCallerApp:
-    'Remplace les autres applis d’identification, comme Truecaller. Le filtre anti-spam du téléphone peut se désactiver.',
+  unsavedOnly: 'Pour les numéros non enregistrés',
+  unsavedOnlyBody: 'Vous pourrez ajouter vos contacts ensuite.',
+  oneCallerApp: 'Remplace les applis comme Truecaller',
+  oneCallerAppBody: 'Le filtre anti-spam du téléphone peut se désactiver.',
   callCardReady: 'Prêt pour les appels',
   callCardReadyBody: 'Glissez pour déplacer. Balayez pour fermer.',
   contactCalls: 'Inclure les contacts enregistrés',
@@ -153,9 +153,10 @@ const fr: Strings = {
     'Les contacts enregistrés et les numéros masqués sonnent toujours.',
   showExample: 'Essayer',
   turnOff: 'Désactiver dans les paramètres',
-  callCardBlocked: 'Dernière étape',
+  callCardBlocked: 'Il manque une autorisation',
   callCardBlockedBody:
-    'Choisissez Find Phone Country et autorisez « Superposition sur d’autres applis ».',
+    'Pour voir d’où viennent les appels, accordez à Find Phone Country « Superposition sur d’autres applis ».',
+  needsPermission: 'Autorisation requise',
   allow: 'Ouvrir les paramètres',
   stillOff: 'Toujours désactivé. Choisissez Find Phone Country.',
   shortNumber: 'Numéro court',

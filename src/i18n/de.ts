@@ -121,15 +121,15 @@ const de: Strings = {
   cardShowsBody: 'Land, Region und Ortszeit',
   cardRecent: 'Letzte Anrufer',
   cardRecentBody: 'Unbekannte Nummern, nur auf diesem Handy',
-  cardContactsBody:
-    'Für nicht gespeicherte Nummern. Kontakte kannst du später hinzufügen.',
   cardWarns: 'Warnungen',
   cardWarnsBody: 'Bei vielen gefälschten, teuren und werblichen Anrufen',
   cardPrivate: 'Privat',
   cardPrivateBody:
     'Offline. Nimmt keine Anrufe an, blockiert und zeichnet nichts auf',
-  oneCallerApp:
-    'Ersetzt andere Anrufer-ID-Apps wie Truecaller. Der Spamfilter deines Handys geht eventuell aus.',
+  unsavedOnly: 'Für nicht gespeicherte Nummern',
+  unsavedOnlyBody: 'Kontakte kannst du später hinzufügen.',
+  oneCallerApp: 'Ersetzt Apps wie Truecaller',
+  oneCallerAppBody: 'Der Spamfilter deines Handys geht eventuell aus.',
   callCardReady: 'Bereit für Anrufe',
   callCardReadyBody: 'Ziehen zum Verschieben, wischen zum Schließen.',
   contactCalls: 'Auch gespeicherte Kontakte',
@@ -153,9 +153,10 @@ const de: Strings = {
   silenceNote: 'Gespeicherte Kontakte und unterdrückte Nummern klingeln immer.',
   showExample: 'Ausprobieren',
   turnOff: 'In Einstellungen ausschalten',
-  callCardBlocked: 'Letzter Schritt',
+  callCardBlocked: 'Eine Berechtigung fehlt',
   callCardBlockedBody:
-    'Wähle Find Phone Country und erlaube „Über anderen Apps einblenden“.',
+    'Damit du siehst, woher Anrufe kommen, erlaube Find Phone Country „Über anderen Apps einblenden“.',
+  needsPermission: 'Berechtigung fehlt',
   allow: 'Einstellungen öffnen',
   stillOff: 'Noch aus. Wähle Find Phone Country.',
   shortNumber: 'Kurznummer',

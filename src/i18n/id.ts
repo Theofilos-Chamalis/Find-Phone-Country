@@ -120,15 +120,15 @@ const id: Strings = {
   cardShowsBody: 'Negara, wilayah, dan waktu setempat',
   cardRecent: 'Penelepon terbaru',
   cardRecentBody: 'Nomor yang belum disimpan, hanya di ponsel ini',
-  cardContactsBody:
-    'Untuk nomor yang belum disimpan. Kontak bisa ditambahkan nanti.',
   cardWarns: 'Peringatan',
   cardWarnsBody: 'Untuk banyak panggilan palsu, mahal, dan penjualan',
   cardPrivate: 'Privat',
   cardPrivateBody:
     'Offline. Tidak pernah menjawab, memblokir, atau merekam panggilan',
-  oneCallerApp:
-    'Menggantikan aplikasi ID penelepon lain, seperti Truecaller. Filter spam ponsel mungkin nonaktif.',
+  unsavedOnly: 'Untuk nomor yang belum disimpan',
+  unsavedOnlyBody: 'Kontak bisa ditambahkan nanti.',
+  oneCallerApp: 'Menggantikan aplikasi seperti Truecaller',
+  oneCallerAppBody: 'Filter spam ponsel mungkin nonaktif.',
   callCardReady: 'Siap untuk panggilan',
   callCardReadyBody: 'Seret untuk memindahkan. Geser untuk menutup.',
   contactCalls: 'Sertakan kontak tersimpan',
@@ -151,9 +151,10 @@ const id: Strings = {
   silenceNote: 'Kontak tersimpan dan nomor tersembunyi selalu berdering.',
   showExample: 'Coba',
   turnOff: 'Nonaktifkan di setelan',
-  callCardBlocked: 'Langkah terakhir',
+  callCardBlocked: 'Satu izin belum diberikan',
   callCardBlockedBody:
-    'Pilih Find Phone Country dan izinkan “Tampilkan menindih aplikasi lain”.',
+    'Untuk melihat asal panggilan, izinkan Find Phone Country “Tampilkan menindih aplikasi lain”.',
+  needsPermission: 'Perlu izin',
   allow: 'Buka setelan',
   stillOff: 'Masih nonaktif. Pilih Find Phone Country.',
   shortNumber: 'Nomor pendek',

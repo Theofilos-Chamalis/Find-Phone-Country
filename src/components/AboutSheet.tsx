@@ -49,7 +49,7 @@ const CALL_CARD_STATES: Record<
 > = {
   unsupported: {label: strings.off, tone: 'off'},
   off: {label: strings.off, tone: 'off'},
-  blocked: {label: strings.callCardBlocked, tone: 'caution'},
+  blocked: {label: strings.needsPermission, tone: 'caution'},
   on: {label: strings.on, tone: 'on'},
 };
 

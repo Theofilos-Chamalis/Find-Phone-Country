@@ -51,14 +51,15 @@ const styles = StyleSheet.create({
   tile: {
     flexGrow: 1,
     flexBasis: '46%',
-    padding: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
     borderRadius: radii.control,
   },
   title: {
     ...fonts.bold,
     fontSize: 17,
     lineHeight: 23,
-    marginTop: 8,
+    marginTop: 6,
   },
   body: {
     ...fonts.medium,

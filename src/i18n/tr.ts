@@ -121,15 +121,15 @@ const tr: Strings = {
   cardShowsBody: 'Ülke, bölge ve yerel saat',
   cardRecent: 'Son arayanlar',
   cardRecentBody: 'Kayıtlı olmayan numaralar, yalnızca bu telefonda',
-  cardContactsBody:
-    'Kayıtlı olmayan numaralar için. Kişilerinizi sonra ekleyebilirsiniz.',
   cardWarns: 'Uyarılar',
   cardWarnsBody: 'Birçok sahte, pahalı ve satış araması için',
   cardPrivate: 'Gizlilik',
   cardPrivateBody:
     'İnternetsiz. Aramaları asla yanıtlamaz, engellemez veya kaydetmez',
-  oneCallerApp:
-    'Truecaller gibi arayan kimliği uygulamalarının yerini alır. Telefonun spam filtresi kapanabilir.',
+  unsavedOnly: 'Kayıtlı olmayan numaralar için',
+  unsavedOnlyBody: 'Kişilerinizi sonra ekleyebilirsiniz.',
+  oneCallerApp: 'Truecaller gibi uygulamaların yerini alır',
+  oneCallerAppBody: 'Telefonun spam filtresi kapanabilir.',
   callCardReady: 'Aramalara hazır',
   callCardReadyBody: 'Taşımak için sürükleyin. Kapatmak için kaydırın.',
   contactCalls: 'Kayıtlı kişileri dahil et',
@@ -151,9 +151,10 @@ const tr: Strings = {
   silenceNote: 'Kayıtlı kişiler ve gizli numaralar her zaman çalar.',
   showExample: 'Deneyin',
   turnOff: 'Ayarlardan kapat',
-  callCardBlocked: 'Son adım',
+  callCardBlocked: 'Bir izin eksik',
   callCardBlockedBody:
-    'Find Phone Country’yi seçin ve “Diğer uygulamaların üzerinde göster” iznini verin.',
+    'Aramaların nereden geldiğini görmek için Find Phone Country’ye “Diğer uygulamaların üzerinde göster” iznini verin.',
+  needsPermission: 'İzin gerekli',
   allow: 'Ayarları aç',
   stillOff: 'Hâlâ kapalı. Find Phone Country’yi seçin.',
   shortNumber: 'Kısa numara',

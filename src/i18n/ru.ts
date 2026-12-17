@@ -121,15 +121,15 @@ const ru: Strings = {
   cardShowsBody: 'Страна, регион и местное время',
   cardRecent: 'Недавние звонки',
   cardRecentBody: 'Номера не из контактов, только на этом телефоне',
-  cardContactsBody:
-    'Для номеров не из контактов. Контакты можно добавить позже.',
   cardWarns: 'Предупреждения',
   cardWarnsBody: 'О многих поддельных, дорогих и рекламных звонках',
   cardPrivate: 'Приватность',
   cardPrivateBody:
     'Без интернета. Не отвечает на звонки, не блокирует и не записывает их',
-  oneCallerApp:
-    'Заменяет другие определители номера, например Truecaller. Спам-фильтр телефона может отключиться.',
+  unsavedOnly: 'Для номеров не из контактов',
+  unsavedOnlyBody: 'Контакты можно добавить позже.',
+  oneCallerApp: 'Заменяет приложения вроде Truecaller',
+  oneCallerAppBody: 'Спам-фильтр телефона может отключиться.',
   callCardReady: 'Готово к звонкам',
   callCardReadyBody: 'Перетащите, чтобы передвинуть. Смахните, чтобы закрыть.',
   contactCalls: 'И для сохранённых контактов',
@@ -152,9 +152,10 @@ const ru: Strings = {
   silenceNote: 'Сохранённые контакты и скрытые номера звонят всегда.',
   showExample: 'Попробовать',
   turnOff: 'Выключить в настройках',
-  callCardBlocked: 'Последний шаг',
+  callCardBlocked: 'Не хватает разрешения',
   callCardBlockedBody:
-    'Выберите Find Phone Country и разрешите «Поверх других приложений».',
+    'Чтобы видеть, откуда звонят, дайте Find Phone Country разрешение «Поверх других приложений».',
+  needsPermission: 'Нужно разрешение',
   allow: 'Открыть настройки',
   stillOff: 'Пока выключено. Выберите Find Phone Country.',
   shortNumber: 'Короткий номер',
