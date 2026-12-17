@@ -102,6 +102,7 @@ export const HistoryRow = ({
         color={theme.line}
         size={52}
         iconSize={16}
+        style={styles.remove}
       />
     </Animated.View>
   );
@@ -147,5 +148,8 @@ const styles = StyleSheet.create({
   },
   place: {
     ...texts.note,
+  },
+  remove: {
+    marginEnd: -5,
   },
 });

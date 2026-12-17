@@ -31,6 +31,7 @@ export const Listing = ({label, value, note}: Props) => {
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
+    alignItems: 'baseline',
     gap: 16,
     marginTop: -1,
     paddingVertical: 11,

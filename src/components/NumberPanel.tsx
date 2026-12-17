@@ -225,11 +225,14 @@ const styles = StyleSheet.create({
     ...latinFonts.bold,
     height: 60,
     padding: 0,
+    paddingBottom: 2,
+    includeFontPadding: false,
     textAlignVertical: 'center',
     fontVariant: ['tabular-nums'],
   },
   clear: {
-    marginHorizontal: 4,
+    marginStart: 4,
+    marginEnd: 7,
   },
   atEdge: {
     marginEnd: -9,

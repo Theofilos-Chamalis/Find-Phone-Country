@@ -45,6 +45,7 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 52,
     paddingHorizontal: 0,
+    includeFontPadding: false,
     ...fonts.medium,
     fontSize: texts.item.fontSize,
   },

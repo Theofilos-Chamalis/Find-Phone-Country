@@ -106,6 +106,6 @@ const styles = StyleSheet.create({
   },
   remove: {
     marginVertical: -8,
-    marginEnd: -14,
+    marginEnd: -19,
   },
 });

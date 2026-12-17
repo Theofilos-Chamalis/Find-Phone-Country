@@ -2,7 +2,7 @@ import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
 import {texts, useTheme} from '../theme';
-import {Icon} from './Icon';
+import {RowEnd} from './RowEnd';
 
 type Props = {
   label: string;
@@ -21,7 +21,7 @@ export const RowStatus = ({label, tone}: Props) => {
       <View style={[styles.pill, {backgroundColor: background}]}>
         <Text style={[styles.label, {color}]}>{label}</Text>
       </View>
-      <Icon mirrors name="chevron_right" color={theme.line} size={20} />
+      <RowEnd icon="chevron_right" />
     </View>
   );
 };
@@ -31,7 +31,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    marginEnd: -4,
   },
   pill: {
     paddingHorizontal: 12,

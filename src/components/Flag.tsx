@@ -17,5 +17,6 @@ export const Flag = ({country, size}: Props) => (
 const styles = StyleSheet.create({
   flag: {
     color: '#000',
+    includeFontPadding: false,
   },
 });

@@ -7,11 +7,12 @@ import {joinDetails, strings} from '../i18n';
 import {getCountry} from '../lib/countries';
 import {ignoreError} from '../lib/ignoreError';
 import {isSilencing, type SilenceRules} from '../lib/silence';
-import {edges, useTheme} from '../theme';
+import {edges} from '../theme';
 import {ContactCalls} from './ContactCalls';
-import {Icon, type IconName} from './Icon';
+import type {IconName} from './Icon';
 import {MissedCalls} from './MissedCalls';
 import {Row, RowGroup, RowIcon} from './Row';
+import {RowEnd} from './RowEnd';
 import {RowStatus} from './RowStatus';
 import {Sheet} from './Sheet';
 
@@ -73,7 +74,6 @@ export const SettingsSheet = ({
   onOpen,
   onClose,
 }: Props) => {
-  const theme = useTheme();
   return (
     <Sheet title={strings.settings} visible={visible} onClose={onClose}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -112,7 +112,7 @@ export const SettingsSheet = ({
             title={strings.aboutApp}
             onPress={() => onOpen('about')}
           >
-            <Icon mirrors name="chevron_right" color={theme.line} size={20} />
+            <RowEnd icon="chevron_right" />
           </Row>
           {LINKS.map(({icon, label, url}) => (
             <Row
@@ -122,12 +122,7 @@ export const SettingsSheet = ({
               role="link"
               onPress={() => Linking.openURL(url).catch(ignoreError)}
             >
-              <Icon
-                mirrors
-                name="arrow_up_right"
-                color={theme.line}
-                size={20}
-              />
+              <RowEnd icon="arrow_up_right" />
             </Row>
           ))}
         </RowGroup>
