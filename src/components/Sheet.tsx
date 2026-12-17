@@ -115,7 +115,7 @@ export const Sheet = ({title, visible, onClose, fill, children}: Props) => {
         ]}
       >
         <View {...responder.panHandlers}>
-          <View style={[styles.handle, {backgroundColor: theme.rule}]} />
+          <View style={[styles.handle, {backgroundColor: theme.handle}]} />
           {title && (
             <View style={styles.header}>
               <Text
@@ -164,11 +164,11 @@ const styles = StyleSheet.create({
   },
   handle: {
     alignSelf: 'center',
-    width: 36,
-    height: 4,
-    marginTop: 12,
+    width: 40,
+    height: 5,
+    marginTop: 11,
     marginBottom: 12,
-    borderRadius: 2,
+    borderRadius: 2.5,
   },
   header: {
     flexDirection: 'row',
