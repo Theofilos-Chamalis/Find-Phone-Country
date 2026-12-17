@@ -133,10 +133,12 @@ export const HomeScreen = () => {
     }
   };
 
-  const openCallCard = () =>
-    callCard.status === 'blocked'
-      ? CallCard.openOverlaySettings()
-      : setSheet('callCard');
+  const openCallCard = () => {
+    setSheet('callCard');
+    if (callCard.status === 'blocked') {
+      CallCard.openOverlaySettings();
+    }
+  };
 
   const chatIn = (app: ChatApp, found: Lookup) => {
     closeSheet();

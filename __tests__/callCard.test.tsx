@@ -173,7 +173,6 @@ test('reminds you of the last step, even after hiding the tip', async () => {
   await render(<App />);
   await fireEvent.press(await screen.findByText('Open settings'));
   expect(CallCardModule.openOverlaySettings).toHaveBeenCalledTimes(1);
-  await fireEvent.press(screen.getByLabelText('About this app'));
   expect(screen.getAllByText('Last step')).toHaveLength(2);
 });
 
