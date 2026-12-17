@@ -43,8 +43,8 @@ export const CallCardTip = ({isBlocked, onOpen, onHide}: Props) => {
         icon="x"
         label={strings.hideTip}
         onPress={onHide}
-        color={theme.muted}
-        iconSize={18}
+        color={theme.line}
+        iconSize={16}
         style={styles.hide}
       />
     </Card>

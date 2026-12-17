@@ -2,8 +2,8 @@ import React, {useState} from 'react';
 import {FlatList, StyleSheet, Text, View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
-import {useMinute} from '../hooks/useMinute';
-import {joinDetails, joinFlag, leftToRight, strings} from '../i18n';
+import {useTimeThere} from '../hooks/useTimeThere';
+import {joinFlag, leftToRight, strings} from '../i18n';
 import {
   listAreaCodes,
   searchAreaCodes,
@@ -11,7 +11,6 @@ import {
   type AreaCode,
 } from '../lib/areaCodes';
 import {flagOf, getCountry, type Country} from '../lib/countries';
-import {localTime} from '../lib/localTime';
 import {fonts, latinFonts, radii, useTheme} from '../theme';
 import {KeyboardBacking} from './KeyboardBacking';
 import {Listing} from './Listing';
@@ -25,16 +24,8 @@ type Props = {
 };
 
 const TimeThere = ({zones}: {zones: string[]}) => {
-  const time = localTime(zones, useMinute());
-  return time ? (
-    <Listing
-      label={strings.timeThere}
-      value={joinDetails(
-        time.text,
-        time.isNight ? strings.nightThere : undefined,
-      )}
-    />
-  ) : null;
+  const time = useTimeThere(zones);
+  return time ? <Listing label={strings.timeThere} value={time} /> : null;
 };
 
 const AreaCodeRow = ({areaCode}: {areaCode: AreaCode}) => {

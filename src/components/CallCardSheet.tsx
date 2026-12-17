@@ -7,10 +7,11 @@ import {lookup} from '../lib/lookup';
 import CallCard from '../native/NativeCallCard';
 import {callColors, fonts, latinFonts, radii, useTheme} from '../theme';
 import {Button} from './Button';
+import {CallCardOffer} from './CallCardOffer';
 import {CallerCard} from './CallerCard';
 import {ContactCalls} from './ContactCalls';
-import {Facts, type Fact} from './Facts';
 import {MissedCalls} from './MissedCalls';
+import {RowStatus} from './RowStatus';
 import {SettingRow} from './SettingRow';
 import {Sheet} from './Sheet';
 
@@ -33,16 +34,6 @@ const TITLES: Record<CallCardStatus, string> = {
   blocked: strings.callCardBlocked,
   on: strings.callCardReady,
 };
-
-const OFFER_FACTS: Fact[] = [
-  {body: strings.cardShowsBody},
-  {body: strings.cardWarnsBody},
-  {body: strings.cardPrivateBody},
-  {body: strings.cardRecentBody},
-  {body: strings.cardContactsBody},
-];
-
-const READY_FACTS: Fact[] = [{body: strings.callCardReadyBody}];
 
 const Preview = () => {
   const result = lookup(EXAMPLE, undefined);
@@ -69,9 +60,14 @@ const TurnOn = ({onTurnOn}: Pick<Props, 'onTurnOn'>) => {
   };
   return (
     <>
-      <Text style={[styles.note, {color: theme.muted}]}>
-        {isStillOff ? strings.stillOff : strings.oneCallerApp}
-      </Text>
+      {isStillOff && (
+        <Text
+          accessibilityLiveRegion="polite"
+          style={[styles.stillOff, {color: theme.error}]}
+        >
+          {strings.stillOff}
+        </Text>
+      )}
       <Button label={strings.turnOn} onPress={turnOn} />
     </>
   );
@@ -90,15 +86,17 @@ export const CallCardSheet = ({
     <Sheet title={TITLES[status]} visible={visible} onClose={onClose}>
       <ScrollView contentContainerStyle={styles.content}>
         <Preview />
-        {status === 'blocked' ? (
-          <Text style={[styles.body, {color: theme.muted}]}>
+        {status === 'off' && <CallCardOffer />}
+        {status === 'blocked' && (
+          <Text style={[styles.body, {color: theme.ink}]}>
             {strings.callCardBlockedBody}
           </Text>
-        ) : (
-          <Facts facts={status === 'on' ? READY_FACTS : OFFER_FACTS} />
         )}
         {status === 'on' && (
           <>
+            <Text style={[styles.body, {color: theme.ink}]}>
+              {strings.callCardReadyBody}
+            </Text>
             <ContactCalls />
             <MissedCalls />
             <SettingRow
@@ -106,9 +104,10 @@ export const CallCardSheet = ({
               body={strings.silenceCallsBody}
               onPress={onSilence}
             >
-              <Text style={[styles.state, {color: theme.accent}]}>
-                {isSilencing ? strings.on : strings.off}
-              </Text>
+              <RowStatus
+                label={isSilencing ? strings.on : strings.off}
+                tone={isSilencing ? 'on' : 'off'}
+              />
             </SettingRow>
           </>
         )}
@@ -165,20 +164,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
     paddingVertical: 4,
   },
-  state: {
-    ...fonts.bold,
-    fontSize: 17,
-    lineHeight: 24,
-  },
   footer: {
     gap: 10,
     paddingHorizontal: 16,
     paddingTop: 14,
   },
-  note: {
+  stillOff: {
     ...fonts.medium,
     fontSize: 15,
-    lineHeight: 21,
+    lineHeight: 20,
     paddingHorizontal: 4,
   },
 });

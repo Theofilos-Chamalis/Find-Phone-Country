@@ -128,9 +128,10 @@ export const Sheet = ({title, visible, onClose, fill, children}: Props) => {
                 icon="x"
                 label={strings.close}
                 onPress={onClose}
-                color={theme.ink}
-                size={40}
-                iconSize={22}
+                color={theme.muted}
+                size={36}
+                iconSize={18}
+                style={{backgroundColor: theme.inset}}
               />
             </View>
           )}
@@ -175,7 +176,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     paddingStart: 20,
-    paddingEnd: 10,
+    paddingEnd: 16,
     paddingBottom: 12,
   },
   title: {

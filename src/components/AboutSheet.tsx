@@ -1,13 +1,5 @@
-import React from 'react';
-import {
-  I18nManager,
-  Image,
-  Linking,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import React, {type ComponentProps} from 'react';
+import {Image, Linking, ScrollView, StyleSheet, Text, View} from 'react-native';
 
 import {displayName} from '../../app.json';
 import {version} from '../../package.json';
@@ -17,6 +9,7 @@ import {ignoreError} from '../lib/ignoreError';
 import {fonts, latinFonts, LOGO_BACKGROUND, useTheme} from '../theme';
 import {Facts, type Fact} from './Facts';
 import {Icon} from './Icon';
+import {RowStatus} from './RowStatus';
 import {Sheet} from './Sheet';
 import {Touchable} from './Touchable';
 
@@ -50,11 +43,14 @@ const LINKS: {label: string; url: string}[] = [
   },
 ];
 
-const CALL_CARD_STATES: Record<CallCardStatus, string> = {
-  unsupported: strings.off,
-  off: strings.off,
-  blocked: strings.callCardBlocked,
-  on: strings.on,
+const CALL_CARD_STATES: Record<
+  CallCardStatus,
+  ComponentProps<typeof RowStatus>
+> = {
+  unsupported: {label: strings.off, tone: 'off'},
+  off: {label: strings.off, tone: 'off'},
+  blocked: {label: strings.callCardBlocked, tone: 'caution'},
+  on: {label: strings.on, tone: 'on'},
 };
 
 export const AboutSheet = ({
@@ -97,9 +93,7 @@ export const AboutSheet = ({
               <Text style={[styles.linkLabel, {color: theme.ink}]}>
                 {strings.callCard}
               </Text>
-              <Text style={[styles.status, {color: theme.accent}]}>
-                {CALL_CARD_STATES[callCardStatus]}
-              </Text>
+              <RowStatus {...CALL_CARD_STATES[callCardStatus]} />
             </Touchable>
           </View>
         )}
@@ -118,9 +112,12 @@ export const AboutSheet = ({
               <Text style={[styles.linkLabel, {color: theme.ink}]}>
                 {label}
               </Text>
-              <View style={I18nManager.isRTL && styles.mirrored}>
-                <Icon name="arrow_up_right" color={theme.muted} size={20} />
-              </View>
+              <Icon
+                mirrors
+                name="arrow_up_right"
+                color={theme.line}
+                size={20}
+              />
             </Touchable>
           ))}
         </View>
@@ -185,13 +182,5 @@ const styles = StyleSheet.create({
     ...fonts.bold,
     fontSize: 17,
     lineHeight: 23,
-  },
-  status: {
-    ...fonts.bold,
-    fontSize: 17,
-    lineHeight: 23,
-  },
-  mirrored: {
-    transform: [{scaleX: -1}],
   },
 });

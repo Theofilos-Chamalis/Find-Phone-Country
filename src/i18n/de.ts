@@ -12,7 +12,9 @@ const de: Strings = {
   notSet: 'nicht festgelegt',
   paste: 'Einfügen',
   contacts: 'Kontakte',
-  hint: 'Wer hat angerufen? Gib die Nummer ein und sieh, woher sie kommt. Klappt auch offline.',
+  welcome: 'Wer hat angerufen?',
+  welcomeBody: 'Gib die Nummer ein und sieh, woher sie kommt.',
+  worksOffline: 'Klappt auch offline',
 
   recent: 'Zuletzt gesucht',
   clear: 'Löschen',
@@ -115,16 +117,17 @@ const de: Strings = {
   callCardTip: 'Land, Region und Warnungen, bevor du rangehst.',
   turnOn: 'Einschalten',
   hideTip: 'Tipp ausblenden',
-  cardShowsBody:
-    'Zeigt Land, Region und Ortszeit, auch auf dem Sperrbildschirm.',
-  cardRecentBody:
-    'Merkt sich Anrufer unter „Zuletzt gesucht“, nur auf diesem Handy.',
+  cardShows: 'Wer anruft',
+  cardShowsBody: 'Land, Region und Ortszeit',
+  cardRecent: 'Letzte Anrufer',
+  cardRecentBody: 'Unbekannte Nummern, nur auf diesem Handy',
   cardContactsBody:
     'Für nicht gespeicherte Nummern. Kontakte kannst du später hinzufügen.',
-  cardWarnsBody:
-    'Warnt vor falschen, teuren und Werbenummern, erkennt aber nicht alle.',
+  cardWarns: 'Warnungen',
+  cardWarnsBody: 'Bei vielen falschen, teuren und Werbeanrufen',
+  cardPrivate: 'Privat',
   cardPrivateBody:
-    'Funktioniert offline. Nimmt keine Anrufe an, blockiert keine, zeichnet nichts auf.',
+    'Offline. Nimmt keine Anrufe an, blockiert und zeichnet nichts auf',
   oneCallerApp:
     'Ersetzt andere Anrufer-ID-Apps wie Truecaller. Der Spamfilter deines Handys geht eventuell aus.',
   callCardReady: 'Bereit für Anrufe',

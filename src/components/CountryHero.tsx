@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {
   I18nManager,
   StyleSheet,
@@ -7,20 +7,22 @@ import {
   View,
 } from 'react-native';
 
-import {useMinute} from '../hooks/useMinute';
-import {joinDetails, leftToRight, strings} from '../i18n';
-import {localTime} from '../lib/localTime';
+import {useTimeThere} from '../hooks/useTimeThere';
+import {leftToRight, strings} from '../i18n';
 import type {Lookup} from '../lib/lookup';
 import {fonts, radii, useTheme} from '../theme';
 import {Appear} from './Appear';
+import {Backdrop} from './Backdrop';
 import {Flag} from './Flag';
 import {Icon} from './Icon';
 import {Touchable} from './Touchable';
+import {Welcome} from './Welcome';
 import {WorldMap} from './WorldMap';
 
 const HEIGHT = 178;
 const PIN_FROM_END = 0.24;
 const PIN_FROM_TOP = 50;
+const CALLERS = ['US', 'BR', 'GR', 'ZA', 'IN', 'JP', 'AU'];
 
 const nameOf = ({country, status, callingCode}: Lookup): string =>
   country?.name ??
@@ -28,32 +30,37 @@ const nameOf = ({country, status, callingCode}: Lookup): string =>
 
 const TimeThere = ({zones}: {zones: string[]}) => {
   const theme = useTheme();
-  const time = localTime(zones, useMinute());
+  const time = useTimeThere(zones);
   return time ? (
-    <Text style={[styles.time, {color: theme.onHeader}]}>
-      {joinDetails(time.text, time.isNight ? strings.nightThere : undefined)}
-    </Text>
+    <Text style={[styles.time, {color: theme.onHeader}]}>{time}</Text>
   ) : null;
 };
 
 type Props = {
   result: Lookup | undefined;
+  isWelcoming: boolean;
   onShowCodes: (country: string) => void;
 };
 
-export const CountryHero = ({result, onShowCodes}: Props) => {
+export const CountryHero = ({result, isWelcoming, onShowCodes}: Props) => {
   const theme = useTheme();
   const {width} = useWindowDimensions();
+  const [height, setHeight] = useState(HEIGHT);
   const country = result?.country?.id;
   const hasAreaCodes = result?.country?.hasAreaCodes;
   return (
-    <View style={[styles.hero, {backgroundImage: theme.hero}]}>
+    <View
+      onLayout={({nativeEvent}) => setHeight(nativeEvent.layout.height)}
+      style={styles.hero}
+    >
+      <Backdrop height={HEIGHT} stretchedTo={height} />
       <WorldMap
         country={country}
         width={width}
         height={HEIGHT}
         focus={{end: width * PIN_FROM_END, top: PIN_FROM_TOP}}
         color={theme.map}
+        flags={isWelcoming ? CALLERS : undefined}
       />
       {result && (
         <View
@@ -93,6 +100,11 @@ export const CountryHero = ({result, onShowCodes}: Props) => {
           <TimeThere zones={result.timeZones} />
         </Appear>
       )}
+      {isWelcoming && (
+        <View style={styles.welcome}>
+          <Welcome />
+        </View>
+      )}
     </View>
   );
 };
@@ -101,7 +113,6 @@ const styles = StyleSheet.create({
   hero: {
     minHeight: HEIGHT,
     justifyContent: 'flex-end',
-    overflow: 'hidden',
   },
   fade: {
     position: 'absolute',
@@ -121,6 +132,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 48,
     paddingBottom: 44,
+  },
+  welcome: {
+    paddingTop: HEIGHT - 6,
   },
   heading: {
     flexDirection: 'row',

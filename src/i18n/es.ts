@@ -12,7 +12,9 @@ const es: Strings = {
   notSet: 'sin definir',
   paste: 'Pegar',
   contacts: 'Contactos',
-  hint: '¿Quién llamó? Escribe el número y mira de dónde es. Funciona sin conexión.',
+  welcome: '¿Quién llamó?',
+  welcomeBody: 'Escribe el número y mira de dónde es.',
+  worksOffline: 'Funciona sin conexión',
 
   recent: 'Recientes',
   clear: 'Borrar',
@@ -115,15 +117,16 @@ const es: Strings = {
   callCardTip: 'País, zona y avisos antes de contestar.',
   turnOn: 'Activar',
   hideTip: 'Ocultar consejo',
-  cardShowsBody:
-    'Muestra el país, la zona y la hora local, incluso con el teléfono bloqueado.',
-  cardRecentBody: 'Guarda quién llama en Recientes, solo en este teléfono.',
+  cardShows: 'Quién llama',
+  cardShowsBody: 'País, zona y hora local',
+  cardRecent: 'Llamadas recientes',
+  cardRecentBody: 'Números no guardados, solo en este teléfono',
   cardContactsBody:
     'Para números no guardados. Puedes añadir tus contactos después.',
-  cardWarnsBody:
-    'Avisa de números falsos, caros y comerciales, pero no los detecta todos.',
-  cardPrivateBody:
-    'Funciona sin conexión. Nunca contesta, bloquea ni graba llamadas.',
+  cardWarns: 'Avisos',
+  cardWarnsBody: 'En muchas llamadas falsas, caras y comerciales',
+  cardPrivate: 'Privado',
+  cardPrivateBody: 'Sin conexión. Nunca contesta, bloquea ni graba llamadas',
   oneCallerApp:
     'Sustituye a otras apps de identificación, como Truecaller. El filtro de spam del teléfono puede desactivarse.',
   callCardReady: 'Listo para las llamadas',

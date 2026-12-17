@@ -12,7 +12,9 @@ const fr: Strings = {
   notSet: 'non défini',
   paste: 'Coller',
   contacts: 'Contacts',
-  hint: 'Qui a appelé ? Saisissez le numéro pour voir d’où il vient. Fonctionne hors ligne.',
+  welcome: 'Qui a appelé ?',
+  welcomeBody: 'Saisissez le numéro pour voir d’où il vient.',
+  worksOffline: 'Fonctionne hors ligne',
 
   recent: 'Récents',
   clear: 'Effacer',
@@ -115,16 +117,17 @@ const fr: Strings = {
   callCardTip: 'Pays, région et alertes avant de répondre.',
   turnOn: 'Activer',
   hideTip: 'Masquer le conseil',
-  cardShowsBody:
-    'Affiche le pays, la région et l’heure locale, même sur l’écran verrouillé.',
-  cardRecentBody:
-    'Garde les appelants dans Récents, uniquement sur ce téléphone.',
+  cardShows: 'Qui appelle',
+  cardShowsBody: 'Pays, région et heure locale',
+  cardRecent: 'Appelants récents',
+  cardRecentBody: 'Numéros non enregistrés, uniquement sur ce téléphone',
   cardContactsBody:
     'Pour les numéros non enregistrés. Vous pourrez ajouter vos contacts ensuite.',
-  cardWarnsBody:
-    'Signale les numéros faux, coûteux et commerciaux, mais pas tous.',
+  cardWarns: 'Alertes',
+  cardWarnsBody: 'Pour beaucoup d’appels faux, coûteux et commerciaux',
+  cardPrivate: 'Privé',
   cardPrivateBody:
-    'Fonctionne hors ligne. Ne répond pas, ne bloque pas et n’enregistre pas les appels.',
+    'Hors ligne. Ne répond pas, ne bloque pas et n’enregistre pas les appels',
   oneCallerApp:
     'Remplace les autres applis d’identification, comme Truecaller. Le filtre anti-spam du téléphone peut se désactiver.',
   callCardReady: 'Prêt pour les appels',

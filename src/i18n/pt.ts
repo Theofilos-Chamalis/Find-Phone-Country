@@ -12,7 +12,9 @@ const pt: Strings = {
   notSet: 'não definido',
   paste: 'Colar',
   contacts: 'Contatos',
-  hint: 'Quem ligou? Digite o número e veja de onde ele é. Funciona sem internet.',
+  welcome: 'Quem ligou?',
+  welcomeBody: 'Digite o número e veja de onde ele é.',
+  worksOffline: 'Funciona sem internet',
 
   recent: 'Recentes',
   clear: 'Limpar',
@@ -115,15 +117,16 @@ const pt: Strings = {
   callCardTip: 'País, região e avisos antes de atender.',
   turnOn: 'Ativar',
   hideTip: 'Ocultar dica',
-  cardShowsBody:
-    'Mostra o país, a região e a hora local, até na tela de bloqueio.',
-  cardRecentBody: 'Guarda quem ligou em Recentes, só neste celular.',
+  cardShows: 'Quem está ligando',
+  cardShowsBody: 'País, região e hora local',
+  cardRecent: 'Chamadas recentes',
+  cardRecentBody: 'Números não salvos, só neste celular',
   cardContactsBody:
     'Para números não salvos. Você pode incluir seus contatos depois.',
-  cardWarnsBody:
-    'Avisa sobre números falsos, caros e de vendas, mas não detecta todos.',
-  cardPrivateBody:
-    'Funciona sem internet. Nunca atende, bloqueia ou grava chamadas.',
+  cardWarns: 'Avisos',
+  cardWarnsBody: 'Em muitas chamadas falsas, caras e de vendas',
+  cardPrivate: 'Privado',
+  cardPrivateBody: 'Sem internet. Nunca atende, bloqueia ou grava chamadas',
   oneCallerApp:
     'Substitui outros apps de identificação, como o Truecaller. O filtro de spam do celular pode ser desativado.',
   callCardReady: 'Pronto para as chamadas',

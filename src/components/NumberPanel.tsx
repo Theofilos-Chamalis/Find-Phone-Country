@@ -41,17 +41,14 @@ type PanelButtonProps = {
 };
 
 const MAX_FONT_SCALE = 1.2;
-const SPACE_AROUND_NUMBER = 152;
+const SPACE_AROUND_NUMBER = 176;
 const DIGIT_WIDTH = 0.5;
 
 const useNumberSize = (text: string) => {
   const {width, fontScale} = useWindowDimensions();
   const scale = Math.min(fontScale, MAX_FONT_SCALE);
   const fitting =
-    (width - SPACE_AROUND_NUMBER) /
-    Math.max(text.length, 1) /
-    DIGIT_WIDTH /
-    scale;
+    (width - SPACE_AROUND_NUMBER) / text.length / DIGIT_WIDTH / scale;
   return Math.floor(Math.max(20, Math.min(32, fitting)));
 };
 
@@ -99,7 +96,7 @@ export const NumberPanel = ({
   onAbout,
 }: Props) => {
   const theme = useTheme();
-  const fontSize = useNumberSize(text);
+  const fontSize = useNumberSize(text || strings.phoneNumber);
   return (
     <View
       style={[
@@ -132,12 +129,12 @@ export const NumberPanel = ({
           )}
           onPress={onPickCountry}
           pressedColor={theme.fieldPressed}
-          style={styles.country}
+          style={[styles.country, {backgroundColor: theme.fieldSoft}]}
         >
           <Appear key={country?.id} kind="pop">
             <Flag country={country?.id} size={28} />
           </Appear>
-          <Icon name="chevron_down" color={theme.fieldInk} size={16} />
+          <Icon name="chevron_down" color={theme.fieldMuted} size={16} />
         </Touchable>
         <TextInput
           ref={ref}
@@ -163,8 +160,11 @@ export const NumberPanel = ({
               icon="x"
               label={strings.clearNumber}
               onPress={onClear}
-              color={theme.fieldInk}
+              color={theme.fieldMuted}
               pressedColor={theme.fieldPressed}
+              size={34}
+              iconSize={17}
+              style={[styles.clear, {backgroundColor: theme.fieldSoft}]}
             />
           </Appear>
         )}
@@ -206,18 +206,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     minHeight: 64,
     marginTop: 4,
-    paddingStart: 14,
-    paddingEnd: 6,
+    paddingHorizontal: 8,
     borderRadius: radii.control + 2,
   },
   country: {
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: 48,
-    paddingEnd: 6,
-    marginEnd: 6,
-    gap: 2,
-    borderRadius: radii.control,
+    paddingStart: 10,
+    paddingEnd: 8,
+    marginEnd: 10,
+    gap: 4,
+    borderRadius: radii.control - 4,
   },
   input: {
     flex: 1,
@@ -226,6 +226,9 @@ const styles = StyleSheet.create({
     padding: 0,
     textAlignVertical: 'center',
     fontVariant: ['tabular-nums'],
+  },
+  clear: {
+    marginHorizontal: 4,
   },
   atEdge: {
     marginEnd: -12,

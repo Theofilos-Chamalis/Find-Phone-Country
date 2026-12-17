@@ -12,7 +12,9 @@ const id: Strings = {
   notSet: 'belum diatur',
   paste: 'Tempel',
   contacts: 'Kontak',
-  hint: 'Siapa yang menelepon? Ketik nomornya untuk melihat asalnya. Bisa offline.',
+  welcome: 'Siapa yang menelepon?',
+  welcomeBody: 'Ketik nomornya untuk melihat asalnya.',
+  worksOffline: 'Bisa offline',
 
   recent: 'Terbaru',
   clear: 'Hapus',
@@ -114,15 +116,17 @@ const id: Strings = {
   callCardTip: 'Negara, wilayah, dan peringatan sebelum menjawab.',
   turnOn: 'Aktifkan',
   hideTip: 'Sembunyikan tips',
-  cardShowsBody:
-    'Menampilkan negara, wilayah, dan waktu setempat, bahkan di layar kunci.',
-  cardRecentBody: 'Menyimpan penelepon di Terbaru, hanya di ponsel ini.',
+  cardShows: 'Siapa yang menelepon',
+  cardShowsBody: 'Negara, wilayah, dan waktu setempat',
+  cardRecent: 'Penelepon terbaru',
+  cardRecentBody: 'Nomor yang belum disimpan, hanya di ponsel ini',
   cardContactsBody:
     'Untuk nomor yang belum disimpan. Kontak bisa ditambahkan nanti.',
-  cardWarnsBody:
-    'Menandai nomor palsu, mahal, dan penjualan, tetapi tidak semuanya.',
+  cardWarns: 'Peringatan',
+  cardWarnsBody: 'Untuk banyak panggilan palsu, mahal, dan penjualan',
+  cardPrivate: 'Privat',
   cardPrivateBody:
-    'Bekerja offline. Tidak pernah menjawab, memblokir, atau merekam panggilan.',
+    'Offline. Tidak pernah menjawab, memblokir, atau merekam panggilan',
   oneCallerApp:
     'Menggantikan aplikasi ID penelepon lain, seperti Truecaller. Filter spam ponsel mungkin nonaktif.',
   callCardReady: 'Siap untuk panggilan',

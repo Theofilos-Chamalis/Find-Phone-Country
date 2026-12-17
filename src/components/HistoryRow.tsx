@@ -1,6 +1,7 @@
 import React from 'react';
-import {StyleSheet, Text, View} from 'react-native';
+import {Animated, StyleSheet, Text, View} from 'react-native';
 
+import {useCollapse} from '../hooks/useCollapse';
 import {joinDetails, joinPlaces, leftToRight, strings} from '../i18n';
 import type {HistoryEntry} from '../lib/history';
 import {whenSeen} from '../lib/localTime';
@@ -41,13 +42,16 @@ export const HistoryRow = ({
   const result = lookup(entry.number, undefined);
   const place = joinPlaces(result?.area, result?.country?.name);
   const calls = describeCalls(entry);
+  const {collapse, onLayout, style} = useCollapse(() => onRemove(entry.number));
   return (
-    <View
+    <Animated.View
+      onLayout={onLayout}
       style={[
         styles.row,
         {backgroundColor: theme.card},
         isFirst && styles.first,
         isLast && styles.last,
+        style,
       ]}
     >
       <Touchable
@@ -92,12 +96,12 @@ export const HistoryRow = ({
       <RoundButton
         icon="x"
         label={strings.removeRecent(entry.number)}
-        onPress={() => onRemove(entry.number)}
-        color={theme.muted}
+        onPress={collapse}
+        color={theme.line}
         size={52}
-        iconSize={18}
+        iconSize={16}
       />
-    </View>
+    </Animated.View>
   );
 };
 
@@ -108,6 +112,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 12,
     marginBottom: 2,
     borderRadius: 4,
+    overflow: 'hidden',
   },
   first: {
     borderTopLeftRadius: radii.card,

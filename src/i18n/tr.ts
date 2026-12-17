@@ -12,7 +12,9 @@ const tr: Strings = {
   notSet: 'seçilmedi',
   paste: 'Yapıştır',
   contacts: 'Kişiler',
-  hint: 'Kim aradı? Numarayı yazın, nereden olduğunu görün. İnternetsiz çalışır.',
+  welcome: 'Kim aradı?',
+  welcomeBody: 'Numarayı yazın, nereden olduğunu görün.',
+  worksOffline: 'İnternetsiz çalışır',
 
   recent: 'Son numaralar',
   clear: 'Temizle',
@@ -115,14 +117,17 @@ const tr: Strings = {
   callCardTip: 'Açmadan önce ülke, bölge ve uyarılar.',
   turnOn: 'Aç',
   hideTip: 'İpucunu gizle',
-  cardShowsBody: 'Ülke, bölge ve yerel saati kilit ekranında bile gösterir.',
-  cardRecentBody: 'Arayanları Son numaralar’da, yalnızca bu telefonda tutar.',
+  cardShows: 'Kim arıyor',
+  cardShowsBody: 'Ülke, bölge ve yerel saat',
+  cardRecent: 'Son arayanlar',
+  cardRecentBody: 'Kayıtlı olmayan numaralar, yalnızca bu telefonda',
   cardContactsBody:
     'Kayıtlı olmayan numaralar için. Kişilerinizi sonra ekleyebilirsiniz.',
-  cardWarnsBody:
-    'Sahte, pahalı ve satış numaralarına karşı uyarır ama hepsini yakalayamaz.',
+  cardWarns: 'Uyarılar',
+  cardWarnsBody: 'Birçok sahte, pahalı ve satış araması için',
+  cardPrivate: 'Gizlilik',
   cardPrivateBody:
-    'İnternetsiz çalışır. Aramaları asla yanıtlamaz, engellemez veya kaydetmez.',
+    'İnternetsiz. Aramaları asla yanıtlamaz, engellemez veya kaydetmez',
   oneCallerApp:
     'Truecaller gibi arayan kimliği uygulamalarının yerini alır. Telefonun spam filtresi kapanabilir.',
   callCardReady: 'Aramalara hazır',

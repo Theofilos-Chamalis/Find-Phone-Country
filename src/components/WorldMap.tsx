@@ -13,6 +13,7 @@ import map from '../data/map.json';
 import {repeat, timing} from '../lib/motion';
 import {pinColors} from '../theme';
 import {Appear} from './Appear';
+import {Flag} from './Flag';
 
 type Props = {
   country: string | undefined;
@@ -20,6 +21,7 @@ type Props = {
   height: number;
   focus: {end: number; top: number};
   color: string;
+  flags?: string[];
 };
 
 const WORLD_WIDTH = 1200;
@@ -28,6 +30,8 @@ const FLIGHT_MS = 900;
 const LANDED_AFTER_MS = 520;
 const PULSE_MS = 1500;
 const PULSES = 3;
+const FLAGS_AFTER_MS = 700;
+const NEXT_FLAG_MS = 90;
 
 const points: Partial<Record<string, number[]>> = map.points;
 
@@ -69,7 +73,20 @@ const Pin = () => {
   );
 };
 
-export const WorldMap = ({country, width, height, focus, color}: Props) => {
+const FlagPin = ({country, delay}: {country: string; delay: number}) => (
+  <Appear kind="pop" delay={delay} style={styles.flagPin}>
+    <Flag country={country} size={15} />
+  </Appear>
+);
+
+export const WorldMap = ({
+  country,
+  width,
+  height,
+  focus,
+  color,
+  flags = [],
+}: Props) => {
   const point = country ? points[country] : undefined;
   const left = I18nManager.isRTL ? focus.end : width - focus.end;
   const wholeScale = width / WORLD_WIDTH;
@@ -119,6 +136,26 @@ export const WorldMap = ({country, width, height, focus, color}: Props) => {
           style={styles.image}
         />
       </Animated.View>
+      {flags.map((id, index) => {
+        const [fromLeft, fromTop] = points[id] ?? [];
+        return (
+          <View
+            key={id}
+            style={[
+              styles.focus,
+              {
+                left: fromLeft * width,
+                top: y + fromTop * WORLD_HEIGHT * wholeScale,
+              },
+            ]}
+          >
+            <FlagPin
+              country={id}
+              delay={FLAGS_AFTER_MS + index * NEXT_FLAG_MS}
+            />
+          </View>
+        );
+      })}
       {point && (
         <View style={[styles.focus, {left, top: focus.top}]}>
           <Pin key={country} />
@@ -130,6 +167,7 @@ export const WorldMap = ({country, width, height, focus, color}: Props) => {
 
 const PIN = 18;
 const PULSE = 72;
+const FLAG_PIN = 28;
 
 const styles = StyleSheet.create({
   view: {
@@ -164,6 +202,18 @@ const styles = StyleSheet.create({
     borderColor: pinColors.ring,
     backgroundColor: pinColors.centre,
     elevation: 4,
+  },
+  flagPin: {
+    position: 'absolute',
+    left: -FLAG_PIN / 2,
+    top: -FLAG_PIN / 2,
+    width: FLAG_PIN,
+    height: FLAG_PIN,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: FLAG_PIN / 2,
+    backgroundColor: pinColors.ring,
+    elevation: 3,
   },
   pulse: {
     position: 'absolute',

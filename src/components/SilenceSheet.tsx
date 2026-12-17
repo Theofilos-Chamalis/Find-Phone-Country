@@ -35,8 +35,8 @@ const SilencedCountry = ({id, onRemove}: CountryProps) => {
         icon="x"
         label={strings.removeCountry(name)}
         onPress={onRemove}
-        color={theme.muted}
-        iconSize={18}
+        color={theme.line}
+        iconSize={16}
       />
     </View>
   );

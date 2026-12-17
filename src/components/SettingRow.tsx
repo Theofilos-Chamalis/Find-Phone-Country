@@ -1,7 +1,8 @@
 import React, {type ReactNode} from 'react';
-import {StyleSheet, Switch, Text, View} from 'react-native';
+import {StyleSheet, Text, View} from 'react-native';
 
 import {fonts, radii, useTheme} from '../theme';
+import {Toggle} from './Toggle';
 import {Touchable} from './Touchable';
 
 type Props = {
@@ -43,23 +44,11 @@ export const SettingRow = ({
   );
 };
 
-export const SwitchRow = ({isOn, ...props}: Props & {isOn: boolean}) => {
-  const theme = useTheme();
-  return (
-    <SettingRow {...props} isChecked={isOn}>
-      <View
-        pointerEvents="none"
-        importantForAccessibility="no-hide-descendants"
-      >
-        <Switch
-          value={isOn}
-          thumbColor={theme.thumb}
-          trackColor={{false: theme.line, true: theme.accent}}
-        />
-      </View>
-    </SettingRow>
-  );
-};
+export const SwitchRow = ({isOn, ...props}: Props & {isOn: boolean}) => (
+  <SettingRow {...props} isChecked={isOn}>
+    <Toggle isOn={isOn} />
+  </SettingRow>
+);
 
 const styles = StyleSheet.create({
   row: {

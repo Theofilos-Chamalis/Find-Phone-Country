@@ -112,8 +112,8 @@ export const CallerCard = ({
             onPress={onClose}
             color={callColors.ink}
             pressedColor={callColors.pressed}
-            size={36}
-            iconSize={20}
+            size={30}
+            iconSize={16}
             style={styles.close}
           />
         )}
@@ -180,8 +180,8 @@ const styles = StyleSheet.create({
     color: callColors.faint,
   },
   close: {
-    marginEnd: -8,
-    marginVertical: -3,
+    marginEnd: -4,
+    backgroundColor: callColors.button,
   },
   place: {
     flexDirection: 'row',

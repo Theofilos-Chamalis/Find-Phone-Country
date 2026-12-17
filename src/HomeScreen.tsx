@@ -1,14 +1,9 @@
 import React, {useRef, useState} from 'react';
 import {
-  AccessibilityInfo,
   FlatList,
   Keyboard,
-  LayoutAnimation,
-  Linking,
   StatusBar,
   StyleSheet,
-  Text,
-  ToastAndroid,
   View,
   type TextInputInstance,
 } from 'react-native';
@@ -19,7 +14,6 @@ import {AreaCodesSheet} from './components/AreaCodesSheet';
 import {Appear} from './components/Appear';
 import {CallCardTip} from './components/CallCardTip';
 import {CallSettings} from './components/CallSettings';
-import {Card} from './components/Card';
 import {ChatSheet} from './components/ChatSheet';
 import {ConfirmSheet} from './components/ConfirmSheet';
 import {CountryHero} from './components/CountryHero';
@@ -36,30 +30,25 @@ import {useCallCard} from './hooks/useCallCard';
 import {useChatApps} from './hooks/useChatApps';
 import {useHistory} from './hooks/useHistory';
 import {useHomeCountry} from './hooks/useHomeCountry';
+import {useNumberActions} from './hooks/useNumberActions';
 import {strings} from './i18n';
-import {openChat, type ChatApp} from './lib/chatApps';
+import type {ChatApp} from './lib/chatApps';
 import {getCountry} from './lib/countries';
 import {findNumber} from './lib/findNumber';
 import {forget, forgetAll, rememberLookup} from './lib/historyStore';
 import {ignoreError} from './lib/ignoreError';
-import {linkFor, type AppLink, type LinkAction} from './lib/links';
+import type {AppLink} from './lib/links';
 import {lookup, type Lookup} from './lib/lookup';
 import {formatTyped} from './lib/number';
 import {askForRating} from './lib/rating';
 import {nextText} from './lib/typing';
 import CallCard from './native/NativeCallCard';
 import PhoneTools from './native/NativePhoneTools';
-import {fonts, useTheme} from './theme';
+import {useTheme} from './theme';
 
 const REMEMBER_AFTER = 1500;
 const RATING_AFTER = 6000;
-const COPIED_MS = 2000;
 const OVERLAP = 28;
-
-const remove = (number: string) => {
-  LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-  forget(number);
-};
 
 export const HomeScreen = () => {
   const theme = useTheme();
@@ -75,14 +64,13 @@ export const HomeScreen = () => {
   >();
   const [codes, setCodes] = useState<{country: string; visible: boolean}>();
   const [notice, setNotice] = useState<{text: string; at: number}>();
-  const [copied, setCopied] = useState<string>();
   const result = lookup(text, home);
   const validNumber = result?.status === 'valid' ? result.e164 : undefined;
   const chatApps = useChatApps(result);
-  const showHint = !result && entries?.length === 0;
+  const isWelcoming = !result && entries?.length === 0;
   const showTip = !result && entries !== undefined && callCard.showTip;
   const lastIndex = (entries?.length ?? 0) - 1;
-  const hasCard = result !== undefined || showHint || showTip;
+  const hasCard = result !== undefined || showTip;
 
   const show = (number: string) => {
     Keyboard.dismiss();
@@ -91,6 +79,8 @@ export const HomeScreen = () => {
   };
 
   const tell = (message: string) => setNotice({text: message, at: Date.now()});
+
+  const actions = useNumberActions(tell);
 
   const closeSheet = () => setSheet(undefined);
 
@@ -126,7 +116,6 @@ export const HomeScreen = () => {
     sheet || codes?.visible ? undefined : validNumber,
     () => askForRating(entries?.length ?? 0).catch(ignoreError),
   );
-  useAfter(COPIED_MS, copied, () => setCopied(undefined));
 
   const clear = () => {
     setText('');
@@ -144,20 +133,6 @@ export const HomeScreen = () => {
     }
   };
 
-  const copy = ({e164, international}: Lookup) => {
-    PhoneTools.writeClipboard(international);
-    setCopied(e164);
-    AccessibilityInfo.announceForAccessibility(strings.copied);
-  };
-
-  const open = async (action: LinkAction, found: Lookup) => {
-    try {
-      await Linking.openURL(linkFor(action, found));
-    } catch {
-      tell(strings.noApp);
-    }
-  };
-
   const openCallCard = () =>
     callCard.status === 'blocked'
       ? CallCard.openOverlaySettings()
@@ -165,11 +140,7 @@ export const HomeScreen = () => {
 
   const chatIn = (app: ChatApp, found: Lookup) => {
     closeSheet();
-    if (!openChat(app, found)) {
-      tell(strings.noApp);
-    } else if (app.needsPaste) {
-      ToastAndroid.show(strings.numberCopied(app.name), ToastAndroid.LONG);
-    }
+    actions.chatIn(app, found);
   };
 
   const chat = (found: Lookup) =>
@@ -210,32 +181,27 @@ export const HomeScreen = () => {
             isFirst={index === 0}
             isLast={index === lastIndex}
             onOpen={show}
-            onRemove={remove}
+            onRemove={forget}
           />
         )}
         ListHeaderComponent={
           <>
-            <CountryHero result={result} onShowCodes={showCodes} />
+            <CountryHero
+              result={result}
+              isWelcoming={isWelcoming}
+              onShowCodes={showCodes}
+            />
             <View style={[styles.cards, hasCard && styles.overHero]}>
               {result && (
                 <Result
                   key={`${result.country?.id} ${result.status}`}
                   result={result}
                   home={home}
-                  copied={copied === result.e164}
+                  copied={actions.copied === result.e164}
                   onChat={chatApps.length ? () => chat(result) : undefined}
-                  onCopy={() => copy(result)}
-                  onOpen={action => open(action, result)}
+                  onCopy={() => actions.copy(result)}
+                  onOpen={action => actions.open(action, result)}
                 />
-              )}
-              {showHint && (
-                <Appear>
-                  <Card>
-                    <Text style={[styles.hint, {color: theme.ink}]}>
-                      {strings.hint}
-                    </Text>
-                  </Card>
-                </Appear>
               )}
               {showTip && (
                 <Appear delay={45}>
@@ -322,12 +288,5 @@ const styles = StyleSheet.create({
   },
   overHero: {
     marginTop: -OVERLAP,
-  },
-  hint: {
-    paddingHorizontal: 20,
-    paddingVertical: 18,
-    ...fonts.medium,
-    fontSize: 19,
-    lineHeight: 27,
   },
 });

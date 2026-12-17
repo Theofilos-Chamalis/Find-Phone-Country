@@ -6,6 +6,7 @@ type TimingOptions = {
   duration: number;
   delay?: number;
   easing?: (value: number) => number;
+  useNativeDriver?: boolean;
 };
 
 let isReduced = false;
@@ -19,14 +20,19 @@ AccessibilityInfo.addEventListener('reduceMotionChanged', setReduced);
 export const timing = (
   value: Animated.Value,
   toValue: number,
-  {duration, delay = 0, easing = Easing.out(Easing.cubic)}: TimingOptions,
+  {
+    duration,
+    delay = 0,
+    easing = Easing.out(Easing.cubic),
+    useNativeDriver = true,
+  }: TimingOptions,
 ) =>
   Animated.timing(value, {
     toValue,
     duration: isReduced ? 0 : duration,
     delay: isReduced ? 0 : delay,
     easing,
-    useNativeDriver: true,
+    useNativeDriver,
   });
 
 export const spring = (value: Animated.Value, toValue: number, delay = 0) =>

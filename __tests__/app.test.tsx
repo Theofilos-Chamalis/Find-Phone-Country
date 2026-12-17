@@ -160,7 +160,9 @@ test('removes one recent number, then all of them', async () => {
   await saveHistory('+302310123456', '+4989123456', '+390612345678');
   await render(<App />);
   await fireEvent.press(await screen.findByLabelText('Remove +4989123456'));
-  expect(await savedNumbers()).toEqual(['+302310123456', '+390612345678']);
+  await waitFor(async () =>
+    expect(await savedNumbers()).toEqual(['+302310123456', '+390612345678']),
+  );
   await fireEvent.press(screen.getByLabelText('Clear recent numbers'));
   await fireEvent.press(screen.getAllByText('Clear').at(-1)!);
   await waitFor(async () => expect(await savedNumbers()).toEqual([]));
