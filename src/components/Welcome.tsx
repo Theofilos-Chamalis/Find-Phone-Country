@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
   welcome: {
     alignItems: 'center',
     paddingHorizontal: 24,
-    paddingBottom: 50,
+    paddingBottom: 22,
   },
   title: {
     ...fonts.bold,

@@ -44,11 +44,10 @@ import {askForRating} from './lib/rating';
 import {nextText} from './lib/typing';
 import CallCard from './native/NativeCallCard';
 import PhoneTools from './native/NativePhoneTools';
-import {edges, useTheme} from './theme';
+import {edges, radii, useTheme} from './theme';
 
 const REMEMBER_AFTER = 1500;
 const RATING_AFTER = 6000;
-const OVERLAP = 28;
 
 export const HomeScreen = () => {
   const theme = useTheme();
@@ -68,7 +67,6 @@ export const HomeScreen = () => {
   const isWelcoming = !result && entries?.length === 0;
   const showTip = !result && entries !== undefined && callCard.showTip;
   const lastIndex = (entries?.length ?? 0) - 1;
-  const hasCard = result !== undefined || showTip;
 
   const show = (number: string) => {
     Keyboard.dismiss();
@@ -191,31 +189,33 @@ export const HomeScreen = () => {
               isWelcoming={isWelcoming}
               onShowCodes={showCodes}
             />
-            <View style={[styles.cards, hasCard && styles.overHero]}>
-              {result && (
-                <Result
-                  key={`${result.country?.id} ${result.status}`}
-                  result={result}
-                  home={home}
-                  copied={actions.copied === result.e164}
-                  onChat={chatApps.length ? () => chat(result) : undefined}
-                  onCopy={() => actions.copy(result)}
-                  onOpen={action => actions.open(action, result)}
-                />
-              )}
-              {showTip && (
-                <Appear delay={45}>
-                  <CallCardTip
-                    isBlocked={callCard.status === 'blocked'}
-                    onOpen={openCallCard}
-                    onHide={callCard.hideTip}
+            <View style={[styles.sheet, {backgroundColor: theme.page}]}>
+              <View style={styles.cards}>
+                {result && (
+                  <Result
+                    key={`${result.country?.id} ${result.status}`}
+                    result={result}
+                    home={home}
+                    copied={actions.copied === result.e164}
+                    onChat={chatApps.length ? () => chat(result) : undefined}
+                    onCopy={() => actions.copy(result)}
+                    onOpen={action => actions.open(action, result)}
                   />
-                </Appear>
+                )}
+                {showTip && (
+                  <Appear delay={45}>
+                    <CallCardTip
+                      isBlocked={callCard.status === 'blocked'}
+                      onOpen={openCallCard}
+                      onHide={callCard.hideTip}
+                    />
+                  </Appear>
+                )}
+              </View>
+              {!!entries?.length && (
+                <RecentHeader onClear={() => sheets.open('clear')} />
               )}
             </View>
-            {!!entries?.length && (
-              <RecentHeader onClear={() => sheets.open('clear')} />
-            )}
           </>
         }
       />
@@ -281,7 +281,11 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingHorizontal: edges.box,
   },
-  overHero: {
-    marginTop: -OVERLAP,
+  sheet: {
+    minHeight: radii.sheet,
+    marginTop: -radii.sheet,
+    paddingTop: edges.box,
+    borderTopLeftRadius: radii.sheet,
+    borderTopRightRadius: radii.sheet,
   },
 });

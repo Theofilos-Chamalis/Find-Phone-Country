@@ -131,10 +131,11 @@ const styles = StyleSheet.create({
   place: {
     paddingHorizontal: edges.text,
     paddingTop: 48,
-    paddingBottom: 44,
+    paddingBottom: radii.sheet + edges.box,
   },
   welcome: {
     paddingTop: HEIGHT - 6,
+    paddingBottom: radii.sheet,
   },
   heading: {
     flexDirection: 'row',
