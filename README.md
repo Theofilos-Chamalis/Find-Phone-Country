@@ -55,7 +55,7 @@ These rules can't catch a scammer who uses an ordinary number, and a number with
 
 The app has no list of reported numbers on purpose. In the US complaint records from July to September 2026, 93% of the numbers were reported only once, and fewer than 2% of those from early July were still being reported in late August. Such a list would mostly blame people whose number was faked.
 
-The gear button opens **Settings**. Once the card is on, it has two more choices besides saved contacts:
+The gear button opens **Settings**. Once the card is on, it has two more choices besides saved contacts. Both start off:
 
 - **Silence calls** stops the ringing for likely fake numbers, likely sales calls or countries you choose. The card still appears and the call stays in the call log. The app never blocks or answers a call.
 - **Missed call notifications** show where a missed call came from, on Android 11 or newer. Tap one to open the number in the app.
