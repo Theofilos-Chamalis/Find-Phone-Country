@@ -1,5 +1,5 @@
-import React from 'react';
-import {Animated, StyleSheet, Text, View} from 'react-native';
+import React, {useState} from 'react';
+import {Animated, Pressable, StyleSheet, Text, View} from 'react-native';
 
 import {useCollapse} from '../hooks/useCollapse';
 import {joinDetails, joinPlaces, leftToRight, strings} from '../i18n';
@@ -10,7 +10,6 @@ import {WARNING_TEXTS} from '../lib/warningTexts';
 import {latinFonts, fonts, radii, useTheme} from '../theme';
 import {Flag} from './Flag';
 import {RoundButton} from './RoundButton';
-import {Touchable} from './Touchable';
 
 type Props = {
   entry: HistoryEntry;
@@ -39,6 +38,7 @@ export const HistoryRow = ({
   onRemove,
 }: Props) => {
   const theme = useTheme();
+  const [isPressed, setIsPressed] = useState(false);
   const result = lookup(entry.number, undefined);
   const place = joinPlaces(result?.area, result?.country?.name);
   const calls = describeCalls(entry);
@@ -48,16 +48,18 @@ export const HistoryRow = ({
       onLayout={onLayout}
       style={[
         styles.row,
-        {backgroundColor: theme.card},
+        {backgroundColor: isPressed ? theme.pressed : theme.card},
         isFirst && styles.first,
         isLast && styles.last,
         style,
       ]}
     >
-      <Touchable
+      <Pressable
+        accessibilityRole="button"
         accessibilityHint={strings.showsDetails}
-        pressedScale={0.98}
         onPress={() => onOpen(entry.number)}
+        onPressIn={() => setIsPressed(true)}
+        onPressOut={() => setIsPressed(false)}
         style={styles.main}
       >
         <Flag country={result?.country?.id} size={26} />
@@ -92,7 +94,7 @@ export const HistoryRow = ({
             </Text>
           )}
         </View>
-      </Touchable>
+      </Pressable>
       <RoundButton
         icon="x"
         label={strings.removeRecent(entry.number)}
@@ -130,7 +132,6 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingStart: 16,
     paddingVertical: 10,
-    borderRadius: radii.card,
   },
   texts: {
     flex: 1,

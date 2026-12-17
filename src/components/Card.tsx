@@ -1,17 +1,17 @@
-import React, {type ReactNode} from 'react';
-import {StyleSheet, View, type StyleProp, type ViewStyle} from 'react-native';
+import React, {type ComponentProps, type ReactNode} from 'react';
+import {Animated, StyleSheet} from 'react-native';
 
 import {radii, useTheme} from '../theme';
 
 type Props = {
-  style?: StyleProp<ViewStyle>;
+  style?: ComponentProps<typeof Animated.View>['style'];
   children: ReactNode;
 };
 
 export const Card = ({style, children}: Props) => {
   const theme = useTheme();
   return (
-    <View
+    <Animated.View
       style={[
         styles.card,
         {backgroundColor: theme.card, boxShadow: theme.shadow},
@@ -19,7 +19,7 @@ export const Card = ({style, children}: Props) => {
       ]}
     >
       {children}
-    </View>
+    </Animated.View>
   );
 };
 
