@@ -8,6 +8,7 @@ import {
 } from 'node:fs';
 import {join} from 'node:path';
 
+import {listAreaCodes} from './area-codes.mjs';
 import {pack} from './records.mjs';
 
 const source = process.argv[2];
@@ -99,19 +100,36 @@ const sortedByName = (language, entries, nameOf) => {
   );
 };
 const englishName = countryNamer('en');
-const countries = {};
+const territories = {};
 for (const [tag] of xml.matchAll(/<territory\b[^>]*>/g)) {
   const id = tag.match(/\bid="([A-Z]{2})"/)?.[1];
   const code = tag.match(/countryCode="(\d+)"/)?.[1];
   if (id && code) {
-    countries[id] = {
+    territories[id] = {
       name: englishName(id),
       code,
-      portable: /mobileNumberPortableRegion="true"/.test(tag),
-      ...(/mainCountryForCode="true"/.test(tag) && {main: true}),
+      isPortable: /mobileNumberPortableRegion="true"/.test(tag),
+      isMain: /mainCountryForCode="true"/.test(tag),
+      leadingDigits: tag.match(/leadingDigits="([^"]*)"/)?.[1],
     };
   }
 }
+
+const areaCodes = listAreaCodes(areas, territories);
+writeFileSync(join(out, 'areaCodes.json'), `${JSON.stringify(areaCodes)}\n`);
+
+const countries = Object.fromEntries(
+  Object.entries(territories).map(([id, {name, code, isPortable, isMain}]) => [
+    id,
+    {
+      name,
+      code,
+      portable: isPortable,
+      ...(isMain && {main: true}),
+      ...(areaCodes[id] && {hasAreaCodes: true}),
+    },
+  ]),
+);
 writeFileSync(
   join(out, 'countries.json'),
   `${JSON.stringify(

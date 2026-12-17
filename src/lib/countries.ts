@@ -8,6 +8,7 @@ export type Country = {
   code: string;
   portable: boolean;
   main?: boolean;
+  hasAreaCodes?: boolean;
 };
 
 const table = data as Record<string, Omit<Country, 'id'>>;
