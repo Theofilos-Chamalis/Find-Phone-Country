@@ -19,6 +19,7 @@ import {WorldMap} from './WorldMap';
 type Props = {
   result: Lookup;
   warning: Warning | undefined;
+  isSilenced?: boolean;
   margins?: number;
   onClose?: () => void;
 };
@@ -67,6 +68,7 @@ const Line = ({text}: {text: string}) => (
 export const CallerCard = ({
   result,
   warning,
+  isSilenced,
   margins = DEFAULT_MARGINS,
   onClose,
 }: Props) => {
@@ -101,7 +103,7 @@ export const CallerCard = ({
       />
       <View style={styles.top}>
         <Text maxFontSizeMultiplier={1} style={styles.app}>
-          {displayName}
+          {joinDetails(displayName, isSilenced ? strings.silenced : undefined)}
         </Text>
         {onClose && (
           <RoundButton

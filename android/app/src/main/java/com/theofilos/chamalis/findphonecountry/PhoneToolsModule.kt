@@ -9,9 +9,14 @@ import android.net.Uri
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.telephony.TelephonyManager
 import android.text.format.DateFormat
+import android.view.ViewTreeObserver
+import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
+import com.facebook.react.bridge.ReadableArray
 import com.facebook.react.bridge.UiThreadUtil
+import com.facebook.react.bridge.WritableArray
+import com.google.android.play.core.review.ReviewManagerFactory
 import com.theofilos.chamalis.findphonecountry.specs.NativePhoneToolsSpec
 import java.util.Locale
 import kotlin.concurrent.thread
@@ -55,12 +60,52 @@ class PhoneToolsModule(private val context: ReactApplicationContext) : NativePho
     UiThreadUtil.runOnUiThread { (context.applicationContext as MainApplication).darkMode.isOn = isOn }
   }
 
-  override fun readClipboard(): String =
-      clipboard().primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()
+  override fun readClipboard(promise: Promise) {
+    UiThreadUtil.runOnUiThread { whenFocused { promise.resolve(copiedText()) } }
+  }
 
   override fun writeClipboard(text: String) {
     clipboard().setPrimaryClip(ClipData.newPlainText("Phone number", text))
   }
+
+  override fun findInstalled(packages: ReadableArray): WritableArray =
+      Arguments.fromList(packages.toArrayList().filter { isInstalled(it as String) })
+
+  override fun openApp(packageName: String, url: String?): Boolean {
+    val view = url?.let { Intent(Intent.ACTION_VIEW, Uri.parse(it)).setPackage(packageName) }
+    val launch = context.packageManager.getLaunchIntentForPackage(packageName)
+    return listOfNotNull(view, launch).any(::open)
+  }
+
+  override fun askForRating() {
+    val reviews = ReviewManagerFactory.create(context)
+    reviews.requestReviewFlow().addOnSuccessListener { request ->
+      context.currentActivity?.let { reviews.launchReviewFlow(it, request) }
+    }
+  }
+
+  private fun isInstalled(packageName: String) =
+      runCatching { context.packageManager.getPackageInfo(packageName, 0) }.isSuccess
+
+  private fun open(intent: Intent) =
+      runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+
+  private fun whenFocused(run: () -> Unit) {
+    val view = context.currentActivity?.window?.decorView
+    if (view == null || view.hasWindowFocus()) return run()
+    view.viewTreeObserver.addOnWindowFocusChangeListener(
+        object : ViewTreeObserver.OnWindowFocusChangeListener {
+          override fun onWindowFocusChanged(hasFocus: Boolean) {
+            if (!hasFocus) return
+            view.viewTreeObserver.removeOnWindowFocusChangeListener(this)
+            run()
+          }
+        }
+    )
+  }
+
+  private fun copiedText() =
+      clipboard().primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()
 
   private fun clipboard() = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
 

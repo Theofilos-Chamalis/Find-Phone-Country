@@ -1,11 +1,20 @@
 import storage from '@react-native-async-storage/async-storage';
 
 import {lookup} from './lookup';
+import type {Warning} from './warnings';
 
 export type HistoryEntry = {
   number: string;
   at: number;
+  calls?: number;
+  warning?: Warning;
+  isSilenced?: boolean;
 };
+
+export type IncomingCall = Pick<
+  HistoryEntry,
+  'number' | 'warning' | 'isSilenced'
+>;
 
 const HISTORY_KEY = 'history';
 const LIMIT = 200;
@@ -18,6 +27,26 @@ export const addEntry = (
     0,
     LIMIT,
   );
+
+const find = (entries: HistoryEntry[], wanted: string) =>
+  entries.find(({number}) => number === wanted);
+
+export const addLookup = (
+  entries: HistoryEntry[],
+  number: string,
+  at: number,
+): HistoryEntry[] => addEntry(entries, {...find(entries, number), number, at});
+
+export const addCall = (
+  entries: HistoryEntry[],
+  call: IncomingCall,
+  at: number,
+): HistoryEntry[] =>
+  addEntry(entries, {
+    ...call,
+    at,
+    calls: (find(entries, call.number)?.calls ?? 0) + 1,
+  });
 
 const isEntry = (value: unknown): value is HistoryEntry =>
   typeof value === 'object' &&

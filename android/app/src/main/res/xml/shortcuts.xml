@@ -1,0 +1,22 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:icon="@drawable/ic_shortcut_paste"
+        android:shortcutId="paste"
+        android:shortcutShortLabel="@string/shortcut_paste">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="findphonecountry://paste"
+            android:targetClass="com.theofilos.chamalis.findphonecountry.MainActivity"
+            android:targetPackage="com.theofilos.chamalis.findphonecountry" />
+    </shortcut>
+    <shortcut
+        android:icon="@drawable/ic_shortcut_codes"
+        android:shortcutId="codes"
+        android:shortcutShortLabel="@string/shortcut_codes">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="findphonecountry://codes"
+            android:targetClass="com.theofilos.chamalis.findphonecountry.MainActivity"
+            android:targetPackage="com.theofilos.chamalis.findphonecountry" />
+    </shortcut>
+</shortcuts>

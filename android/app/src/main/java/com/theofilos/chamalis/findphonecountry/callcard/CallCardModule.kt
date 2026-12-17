@@ -1,10 +1,8 @@
 package com.theofilos.chamalis.findphonecountry.callcard
 
-import android.Manifest
 import android.app.role.RoleManager
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
@@ -18,7 +16,8 @@ import com.theofilos.chamalis.findphonecountry.specs.NativeCallCardSpec
 
 class CallCardModule(private val context: ReactApplicationContext) : NativeCallCardSpec(context) {
 
-  private val card = (context.applicationContext as MainApplication).callCard
+  private val app = context.applicationContext as MainApplication
+  private val contacts = SavedContacts(context)
   private val roleRequest = ActivityRequest(context, ROLE_REQUEST)
 
   override fun invalidate() {
@@ -48,9 +47,44 @@ class CallCardModule(private val context: ReactApplicationContext) : NativeCallC
     }
   }
 
-  override fun canSeeContacts(): Boolean =
-      context.checkSelfPermission(Manifest.permission.READ_CONTACTS) ==
-          PackageManager.PERMISSION_GRANTED
+  override fun canSeeContacts(): Boolean = contacts.isAllowed
+
+  override fun getMissedCallsStatus(): String =
+      when {
+        !app.missedCalls.isSupported -> "unsupported"
+        !app.missedCalls.isOn -> "off"
+        !app.missedCalls.canNotify() -> "blocked"
+        else -> "on"
+      }
+
+  override fun setMissedCalls(isOn: Boolean) {
+    app.missedCalls.isOn = isOn
+  }
+
+  override fun describeCall(number: String, title: String, body: String) {
+    runOnUiThread { app.missedCalls.describe(number, title, body) }
+  }
+
+  override fun getSilenceRules(): String = app.callSilencer.rules
+
+  override fun setSilenceRules(rules: String) {
+    app.callSilencer.rules = rules
+  }
+
+  override fun screenCall(number: String, isUnwanted: Boolean, promise: Promise) {
+    val isSaved = runCatching { contacts.include(number) }.getOrDefault(false)
+    runOnUiThread {
+      val isSilenced = app.callSilencer.decide(isUnwanted && !isSaved)
+      if (isSilenced) app.callCard.hideSoon()
+      promise.resolve(
+          when {
+            isSaved -> "saved"
+            isSilenced -> "silenced"
+            else -> "ringing"
+          }
+      )
+    }
+  }
 
   override fun openOverlaySettings() =
       open(
@@ -63,11 +97,11 @@ class CallCardModule(private val context: ReactApplicationContext) : NativeCallC
   override fun openDefaultApps() = open(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
 
   override fun showExample(number: String) {
-    runOnUiThread { card.showExample(number) }
+    runOnUiThread { app.callCard.showExample(number) }
   }
 
   override fun hide() {
-    runOnUiThread(card::hide)
+    runOnUiThread(app.callCard::hide)
   }
 
   private fun open(settings: Intent) {

@@ -1,4 +1,7 @@
 <resources>
     <string name="language">ar</string>
     <string name="process_text">البحث عن الرقم</string>
+    <string name="shortcut_paste">لصق والبحث</string>
+    <string name="shortcut_codes">رموز الدول</string>
+    <string name="missed_calls">المكالمات الفائتة</string>
 </resources>

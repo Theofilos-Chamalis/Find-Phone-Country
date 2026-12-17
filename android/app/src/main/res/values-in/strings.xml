@@ -1,4 +1,7 @@
 <resources>
     <string name="language">id</string>
     <string name="process_text">Cek nomor</string>
+    <string name="shortcut_paste">Tempel dan cek</string>
+    <string name="shortcut_codes">Kode negara</string>
+    <string name="missed_calls">Panggilan tak terjawab</string>
 </resources>

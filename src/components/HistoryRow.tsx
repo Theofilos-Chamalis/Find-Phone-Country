@@ -5,6 +5,7 @@ import {joinDetails, joinPlaces, leftToRight, strings} from '../i18n';
 import type {HistoryEntry} from '../lib/history';
 import {whenSeen} from '../lib/localTime';
 import {lookup} from '../lib/lookup';
+import {WARNING_TEXTS} from '../lib/warningTexts';
 import {latinFonts, fonts, radii, useTheme} from '../theme';
 import {Flag} from './Flag';
 import {RoundButton} from './RoundButton';
@@ -20,6 +21,15 @@ type Props = {
 
 const MAX_FONT_SCALE = 1.15;
 
+const describeCalls = ({calls, warning, isSilenced}: HistoryEntry): string =>
+  calls
+    ? joinDetails(
+        calls === 1 ? strings.calledOnce : strings.called(String(calls)),
+        warning && WARNING_TEXTS[warning].title,
+        isSilenced ? strings.silenced : undefined,
+      )
+    : '';
+
 export const HistoryRow = ({
   entry,
   isFirst,
@@ -30,6 +40,7 @@ export const HistoryRow = ({
   const theme = useTheme();
   const result = lookup(entry.number, undefined);
   const place = joinPlaces(result?.area, result?.country?.name);
+  const calls = describeCalls(entry);
   return (
     <View
       style={[
@@ -65,6 +76,17 @@ export const HistoryRow = ({
           <Text numberOfLines={1} style={[styles.place, {color: theme.muted}]}>
             {joinDetails(place, result?.carrier)}
           </Text>
+          {calls !== '' && (
+            <Text
+              numberOfLines={1}
+              style={[
+                styles.place,
+                {color: entry.warning ? theme.caution : theme.accent},
+              ]}
+            >
+              {calls}
+            </Text>
+          )}
         </View>
       </Touchable>
       <RoundButton

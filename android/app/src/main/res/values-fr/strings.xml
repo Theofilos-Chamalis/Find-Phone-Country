@@ -1,4 +1,7 @@
 <resources>
     <string name="language">fr</string>
     <string name="process_text">Chercher ce numéro</string>
+    <string name="shortcut_paste">Coller et chercher</string>
+    <string name="shortcut_codes">Indicatifs de pays</string>
+    <string name="missed_calls">Appels manqués</string>
 </resources>

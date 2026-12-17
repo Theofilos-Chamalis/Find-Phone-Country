@@ -22,8 +22,11 @@ const fr: Strings = {
   yesterday: 'Hier',
   showsDetails: 'Ouvre les détails',
   removeRecent: number => `Retirer ${number}`,
+  calledOnce: 'A appelé une fois',
+  called: times => `A appelé ${times} fois`,
+  silenced: 'Appel silencieux',
 
-  nothingToPaste: 'Aucun numéro à coller',
+  noNumber: 'Aucun numéro trouvé',
   contactsFailed: 'Impossible d’ouvrir les contacts',
   noApp: 'Aucune appli trouvée',
 
@@ -70,11 +73,24 @@ const fr: Strings = {
   copied: 'Copié',
   search: 'Rechercher',
   searchHint: 'Recherche sur le Web',
+  chat: 'Chat',
+  chatHint: 'Ouvre une appli de chat',
+  chatWith: 'Discuter avec',
+  opensChat: 'Ouvre la discussion',
+  pasteInApp: app => `Copie le numéro. Collez-le dans ${app}.`,
+  numberCopied: app => `Numéro copié. Collez-le dans ${app}.`,
 
   yourCountry: 'Votre pays',
   searchCountries: 'Rechercher un pays',
   countryOrCode: 'Pays ou indicatif',
   noCountry: query => `Aucun résultat pour « ${query} »`,
+  countryCodes: 'Indicatifs de pays',
+  countryCode: 'Indicatif du pays',
+  timeThere: 'Heure sur place',
+  areaCodes: 'Indicatifs régionaux',
+  searchAreaCodes: 'Rechercher un indicatif',
+  cityOrCode: 'Ville ou indicatif',
+  areaCodesOf: name => `Indicatifs régionaux : ${name}`,
 
   about: 'À propos',
   privateTitle: 'Privé et hors ligne',
@@ -84,7 +100,8 @@ const fr: Strings = {
   dataBody:
     'libphonenumber de Google et registres publics des télécoms. L’opérateur a pu changer.',
   selectTitle: 'Dans toutes vos applis',
-  selectBody: 'Sélectionnez un numéro, puis touchez « Chercher ce numéro ».',
+  selectBody:
+    'Sélectionnez un numéro ou partagez un texte, puis touchez « Chercher ce numéro ».',
   sourceCode: 'Code source',
   privacyPolicy: 'Politique de confidentialité',
   writeDeveloper: 'Envoyer un avis',
@@ -100,6 +117,8 @@ const fr: Strings = {
   hideTip: 'Masquer le conseil',
   cardShowsBody:
     'Affiche le pays, la région et l’heure locale, même sur l’écran verrouillé.',
+  cardRecentBody:
+    'Garde les appelants dans Récents, uniquement sur ce téléphone.',
   cardContactsBody:
     'Pour les numéros non enregistrés. Vous pourrez ajouter vos contacts ensuite.',
   cardWarnsBody:
@@ -111,9 +130,24 @@ const fr: Strings = {
   callCardReady: 'Prêt pour les appels',
   callCardReadyBody: 'Glissez pour déplacer. Balayez pour fermer.',
   contactCalls: 'Inclure les contacts enregistrés',
-  contactCallsOff: 'Nécessite l’accès aux contacts. L’appli ne les lit jamais.',
+  contactCallsOff:
+    'Nécessite l’accès aux contacts, uniquement pour voir si l’appelant est enregistré.',
   contactCallsBlocked: 'Touchez, puis autorisez Contacts dans Autorisations.',
   contactCallsOn: 'Pour désactiver, touchez et retirez l’accès aux contacts.',
+  missedCalls: 'Notifications d’appels manqués',
+  missedCallsBody: 'Indique d’où venait un appel manqué.',
+  missedCallsBlocked: 'Touchez, puis autorisez les notifications.',
+  silenceCalls: 'Rendre des appels silencieux',
+  silenceCallsBody: 'Choisissez les appels qui ne sonnent pas.',
+  silenceFake: 'Numéros probablement faux',
+  silenceSales: 'Appels sans doute commerciaux',
+  silenceCountries: 'Pays',
+  addCountry: 'Ajouter un pays',
+  removeCountry: name => `Retirer ${name}`,
+  silenceBody:
+    'Ces appels ne sonnent pas. Vous les voyez toujours, et ils restent dans le journal d’appels.',
+  silenceNote:
+    'Les contacts enregistrés et les numéros masqués sonnent toujours.',
   showExample: 'Essayer',
   turnOff: 'Désactiver dans les paramètres',
   callCardBlocked: 'Dernière étape',
@@ -122,6 +156,8 @@ const fr: Strings = {
   allow: 'Ouvrir les paramètres',
   stillOff: 'Toujours désactivé. Choisissez Find Phone Country.',
   shortNumber: 'Numéro court',
+  missedCall: 'Appel manqué',
+  missedCallFrom: place => `Appel manqué : ${place}`,
   fakeTitle: 'Probablement faux',
   fakeBody: 'Ne donnez ni code ni mot de passe.',
   unverifiedTitle: 'Appelant non vérifié',

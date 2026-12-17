@@ -8,12 +8,27 @@ import com.theofilos.chamalis.findphonecountry.MainApplication
 
 class IncomingCallService : CallScreeningService() {
 
+  private val app
+    get() = application as MainApplication
+
   override fun onScreenCall(call: Call.Details) {
-    respondToCall(call, CallResponse.Builder().build())
     val number = call.handle?.schemeSpecificPart
-    if (!number.isNullOrBlank() && isIncoming(call)) {
-      (application as MainApplication).callCard.showForCall(number, isUnverified(call))
+    if (number.isNullOrBlank() || !isIncoming(call)) {
+      respond(call, isSilenced = false)
+      return
     }
+    if (app.callSilencer.rules.isEmpty()) {
+      respond(call, isSilenced = false)
+    } else {
+      app.callSilencer.waitForDecision { respond(call, it) }
+    }
+    if (!app.callCard.showForCall(number, isUnverified(call))) app.callSilencer.decide(false)
+  }
+
+  private fun respond(call: Call.Details, isSilenced: Boolean) {
+    val response = CallResponse.Builder()
+    if (isSilenced && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) response.setSilenceCall(true)
+    respondToCall(call, response.build())
   }
 
   private fun isIncoming(call: Call.Details) =

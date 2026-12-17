@@ -1,3 +1,4 @@
+import {findNumber, hasWords} from './findNumber';
 import {cleanNumber, formatTyped} from './number';
 
 const MAX_DIGITS = 17;
@@ -9,6 +10,10 @@ export const nextText = (
 ): string => {
   if (!next.trim()) {
     return '';
+  }
+  const found = hasWords(next) ? findNumber(next, home) : undefined;
+  if (found) {
+    return formatTyped(found, home);
   }
   const before = cleanNumber(previous);
   let after = cleanNumber(next);

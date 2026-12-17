@@ -11,9 +11,11 @@ import {useMinute} from '../hooks/useMinute';
 import {joinDetails, leftToRight, strings} from '../i18n';
 import {localTime} from '../lib/localTime';
 import type {Lookup} from '../lib/lookup';
-import {fonts, useTheme} from '../theme';
+import {fonts, radii, useTheme} from '../theme';
 import {Appear} from './Appear';
 import {Flag} from './Flag';
+import {Icon} from './Icon';
+import {Touchable} from './Touchable';
 import {WorldMap} from './WorldMap';
 
 const HEIGHT = 178;
@@ -34,10 +36,16 @@ const TimeThere = ({zones}: {zones: string[]}) => {
   ) : null;
 };
 
-export const CountryHero = ({result}: {result: Lookup | undefined}) => {
+type Props = {
+  result: Lookup | undefined;
+  onShowCodes: (country: string) => void;
+};
+
+export const CountryHero = ({result, onShowCodes}: Props) => {
   const theme = useTheme();
   const {width} = useWindowDimensions();
   const country = result?.country?.id;
+  const hasAreaCodes = result?.country?.hasAreaCodes;
   return (
     <View style={[styles.hero, {backgroundImage: theme.hero}]}>
       <WorldMap
@@ -59,10 +67,17 @@ export const CountryHero = ({result}: {result: Lookup | undefined}) => {
       <View style={[styles.fade, {backgroundImage: theme.heroTop}]} />
       {result && (
         <Appear key={country ?? result.callingCode} style={styles.place}>
-          <View style={styles.heading} accessibilityLiveRegion="polite">
+          <Touchable
+            disabled={!hasAreaCodes}
+            accessibilityRole={hasAreaCodes ? 'button' : 'header'}
+            accessibilityHint={hasAreaCodes ? strings.areaCodes : undefined}
+            accessibilityLiveRegion="polite"
+            pressedColor={theme.headerPressed}
+            onPress={() => country && onShowCodes(country)}
+            style={styles.heading}
+          >
             <Flag country={country} size={38} />
             <Text
-              accessibilityRole="header"
               numberOfLines={1}
               adjustsFontSizeToFit
               minimumFontScale={0.55}
@@ -71,7 +86,10 @@ export const CountryHero = ({result}: {result: Lookup | undefined}) => {
             >
               {nameOf(result)}
             </Text>
-          </View>
+            {hasAreaCodes && (
+              <Icon name="map" color={theme.onHeader} size={20} />
+            )}
+          </Touchable>
           <TimeThere zones={result.timeZones} />
         </Appear>
       )}
@@ -107,7 +125,11 @@ const styles = StyleSheet.create({
   heading: {
     flexDirection: 'row',
     alignItems: 'center',
+    alignSelf: 'flex-start',
     gap: 12,
+    marginHorizontal: -8,
+    paddingHorizontal: 8,
+    borderRadius: radii.control,
   },
   country: {
     flexShrink: 1,

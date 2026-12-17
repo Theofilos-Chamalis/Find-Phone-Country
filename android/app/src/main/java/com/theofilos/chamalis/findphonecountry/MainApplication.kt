@@ -9,6 +9,8 @@ import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.facebook.react.modules.i18nmanager.I18nUtil
 import com.theofilos.chamalis.findphonecountry.callcard.CallCard
+import com.theofilos.chamalis.findphonecountry.callcard.CallSilencer
+import com.theofilos.chamalis.findphonecountry.callcard.MissedCalls
 
 class MainApplication : Application(), ReactApplication {
 
@@ -21,6 +23,10 @@ class MainApplication : Application(), ReactApplication {
   }
 
   val callCard by lazy { CallCard(this, reactHost) }
+
+  val callSilencer by lazy { CallSilencer(this) }
+
+  val missedCalls by lazy { MissedCalls(this) }
 
   val darkMode by lazy { DarkMode(this) }
 

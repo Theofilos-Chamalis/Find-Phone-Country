@@ -1,4 +1,7 @@
 <resources>
     <string name="language">tr</string>
     <string name="process_text">Numarayı sorgula</string>
+    <string name="shortcut_paste">Yapıştır ve sorgula</string>
+    <string name="shortcut_codes">Ülke kodları</string>
+    <string name="missed_calls">Cevapsız aramalar</string>
 </resources>

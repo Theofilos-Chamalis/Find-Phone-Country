@@ -38,4 +38,6 @@ const joinWith =
 
 export const joinDetails = joinWith(' · ');
 
+export const joinFlag = joinWith('  ');
+
 export const joinPlaces = joinWith(isRightToLeft ? '، ' : ', ');

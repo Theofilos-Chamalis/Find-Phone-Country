@@ -1,30 +1,33 @@
 import React, {useState} from 'react';
-import {FlatList, StyleSheet, Text, TextInput, View} from 'react-native';
+import {FlatList, StyleSheet, Text, View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {leftToRight, strings} from '../i18n';
 import {englishName, listCountries} from '../lib/countries';
+import {fold} from '../lib/fold';
 import {latinFonts, fonts, radii, useTheme} from '../theme';
 import {Flag} from './Flag';
 import {Icon} from './Icon';
 import {KeyboardBacking} from './KeyboardBacking';
+import {RoundButton} from './RoundButton';
+import {SearchField} from './SearchField';
 import {Sheet} from './Sheet';
 import {Touchable} from './Touchable';
 
 type Props = {
+  title: string;
   visible: boolean;
-  selected: string | undefined;
+  selected?: string;
   onSelect: (id: string) => void;
+  onShowCodes?: (id: string) => void;
   onClose: () => void;
 };
-
-const fold = (text: string) =>
-  text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 const CountryList = ({
   selected,
   onSelect,
-}: Pick<Props, 'selected' | 'onSelect'>) => {
+  onShowCodes,
+}: Pick<Props, 'selected' | 'onSelect' | 'onShowCodes'>) => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const [countries] = useState(listCountries);
@@ -48,20 +51,12 @@ const CountryList = ({
         .concat(countries.filter(({id}) => id !== selected));
   return (
     <>
-      <View style={[styles.search, {backgroundColor: theme.inset}]}>
-        <Icon name="search" color={theme.muted} size={20} />
-        <TextInput
-          value={query}
-          onChangeText={setQuery}
-          accessibilityLabel={strings.searchCountries}
-          placeholder={strings.countryOrCode}
-          placeholderTextColor={theme.muted}
-          autoCorrect={false}
-          cursorColor={theme.accent}
-          selectionColor={theme.accent}
-          style={[styles.input, {color: theme.ink}]}
-        />
-      </View>
+      <SearchField
+        value={query}
+        onChange={setQuery}
+        label={strings.searchCountries}
+        placeholder={strings.countryOrCode}
+      />
       <FlatList
         data={matches}
         keyExtractor={({id}) => id}
@@ -78,62 +73,71 @@ const CountryList = ({
           </Text>
         }
         renderItem={({item}) => (
-          <Touchable
-            pressedScale={0.98}
-            accessibilityState={{selected: item.id === selected}}
-            onPress={() => onSelect(item.id)}
+          <View
             style={[
               styles.row,
               item.id === selected && {backgroundColor: theme.inset},
             ]}
           >
-            <Flag country={item.id} size={24} />
-            <Text numberOfLines={1} style={[styles.name, {color: theme.ink}]}>
-              {item.name}
-            </Text>
-            <Text style={[styles.code, {color: theme.muted}]}>
-              {leftToRight(`+${item.code}`)}
-            </Text>
-            <View style={styles.check}>
+            <Touchable
+              pressedScale={0.98}
+              accessibilityState={{selected: item.id === selected}}
+              onPress={() => onSelect(item.id)}
+              style={styles.country}
+            >
+              <Flag country={item.id} size={24} />
+              <Text numberOfLines={1} style={[styles.name, {color: theme.ink}]}>
+                {item.name}
+              </Text>
               {item.id === selected && (
                 <Icon name="check" color={theme.ink} size={20} />
               )}
-            </View>
-          </Touchable>
+              <Text style={[styles.code, {color: theme.muted}]}>
+                {leftToRight(`+${item.code}`)}
+              </Text>
+            </Touchable>
+            {onShowCodes && (
+              <View style={styles.codes}>
+                {item.hasAreaCodes && (
+                  <RoundButton
+                    icon="map"
+                    label={strings.areaCodesOf(item.name)}
+                    onPress={() => onShowCodes(item.id)}
+                    color={theme.accent}
+                  />
+                )}
+              </View>
+            )}
+          </View>
         )}
       />
     </>
   );
 };
 
-export const CountrySheet = ({visible, selected, onSelect, onClose}: Props) => (
-  <Sheet fill title={strings.yourCountry} visible={visible} onClose={onClose}>
-    <CountryList selected={selected} onSelect={onSelect} />
+export const CountrySheet = ({
+  title,
+  visible,
+  onClose,
+  ...listProps
+}: Props) => (
+  <Sheet fill title={title} visible={visible} onClose={onClose}>
+    <CountryList {...listProps} />
     <KeyboardBacking />
   </Sheet>
 );
 
 const styles = StyleSheet.create({
-  search: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    marginHorizontal: 16,
-    marginBottom: 8,
-    paddingHorizontal: 16,
-    borderRadius: radii.control,
-  },
-  input: {
-    flex: 1,
-    minHeight: 52,
-    paddingHorizontal: 0,
-    ...fonts.medium,
-    fontSize: 18,
-  },
   list: {
     paddingHorizontal: 8,
   },
   row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: radii.control,
+  },
+  country: {
+    flex: 1,
     minHeight: 56,
     flexDirection: 'row',
     alignItems: 'center',
@@ -151,8 +155,8 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontVariant: ['tabular-nums'],
   },
-  check: {
-    width: 20,
+  codes: {
+    width: 52,
   },
   empty: {
     padding: 16,

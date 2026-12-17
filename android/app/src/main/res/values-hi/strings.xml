@@ -1,4 +1,7 @@
 <resources>
     <string name="language">hi</string>
     <string name="process_text">नंबर खोजें</string>
+    <string name="shortcut_paste">पेस्ट करके खोजें</string>
+    <string name="shortcut_codes">देशों के कोड</string>
+    <string name="missed_calls">मिस्ड कॉल</string>
 </resources>

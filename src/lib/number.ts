@@ -1,7 +1,16 @@
 import {AsYouType, type CountryCode} from 'libphonenumber-js/max';
 
+const OTHER_ZEROS = [0x660, 0x6f0, 0x966];
+
+export const toPlainDigits = (text: string): string =>
+  text.replace(/[٠-٩۰-۹०-९]/g, digit => {
+    const code = digit.charCodeAt(0);
+    const zero = OTHER_ZEROS.find(start => code >= start && code < start + 10);
+    return String(code - (zero ?? code));
+  });
+
 export const cleanNumber = (text: string): string => {
-  const trimmed = text
+  const trimmed = toPlainDigits(text)
     .normalize('NFKC')
     .replace(/^\s*tel:/i, '')
     .trim();

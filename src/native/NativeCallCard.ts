@@ -4,6 +4,12 @@ export interface Spec extends TurboModule {
   getStatus(): string;
   turnOn(): Promise<string>;
   canSeeContacts(): boolean;
+  getMissedCallsStatus(): string;
+  setMissedCalls(isOn: boolean): void;
+  describeCall(number: string, title: string, body: string): void;
+  getSilenceRules(): string;
+  setSilenceRules(rules: string): void;
+  screenCall(number: string, isUnwanted: boolean): Promise<string>;
   openOverlaySettings(): void;
   openDefaultApps(): void;
   showExample(number: string): void;

@@ -26,12 +26,18 @@ class CallCard(private val context: Context, private val reactHost: ReactHost) {
       if (shown != null) keepReactRunning()
     }
 
-  fun showForCall(number: String, isUnverified: Boolean) {
-    if (show(number, isUnverified)) timer.startForCall()
+  fun showForCall(number: String, isUnverified: Boolean): Boolean {
+    val isShown = show(number, isUnverified, isExample = false)
+    if (isShown) timer.startForCall()
+    return isShown
   }
 
   fun showExample(number: String) {
-    if (show(number, isUnverified = false)) timer.startForExample()
+    if (show(number, isUnverified = false, isExample = true)) timer.endSoon()
+  }
+
+  fun hideSoon() {
+    if (shown != null) timer.endSoon()
   }
 
   fun hide() {
@@ -43,7 +49,7 @@ class CallCard(private val context: Context, private val reactHost: ReactHost) {
     if (!isAppInFront) reactHost.onHostPause()
   }
 
-  private fun show(number: String, isUnverified: Boolean): Boolean {
+  private fun show(number: String, isUnverified: Boolean, isExample: Boolean): Boolean {
     hide()
     if (!Settings.canDrawOverlays(context)) return false
     val surface =
@@ -54,6 +60,7 @@ class CallCard(private val context: Context, private val reactHost: ReactHost) {
                 "fitsContent" to true,
                 "number" to number,
                 "isUnverified" to isUnverified,
+                "isExample" to isExample,
             ),
         )
     val layout = createLayout()

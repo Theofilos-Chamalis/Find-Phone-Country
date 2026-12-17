@@ -22,8 +22,11 @@ const de: Strings = {
   yesterday: 'Gestern',
   showsDetails: 'Öffnet die Details',
   removeRecent: number => `${number} entfernen`,
+  calledOnce: '1 Anruf',
+  called: times => `${times} Anrufe`,
+  silenced: 'Stumm geschaltet',
 
-  nothingToPaste: 'Keine Nummer zum Einfügen',
+  noNumber: 'Keine Nummer gefunden',
   contactsFailed: 'Kontakte lassen sich nicht öffnen',
   noApp: 'Keine App gefunden',
 
@@ -70,11 +73,24 @@ const de: Strings = {
   copied: 'Kopiert',
   search: 'Suchen',
   searchHint: 'Sucht im Web',
+  chat: 'Chat',
+  chatHint: 'Öffnet eine Chat-App',
+  chatWith: 'Chatten mit',
+  opensChat: 'Öffnet den Chat',
+  pasteInApp: app => `Kopiert die Nummer. Füge sie in ${app} ein.`,
+  numberCopied: app => `Nummer kopiert. Füge sie in ${app} ein.`,
 
   yourCountry: 'Dein Land',
   searchCountries: 'Länder suchen',
   countryOrCode: 'Land oder Vorwahl',
   noCountry: query => `Kein Treffer für „${query}“`,
+  countryCodes: 'Ländervorwahlen',
+  countryCode: 'Ländervorwahl',
+  timeThere: 'Zeit dort',
+  areaCodes: 'Ortsvorwahlen',
+  searchAreaCodes: 'Ortsvorwahlen suchen',
+  cityOrCode: 'Ort oder Vorwahl',
+  areaCodesOf: name => `Ortsvorwahlen: ${name}`,
 
   about: 'Über die App',
   privateTitle: 'Privat und offline',
@@ -84,7 +100,8 @@ const de: Strings = {
   dataBody:
     'Googles libphonenumber und öffentliche Nummernregister. Anbieter können inzwischen gewechselt haben.',
   selectTitle: 'In jeder App nutzbar',
-  selectBody: 'Markiere eine Nummer und tippe auf „Nummer nachschlagen“.',
+  selectBody:
+    'Markiere eine Nummer oder teile einen Text und tippe auf „Nummer nachschlagen“.',
   sourceCode: 'Quellcode',
   privacyPolicy: 'Datenschutzerklärung',
   writeDeveloper: 'Feedback senden',
@@ -100,6 +117,8 @@ const de: Strings = {
   hideTip: 'Tipp ausblenden',
   cardShowsBody:
     'Zeigt Land, Region und Ortszeit, auch auf dem Sperrbildschirm.',
+  cardRecentBody:
+    'Merkt sich Anrufer unter „Zuletzt gesucht“, nur auf diesem Handy.',
   cardContactsBody:
     'Für nicht gespeicherte Nummern. Kontakte kannst du später hinzufügen.',
   cardWarnsBody:
@@ -111,10 +130,24 @@ const de: Strings = {
   callCardReady: 'Bereit für Anrufe',
   callCardReadyBody: 'Ziehen zum Verschieben, wischen zum Schließen.',
   contactCalls: 'Auch gespeicherte Kontakte',
-  contactCallsOff: 'Braucht Zugriff auf Kontakte. Die App liest sie nie.',
+  contactCallsOff:
+    'Braucht Zugriff auf Kontakte, nur um zu sehen, ob ein Anrufer gespeichert ist.',
   contactCallsBlocked: 'Tippe und erlaube Kontakte unter Berechtigungen.',
   contactCallsOn:
     'Zum Ausschalten tippen und den Zugriff auf Kontakte entfernen.',
+  missedCalls: 'Hinweis bei verpassten Anrufen',
+  missedCallsBody: 'Zeigt, woher ein verpasster Anruf kam.',
+  missedCallsBlocked: 'Tippe und erlaube Benachrichtigungen.',
+  silenceCalls: 'Anrufe stumm schalten',
+  silenceCallsBody: 'Wähle, welche Anrufe nicht klingeln.',
+  silenceFake: 'Wohl gefälschte Nummern',
+  silenceSales: 'Wohl Werbeanrufe',
+  silenceCountries: 'Länder',
+  addCountry: 'Land hinzufügen',
+  removeCountry: name => `${name} entfernen`,
+  silenceBody:
+    'Diese Anrufe klingeln nicht. Du siehst sie trotzdem, auch in der Anrufliste.',
+  silenceNote: 'Gespeicherte Kontakte und unterdrückte Nummern klingeln immer.',
   showExample: 'Ausprobieren',
   turnOff: 'In Einstellungen ausschalten',
   callCardBlocked: 'Letzter Schritt',
@@ -123,6 +156,8 @@ const de: Strings = {
   allow: 'Einstellungen öffnen',
   stillOff: 'Noch aus. Wähle Find Phone Country.',
   shortNumber: 'Kurznummer',
+  missedCall: 'Verpasster Anruf',
+  missedCallFrom: place => `Verpasster Anruf: ${place}`,
   fakeTitle: 'Wohl gefälscht',
   fakeBody: 'Gib keine Codes oder Passwörter weiter.',
   unverifiedTitle: 'Anrufer nicht bestätigt',

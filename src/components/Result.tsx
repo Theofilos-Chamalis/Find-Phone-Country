@@ -18,6 +18,7 @@ type Props = {
   result: Lookup;
   home: string | undefined;
   copied: boolean;
+  onChat?: () => void;
   onCopy: () => void;
   onOpen: (action: LinkAction) => void;
 };
@@ -61,7 +62,14 @@ const Details = ({result, home}: Pick<Props, 'result' | 'home'>) => {
   );
 };
 
-export const Result = ({result, home, copied, onCopy, onOpen}: Props) => {
+export const Result = ({
+  result,
+  home,
+  copied,
+  onChat,
+  onCopy,
+  onOpen,
+}: Props) => {
   const theme = useTheme();
   const {status} = result;
   return (
@@ -84,7 +92,12 @@ export const Result = ({result, home, copied, onCopy, onOpen}: Props) => {
       </Appear>
       {status === 'valid' && (
         <Appear delay={90}>
-          <ResultActions copied={copied} onCopy={onCopy} onOpen={onOpen} />
+          <ResultActions
+            copied={copied}
+            onChat={onChat}
+            onCopy={onCopy}
+            onOpen={onOpen}
+          />
         </Appear>
       )}
     </View>

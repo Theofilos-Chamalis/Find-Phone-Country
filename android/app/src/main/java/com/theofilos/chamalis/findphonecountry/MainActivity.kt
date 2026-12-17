@@ -15,7 +15,7 @@ class MainActivity : ReactActivity() {
       DefaultReactActivityDelegate(this, mainComponentName)
 
   override fun onCreate(savedInstanceState: Bundle?) {
-    intent = asLookupLink(intent)
+    intent = if (isReopened(intent)) Intent(this, javaClass) else asLookupLink(intent)
     super.onCreate(null)
   }
 
@@ -36,11 +36,21 @@ class MainActivity : ReactActivity() {
   private val callCard
     get() = (application as MainApplication).callCard
 
+  private fun isReopened(intent: Intent) =
+      intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+
   private fun asLookupLink(intent: Intent): Intent {
-    if (intent.action != Intent.ACTION_PROCESS_TEXT) return intent
-    val text = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString().orEmpty()
-    return Intent(intent)
-        .setAction(Intent.ACTION_VIEW)
-        .setData(Uri.parse("findphonecountry://lookup?number=" + Uri.encode(text)))
+    val text =
+        when (intent.action) {
+          Intent.ACTION_PROCESS_TEXT -> intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)
+          Intent.ACTION_SEND -> intent.getCharSequenceExtra(Intent.EXTRA_TEXT)
+          else -> return intent
+        }
+    return Intent(intent).setAction(Intent.ACTION_VIEW).setData(lookupLink(text?.toString().orEmpty()))
+  }
+
+  companion object {
+    fun lookupLink(text: String): Uri =
+        Uri.parse("findphonecountry://lookup?number=" + Uri.encode(text))
   }
 }

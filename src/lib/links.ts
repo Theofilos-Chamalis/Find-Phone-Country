@@ -14,9 +14,16 @@ const URLS: Record<LinkAction, (result: Lookup) => string> = {
 export const linkFor = (action: LinkAction, result: Lookup): string =>
   URLS[action](result);
 
-export const numberFromLink = (
+export type AppLink =
+  {page: 'lookup'; text: string} | {page: 'paste'} | {page: 'codes'};
+
+export const readAppLink = (
   url: string | null | undefined,
-): string | undefined => {
-  const value = url?.match(/^findphonecountry:\/\/lookup\?number=(.*)$/)?.[1];
-  return value && decodeURIComponent(value);
+): AppLink | undefined => {
+  const [, page, text] =
+    url?.match(/^findphonecountry:\/\/(\w+)(?:\?number=(.*))?$/) ?? [];
+  if (page === 'lookup' && text) {
+    return {page, text: decodeURIComponent(text)};
+  }
+  return page === 'paste' || page === 'codes' ? {page} : undefined;
 };

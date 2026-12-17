@@ -10,6 +10,7 @@ import {Touchable} from './Touchable';
 
 type Props = {
   copied: boolean;
+  onChat?: () => void;
   onCopy: () => void;
   onOpen: (action: LinkAction) => void;
 };
@@ -31,6 +32,9 @@ const ActionButton = ({icon, label, hint, onPress}: ActionButtonProps) => {
         </Appear>
       </View>
       <Text
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.7}
         maxFontSizeMultiplier={1.4}
         style={[styles.label, {color: theme.ink}]}
       >
@@ -40,7 +44,7 @@ const ActionButton = ({icon, label, hint, onPress}: ActionButtonProps) => {
   );
 };
 
-export const ResultActions = ({copied, onCopy, onOpen}: Props) => {
+export const ResultActions = ({copied, onChat, onCopy, onOpen}: Props) => {
   return (
     <View style={styles.row}>
       <ActionButton
@@ -55,6 +59,14 @@ export const ResultActions = ({copied, onCopy, onOpen}: Props) => {
         hint={strings.messageHint}
         onPress={() => onOpen('message')}
       />
+      {onChat && (
+        <ActionButton
+          icon="message_circle"
+          label={strings.chat}
+          hint={strings.chatHint}
+          onPress={onChat}
+        />
+      )}
       <ActionButton
         icon={copied ? 'check' : 'copy'}
         label={copied ? strings.copied : strings.copy}

@@ -10,6 +10,8 @@ export type IconName =
   | 'contact_round'
   | 'copy'
   | 'info'
+  | 'map'
+  | 'message_circle'
   | 'message_square'
   | 'moon'
   | 'phone'

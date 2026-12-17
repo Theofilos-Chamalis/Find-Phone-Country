@@ -1,4 +1,7 @@
 <resources>
     <string name="language">ru</string>
     <string name="process_text">Проверить номер</string>
+    <string name="shortcut_paste">Вставить и найти</string>
+    <string name="shortcut_codes">Коды стран</string>
+    <string name="missed_calls">Пропущенные вызовы</string>
 </resources>

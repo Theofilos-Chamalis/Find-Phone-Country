@@ -2,4 +2,7 @@
     <string name="app_name" translatable="false">Find Phone Country</string>
     <string name="language">en</string>
     <string name="process_text">Look up number</string>
+    <string name="shortcut_paste">Paste and look up</string>
+    <string name="shortcut_codes">Country codes</string>
+    <string name="missed_calls">Missed calls</string>
 </resources>

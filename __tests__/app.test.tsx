@@ -7,7 +7,7 @@ import {
   waitFor,
 } from '@testing-library/react-native';
 import React from 'react';
-import {Linking} from 'react-native';
+import {Linking, ToastAndroid} from 'react-native';
 
 import App from '../src/App';
 import PhoneTools from '../src/native/NativePhoneTools';
@@ -25,6 +25,16 @@ const savedNumbers = async () =>
 
 const type = (text: string) =>
   fireEvent.changeText(screen.getByLabelText('Phone number'), text);
+
+const openWith = (text: string) =>
+  jest
+    .spyOn(Linking, 'getInitialURL')
+    .mockResolvedValue(
+      `findphonecountry://lookup?number=${encodeURIComponent(text)}`,
+    );
+
+const installChatApps = (...packages: string[]) =>
+  jest.mocked(PhoneTools.findInstalled).mockReturnValueOnce(packages);
 
 beforeEach(async () => {
   await storage.clear();
@@ -99,12 +109,44 @@ test('opens the phone, messages and web search', async () => {
 
 test('pastes numbers and refuses other text', async () => {
   await render(<App />);
-  jest.mocked(PhoneTools.readClipboard).mockReturnValueOnce('hello');
+  jest.mocked(PhoneTools.readClipboard).mockResolvedValueOnce('hello');
   await fireEvent.press(screen.getByText('Paste'));
-  expect(screen.getByText('No number to paste')).toBeOnTheScreen();
-  jest.mocked(PhoneTools.readClipboard).mockReturnValueOnce('+4989123456');
+  expect(await screen.findByText('No number found')).toBeOnTheScreen();
+  jest.mocked(PhoneTools.readClipboard).mockResolvedValueOnce('+4989123456');
   await fireEvent.press(screen.getByText('Paste'));
-  expect(screen.getByText('Germany')).toBeOnTheScreen();
+  expect(await screen.findByText('Germany')).toBeOnTheScreen();
+});
+
+test('finds the number inside a shared message', async () => {
+  openWith('Room 12, call +49 89 123456 after 18:00');
+  await render(<App />);
+  expect(await screen.findByText('Germany')).toBeOnTheScreen();
+});
+
+test('says so when a shared message has no number', async () => {
+  openWith('See you at 5');
+  await render(<App />);
+  expect(await screen.findByText('No number found')).toBeOnTheScreen();
+});
+
+test('pastes and looks up from the app’s shortcut', async () => {
+  jest
+    .spyOn(Linking, 'getInitialURL')
+    .mockResolvedValue('findphonecountry://paste');
+  jest.mocked(PhoneTools.readClipboard).mockResolvedValueOnce('+4989123456');
+  await render(<App />);
+  expect(await screen.findByText('Germany')).toBeOnTheScreen();
+});
+
+test('opens the country codes from the app’s shortcut', async () => {
+  jest
+    .spyOn(Linking, 'getInitialURL')
+    .mockResolvedValue('findphonecountry://codes');
+  await render(<App />);
+  expect(await screen.findByText('Country codes')).toBeOnTheScreen();
+  await fireEvent.press(screen.getByText('Albania'));
+  expect(screen.getByText('Country code')).toBeOnTheScreen();
+  expect(await storage.getItem('home')).toBeNull();
 });
 
 test('looks up the chosen contact', async () => {
@@ -138,4 +180,51 @@ test('switches between light and dark', async () => {
   await render(<App />);
   await fireEvent.press(await screen.findByLabelText('Dark mode'));
   expect(PhoneTools.setDarkMode).toHaveBeenCalledWith(true);
+});
+
+test('lists the area codes of a country', async () => {
+  await render(<App />);
+  await fireEvent.press(screen.getByLabelText('Greece. Change country'));
+  expect(screen.queryByLabelText('Area codes of France')).toBeNull();
+  await fireEvent.press(screen.getByLabelText('Area codes of Greece'));
+  expect(screen.getByText('Time there')).toBeOnTheScreen();
+  await fireEvent.changeText(
+    screen.getByLabelText('Search area codes'),
+    'thessal',
+  );
+  expect(screen.getByText('Thessaloniki')).toBeOnTheScreen();
+  expect(screen.queryByText('Corfu')).toBeNull();
+  expect(await storage.getItem('home')).toBeNull();
+});
+
+test('offers no chat without a chat app', async () => {
+  await render(<App />);
+  await type('+306971234567');
+  expect(screen.getByText('Copy')).toBeOnTheScreen();
+  expect(screen.queryByText('Chat')).toBeNull();
+});
+
+test('opens the only chat app at once', async () => {
+  installChatApps('com.whatsapp');
+  await render(<App />);
+  await type('+306971234567');
+  await fireEvent.press(screen.getByText('Chat'));
+  expect(PhoneTools.openApp).toHaveBeenCalledWith(
+    'com.whatsapp',
+    'https://wa.me/306971234567',
+  );
+});
+
+test('lets people with several chat apps choose', async () => {
+  installChatApps('com.viber.voip', 'com.tencent.mm', 'com.zing.zalo');
+  await render(<App />);
+  await type('+306971234567');
+  await fireEvent.press(screen.getByText('Chat'));
+  expect(screen.getByText('Viber')).toBeOnTheScreen();
+  expect(screen.queryByText('Zalo')).toBeNull();
+  const toast = jest.spyOn(ToastAndroid, 'show').mockReturnValueOnce();
+  await fireEvent.press(screen.getByText('WeChat'));
+  expect(toast.mock.calls[0][0]).toContain('WeChat');
+  expect(PhoneTools.writeClipboard).toHaveBeenCalledWith('+306971234567');
+  expect(PhoneTools.openApp).toHaveBeenCalledWith('com.tencent.mm', null);
 });

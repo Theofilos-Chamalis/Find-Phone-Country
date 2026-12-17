@@ -1,4 +1,7 @@
 <resources>
     <string name="language">de</string>
     <string name="process_text">Nummer nachschlagen</string>
+    <string name="shortcut_paste">Einfügen und suchen</string>
+    <string name="shortcut_codes">Ländervorwahlen</string>
+    <string name="missed_calls">Verpasste Anrufe</string>
 </resources>

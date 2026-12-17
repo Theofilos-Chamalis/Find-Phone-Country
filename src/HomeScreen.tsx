@@ -8,16 +8,19 @@ import {
   StatusBar,
   StyleSheet,
   Text,
+  ToastAndroid,
   View,
   type TextInputInstance,
 } from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {AboutSheet} from './components/AboutSheet';
+import {AreaCodesSheet} from './components/AreaCodesSheet';
 import {Appear} from './components/Appear';
-import {CallCardSheet} from './components/CallCardSheet';
 import {CallCardTip} from './components/CallCardTip';
+import {CallSettings} from './components/CallSettings';
 import {Card} from './components/Card';
+import {ChatSheet} from './components/ChatSheet';
 import {ConfirmSheet} from './components/ConfirmSheet';
 import {CountryHero} from './components/CountryHero';
 import {CountrySheet} from './components/CountrySheet';
@@ -28,22 +31,34 @@ import {NumberPanel} from './components/NumberPanel';
 import {RecentHeader} from './components/RecentHeader';
 import {Result} from './components/Result';
 import {useAfter} from './hooks/useAfter';
+import {useAppLink} from './hooks/useAppLink';
 import {useCallCard} from './hooks/useCallCard';
+import {useChatApps} from './hooks/useChatApps';
 import {useHistory} from './hooks/useHistory';
 import {useHomeCountry} from './hooks/useHomeCountry';
-import {useSharedNumber} from './hooks/useSharedNumber';
 import {strings} from './i18n';
+import {openChat, type ChatApp} from './lib/chatApps';
 import {getCountry} from './lib/countries';
-import {linkFor, type LinkAction} from './lib/links';
+import {findNumber} from './lib/findNumber';
+import {forget, forgetAll, rememberLookup} from './lib/historyStore';
+import {ignoreError} from './lib/ignoreError';
+import {linkFor, type AppLink, type LinkAction} from './lib/links';
 import {lookup, type Lookup} from './lib/lookup';
 import {formatTyped} from './lib/number';
+import {askForRating} from './lib/rating';
 import {nextText} from './lib/typing';
 import PhoneTools from './native/NativePhoneTools';
 import {fonts, useTheme} from './theme';
 
 const REMEMBER_AFTER = 1500;
+const RATING_AFTER = 6000;
 const COPIED_MS = 2000;
 const OVERLAP = 28;
+
+const remove = (number: string) => {
+  LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+  forget(number);
+};
 
 export const HomeScreen = () => {
   const theme = useTheme();
@@ -52,14 +67,17 @@ export const HomeScreen = () => {
   const list = useRef<FlatList>(null);
   const [home, chooseHome] = useHomeCountry();
   const callCard = useCallCard();
-  const {entries, remember, forget, forgetAll} = useHistory();
+  const entries = useHistory();
   const [text, setText] = useState('');
   const [sheet, setSheet] = useState<
-    'country' | 'about' | 'clear' | 'callCard'
+    'country' | 'codes' | 'chat' | 'about' | 'clear' | 'callCard'
   >();
+  const [codes, setCodes] = useState<{country: string; visible: boolean}>();
   const [notice, setNotice] = useState<{text: string; at: number}>();
   const [copied, setCopied] = useState<string>();
   const result = lookup(text, home);
+  const validNumber = result?.status === 'valid' ? result.e164 : undefined;
+  const chatApps = useChatApps(result);
   const showHint = !result && entries?.length === 0;
   const showTip = !result && entries !== undefined && callCard.showTip;
   const lastIndex = (entries?.length ?? 0) - 1;
@@ -75,26 +93,43 @@ export const HomeScreen = () => {
 
   const closeSheet = () => setSheet(undefined);
 
-  useSharedNumber(show);
+  const showCodes = (country: string) => setCodes({country, visible: true});
+
+  const hideCodes = () => setCodes(codes && {...codes, visible: false});
+
+  const lookUp = (shared: string) => {
+    const number = findNumber(shared, home);
+    if (number) {
+      show(number);
+    } else {
+      tell(strings.noNumber);
+    }
+  };
+
+  const paste = () => PhoneTools.readClipboard().then(lookUp, ignoreError);
+
+  const follow = (link: AppLink) => {
+    hideCodes();
+    setSheet(link.page === 'codes' ? 'codes' : undefined);
+    if (link.page === 'lookup') {
+      lookUp(link.text);
+    } else if (link.page === 'paste') {
+      paste();
+    }
+  };
+
+  useAppLink(follow);
+  useAfter(REMEMBER_AFTER, validNumber, rememberLookup);
   useAfter(
-    REMEMBER_AFTER,
-    result?.status === 'valid' ? result.e164 : undefined,
-    remember,
+    RATING_AFTER,
+    sheet || codes?.visible ? undefined : validNumber,
+    () => askForRating(entries?.length ?? 0).catch(ignoreError),
   );
   useAfter(COPIED_MS, copied, () => setCopied(undefined));
 
   const clear = () => {
     setText('');
     input.current?.focus();
-  };
-
-  const paste = () => {
-    const pasted = PhoneTools.readClipboard();
-    if (pasted.replace(/\D/g, '').length >= 3) {
-      show(pasted);
-    } else {
-      tell(strings.nothingToPaste);
-    }
   };
 
   const pickContact = async () => {
@@ -122,10 +157,17 @@ export const HomeScreen = () => {
     }
   };
 
-  const remove = (number: string) => {
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    forget(number);
+  const chatIn = (app: ChatApp, found: Lookup) => {
+    closeSheet();
+    if (!openChat(app, found)) {
+      tell(strings.noApp);
+    } else if (app.needsPaste) {
+      ToastAndroid.show(strings.numberCopied(app.name), ToastAndroid.LONG);
+    }
   };
+
+  const chat = (found: Lookup) =>
+    chatApps.length === 1 ? chatIn(chatApps[0], found) : setSheet('chat');
 
   const changeCountry = (id: string) => {
     chooseHome(id);
@@ -167,7 +209,7 @@ export const HomeScreen = () => {
         )}
         ListHeaderComponent={
           <>
-            <CountryHero result={result} />
+            <CountryHero result={result} onShowCodes={showCodes} />
             <View style={[styles.cards, hasCard && styles.overHero]}>
               {result && (
                 <Result
@@ -175,6 +217,7 @@ export const HomeScreen = () => {
                   result={result}
                   home={home}
                   copied={copied === result.e164}
+                  onChat={chatApps.length ? () => chat(result) : undefined}
                   onCopy={() => copy(result)}
                   onOpen={action => open(action, result)}
                 />
@@ -205,10 +248,30 @@ export const HomeScreen = () => {
       />
       <KeyboardBacking />
       <CountrySheet
+        title={strings.yourCountry}
         visible={sheet === 'country'}
         selected={home}
         onClose={closeSheet}
         onSelect={changeCountry}
+        onShowCodes={showCodes}
+      />
+      <CountrySheet
+        title={strings.countryCodes}
+        visible={sheet === 'codes'}
+        onClose={closeSheet}
+        onSelect={showCodes}
+        onShowCodes={showCodes}
+      />
+      <AreaCodesSheet
+        country={codes?.country}
+        visible={codes?.visible ?? false}
+        onClose={hideCodes}
+      />
+      <ChatSheet
+        visible={sheet === 'chat'}
+        apps={chatApps}
+        onChoose={app => result && chatIn(app, result)}
+        onClose={closeSheet}
       />
       <AboutSheet
         visible={sheet === 'about'}
@@ -216,7 +279,7 @@ export const HomeScreen = () => {
         onCallCard={() => setSheet('callCard')}
         onClose={closeSheet}
       />
-      <CallCardSheet
+      <CallSettings
         visible={sheet === 'callCard'}
         status={callCard.status}
         onTurnOn={callCard.turnOn}

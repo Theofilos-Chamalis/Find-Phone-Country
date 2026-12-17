@@ -13,8 +13,9 @@ class CallCardTimer(context: Context, private val onEnd: () -> Unit) {
   private var hasSeenCall = false
   private var endsAt = 0L
 
-  fun startForExample() {
-    handler.postDelayed(onEnd, EXAMPLE_MS)
+  fun endSoon() {
+    stop()
+    handler.postDelayed(onEnd, SHORT_MS)
   }
 
   fun startForCall() {
@@ -40,7 +41,7 @@ class CallCardTimer(context: Context, private val onEnd: () -> Unit) {
   private fun afterAnswering() = SystemClock.elapsedRealtime() + AFTER_ANSWER_MS
 
   private companion object {
-    const val EXAMPLE_MS = 10_000L
+    const val SHORT_MS = 10_000L
     const val LONGEST_RING_MS = 45_000L
     const val AFTER_ANSWER_MS = 6_000L
     const val CHECK_MS = 400L

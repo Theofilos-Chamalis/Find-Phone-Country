@@ -10,12 +10,16 @@ import {Button} from './Button';
 import {CallerCard} from './CallerCard';
 import {ContactCalls} from './ContactCalls';
 import {Facts, type Fact} from './Facts';
+import {MissedCalls} from './MissedCalls';
+import {SettingRow} from './SettingRow';
 import {Sheet} from './Sheet';
 
 type Props = {
   visible: boolean;
   status: CallCardStatus;
+  isSilencing: boolean;
   onTurnOn: () => Promise<CallCardStatus>;
+  onSilence: () => void;
   onClose: () => void;
 };
 
@@ -34,6 +38,7 @@ const OFFER_FACTS: Fact[] = [
   {body: strings.cardShowsBody},
   {body: strings.cardWarnsBody},
   {body: strings.cardPrivateBody},
+  {body: strings.cardRecentBody},
   {body: strings.cardContactsBody},
 ];
 
@@ -72,7 +77,14 @@ const TurnOn = ({onTurnOn}: Pick<Props, 'onTurnOn'>) => {
   );
 };
 
-export const CallCardSheet = ({visible, status, onTurnOn, onClose}: Props) => {
+export const CallCardSheet = ({
+  visible,
+  status,
+  isSilencing,
+  onTurnOn,
+  onSilence,
+  onClose,
+}: Props) => {
   const theme = useTheme();
   return (
     <Sheet title={TITLES[status]} visible={visible} onClose={onClose}>
@@ -85,7 +97,21 @@ export const CallCardSheet = ({visible, status, onTurnOn, onClose}: Props) => {
         ) : (
           <Facts facts={status === 'on' ? READY_FACTS : OFFER_FACTS} />
         )}
-        {status === 'on' && <ContactCalls />}
+        {status === 'on' && (
+          <>
+            <ContactCalls />
+            <MissedCalls />
+            <SettingRow
+              title={strings.silenceCalls}
+              body={strings.silenceCallsBody}
+              onPress={onSilence}
+            >
+              <Text style={[styles.state, {color: theme.accent}]}>
+                {isSilencing ? strings.on : strings.off}
+              </Text>
+            </SettingRow>
+          </>
+        )}
       </ScrollView>
       <View style={styles.footer}>
         {status === 'off' && <TurnOn onTurnOn={onTurnOn} />}
@@ -138,6 +164,11 @@ const styles = StyleSheet.create({
     lineHeight: 25,
     paddingHorizontal: 4,
     paddingVertical: 4,
+  },
+  state: {
+    ...fonts.bold,
+    fontSize: 17,
+    lineHeight: 24,
   },
   footer: {
     gap: 10,
