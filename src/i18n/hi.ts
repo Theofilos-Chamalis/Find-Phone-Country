@@ -12,7 +12,7 @@ const hi: Strings = {
   notSet: 'सेट नहीं है',
   paste: 'पेस्ट करें',
   contacts: 'संपर्क',
-  welcome: 'किसका कॉल आया?',
+  welcome: 'किसकी कॉल आई?',
   welcomeBody: 'नंबर लिखें और जानें कि वह कहाँ का है।',
   worksOffline: 'बिना इंटरनेट के चलता है',
 
@@ -99,7 +99,7 @@ const hi: Strings = {
   privateBody: 'ऐप इंटरनेट से नहीं जुड़ता, इसलिए आपके नंबर इसी फ़ोन में रहते हैं।',
   dataTitle: 'डेटा के स्रोत',
   dataBody:
-    'Google का libphonenumber और दूरसंचार के सार्वजनिक रजिस्टर। ऑपरेटर बदल चुका हो सकता है।',
+    'Google का libphonenumber, GeoNames, Wikidata और दूरसंचार के सार्वजनिक रजिस्टर। ऑपरेटर बदल चुका हो सकता है।',
   selectTitle: 'किसी भी ऐप में इस्तेमाल करें',
   selectBody: 'नंबर चुनें या टेक्स्ट शेयर करें, फिर “नंबर खोजें” पर टैप करें।',
   sourceCode: 'सोर्स कोड',
@@ -121,7 +121,7 @@ const hi: Strings = {
   cardRecentBody: 'जो नंबर सेव नहीं हैं, सिर्फ़ इसी फ़ोन पर',
   cardContactsBody: 'जो नंबर सेव नहीं हैं, उनके लिए। संपर्क बाद में जोड़ सकते हैं।',
   cardWarns: 'चेतावनी',
-  cardWarnsBody: 'कई नकली, महंगे और बिक्री वाले कॉल पर',
+  cardWarnsBody: 'कई नकली, महँगी और बिक्री वाली कॉल पर',
   cardPrivate: 'निजी',
   cardPrivateBody: 'बिना इंटरनेट के। कॉल न उठाता है, न रोकता है, न रिकॉर्ड करता है',
   oneCallerApp:
@@ -160,7 +160,7 @@ const hi: Strings = {
   fakeBody: 'कोड या पासवर्ड न बताएँ।',
   unverifiedTitle: 'कॉलर की पुष्टि नहीं हुई',
   unverifiedBody: 'यह नंबर नकली हो सकता है।',
-  expensiveTitle: 'वापस कॉल करना महंगा है',
+  expensiveTitle: 'वापस कॉल करना महँगा है',
   expensiveBody: 'सामान्य से बहुत ज़्यादा ख़र्च हो सकता है।',
   salesTitle: 'शायद बिक्री वाली कॉल',
   salesBody: 'बिक्री और स्वचालित कॉल के लिए।',

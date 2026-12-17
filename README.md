@@ -88,6 +88,7 @@ Version 5 is built with React Native 0.89 and TypeScript.
 | :------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Number parsing and validation                                 | [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js)                                                                                                                                   |
 | Areas, area codes, carriers and time zones                    | Google's [libphonenumber](https://github.com/google/libphonenumber) data, packed by [`scripts/build-data.mjs`](scripts/build-data.mjs)                                                                     |
+| Area names in other languages                                 | [Wikidata](https://www.wikidata.org) labels, matched through [GeoNames](https://www.geonames.org) by [`scripts/build-places.mjs`](scripts/build-places.mjs). Names it can't match stay in English          |
 | US and Canadian numbers held by VoIP companies                | Public [NANPA](https://nanpa.com/reports/thousands-block-reports/region) and [CNAC](https://www.cnac.ca/co_codes/co_code_status.htm) records, packed by [`scripts/build-voip.mjs`](scripts/build-voip.mjs) |
 | European numbers held by rental companies                     | The public registers of six regulators, packed by [`scripts/build-renters.mjs`](scripts/build-renters.mjs). The companies are in [`numberRenters.json`](src/lib/numberRenters.json)                        |
 | The world map                                                 | Public domain [Natural Earth](https://www.naturalearthdata.com) shapes, drawn by [`scripts/build-map.mjs`](scripts/build-map.mjs)                                                                          |
@@ -126,6 +127,12 @@ git clone --depth 1 https://github.com/google/libphonenumber.git ../libphonenumb
 npm run data -- ../libphonenumber
 ```
 
+For area names in other languages, put `admin1CodesASCII.txt` and the unzipped `cities500.txt` and `alternateNamesV2.txt` from [GeoNames](https://download.geonames.org/export/dump/) in one folder and run this. It asks Wikidata for the names, which takes about 15 minutes:
+
+```bash
+npm run data:places -- <folder>
+```
+
 For US and Canadian numbers, download the augmented file with all thousands-blocks from [NANPA](https://nanpa.com/reports/thousands-block-reports/region) and the file with all area codes from [CNAC](https://www.cnac.ca/co_codes/co_code_status.htm), unzip them and run:
 
 ```bash
@@ -158,7 +165,7 @@ The current data is from libphonenumber 9.0.45 and the registers as of 16 Decemb
 
 ## Credits
 
-Phone data © Google, Apache 2.0. US and Canadian records from NANPA and CNAC. European records from Arcep (Licence Ouverte), BNetzA, EETT, ACM, CNMC and Ofcom. Map made with Natural Earth. Icons by [Lucide](https://lucide.dev), ISC. Typeface: IBM Plex Sans Condensed, SIL Open Font License.
+Phone data © Google, Apache 2.0. Place names from Wikidata (CC0) and GeoNames (CC BY 4.0). US and Canadian records from NANPA and CNAC. European records from Arcep (Licence Ouverte), BNetzA, EETT, ACM, CNMC and Ofcom. Map made with Natural Earth. Icons by [Lucide](https://lucide.dev), ISC. Typeface: IBM Plex Sans Condensed, SIL Open Font License.
 
 ## Licence
 

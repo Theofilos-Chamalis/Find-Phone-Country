@@ -100,7 +100,7 @@ const fr: Strings = {
     'L’appli ne peut pas aller sur Internet : vos numéros restent sur ce téléphone.',
   dataTitle: 'Sources des données',
   dataBody:
-    'libphonenumber de Google et registres publics des télécoms. L’opérateur a pu changer.',
+    'libphonenumber de Google, GeoNames, Wikidata et registres publics des télécoms. L’opérateur a pu changer.',
   selectTitle: 'Dans toutes vos applis',
   selectBody:
     'Sélectionnez un numéro ou partagez un texte, puis touchez « Chercher ce numéro ».',
@@ -124,7 +124,7 @@ const fr: Strings = {
   cardContactsBody:
     'Pour les numéros non enregistrés. Vous pourrez ajouter vos contacts ensuite.',
   cardWarns: 'Alertes',
-  cardWarnsBody: 'Pour beaucoup d’appels faux, coûteux et commerciaux',
+  cardWarnsBody: 'Pour de nombreux appels suspects, coûteux ou commerciaux',
   cardPrivate: 'Privé',
   cardPrivateBody:
     'Hors ligne. Ne répond pas, ne bloque pas et n’enregistre pas les appels',
@@ -143,7 +143,7 @@ const fr: Strings = {
   silenceCalls: 'Rendre des appels silencieux',
   silenceCallsBody: 'Choisissez les appels qui ne sonnent pas.',
   silenceFake: 'Numéros probablement faux',
-  silenceSales: 'Appels sans doute commerciaux',
+  silenceSales: 'Appels probablement commerciaux',
   silenceCountries: 'Pays',
   addCountry: 'Ajouter un pays',
   removeCountry: name => `Retirer ${name}`,
@@ -167,7 +167,7 @@ const fr: Strings = {
   unverifiedBody: 'Ce numéro est peut-être usurpé.',
   expensiveTitle: 'Rappeler coûte cher',
   expensiveBody: 'Peut coûter bien plus que d’habitude.',
-  salesTitle: 'Sans doute un appel commercial',
+  salesTitle: 'Probablement un appel commercial',
   salesBody: 'Utilisé pour les appels commerciaux et automatisés.',
 };
 

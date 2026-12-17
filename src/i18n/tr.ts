@@ -100,7 +100,7 @@ const tr: Strings = {
     'Uygulama internete bağlanamaz, numaralarınız bu telefonda kalır.',
   dataTitle: 'Veri kaynakları',
   dataBody:
-    'Google’ın libphonenumber verileri ve açık telekom kayıtları. Operatör değişmiş olabilir.',
+    'Google’ın libphonenumber verileri, GeoNames, Wikidata ve açık telekom kayıtları. Operatör değişmiş olabilir.',
   selectTitle: 'Her uygulamada kullanın',
   selectBody:
     'Bir numara seçin veya metin paylaşın, sonra “Numarayı sorgula”ya dokunun.',

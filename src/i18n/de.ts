@@ -100,7 +100,7 @@ const de: Strings = {
     'Die App kann nicht online gehen. Deine Nummern bleiben auf diesem Handy.',
   dataTitle: 'Datenquellen',
   dataBody:
-    'Googles libphonenumber und öffentliche Nummernregister. Anbieter können inzwischen gewechselt haben.',
+    'Googles libphonenumber, GeoNames, Wikidata und öffentliche Nummernregister. Anbieter können inzwischen gewechselt haben.',
   selectTitle: 'In jeder App nutzbar',
   selectBody:
     'Markiere eine Nummer oder teile einen Text und tippe auf „Nummer nachschlagen“.',
@@ -124,7 +124,7 @@ const de: Strings = {
   cardContactsBody:
     'Für nicht gespeicherte Nummern. Kontakte kannst du später hinzufügen.',
   cardWarns: 'Warnungen',
-  cardWarnsBody: 'Bei vielen falschen, teuren und Werbeanrufen',
+  cardWarnsBody: 'Bei vielen gefälschten, teuren und werblichen Anrufen',
   cardPrivate: 'Privat',
   cardPrivateBody:
     'Offline. Nimmt keine Anrufe an, blockiert und zeichnet nichts auf',
@@ -143,8 +143,8 @@ const de: Strings = {
   missedCallsBlocked: 'Tippe und erlaube Benachrichtigungen.',
   silenceCalls: 'Anrufe stumm schalten',
   silenceCallsBody: 'Wähle, welche Anrufe nicht klingeln.',
-  silenceFake: 'Wohl gefälschte Nummern',
-  silenceSales: 'Wohl Werbeanrufe',
+  silenceFake: 'Vermutlich gefälschte Nummern',
+  silenceSales: 'Vermutlich Werbeanrufe',
   silenceCountries: 'Länder',
   addCountry: 'Land hinzufügen',
   removeCountry: name => `${name} entfernen`,
@@ -161,13 +161,13 @@ const de: Strings = {
   shortNumber: 'Kurznummer',
   missedCall: 'Verpasster Anruf',
   missedCallFrom: place => `Verpasster Anruf: ${place}`,
-  fakeTitle: 'Wohl gefälscht',
+  fakeTitle: 'Vermutlich gefälscht',
   fakeBody: 'Gib keine Codes oder Passwörter weiter.',
   unverifiedTitle: 'Anrufer nicht bestätigt',
   unverifiedBody: 'Die Nummer könnte gefälscht sein.',
   expensiveTitle: 'Rückruf ist teuer',
   expensiveBody: 'Kann viel mehr kosten als üblich.',
-  salesTitle: 'Wohl ein Werbeanruf',
+  salesTitle: 'Vermutlich Werbeanruf',
   salesBody: 'Für Werbung und automatische Anrufe.',
 };
 

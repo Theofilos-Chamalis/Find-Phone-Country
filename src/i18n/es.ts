@@ -100,7 +100,7 @@ const es: Strings = {
     'La app no puede conectarse a internet. Tus números se quedan en este teléfono.',
   dataTitle: 'Fuentes de datos',
   dataBody:
-    'libphonenumber de Google y registros públicos de telecomunicaciones. El operador puede haber cambiado.',
+    'libphonenumber de Google, GeoNames, Wikidata y registros públicos de telecomunicaciones. El operador puede haber cambiado.',
   selectTitle: 'Úsala en cualquier app',
   selectBody:
     'Selecciona un número o comparte un texto y toca “Buscar número”.',

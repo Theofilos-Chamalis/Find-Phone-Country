@@ -97,7 +97,7 @@ const en = {
   privateBody: 'The app can’t go online, so your numbers stay on this phone.',
   dataTitle: 'Data sources',
   dataBody:
-    'Google’s libphonenumber and public telecom registers. Carriers may have changed since.',
+    'Google’s libphonenumber, GeoNames, Wikidata and public telecom registers. Carriers may have changed since.',
   selectTitle: 'Use it in any app',
   selectBody: 'Select a number or share a text, then tap “Look up number”.',
   sourceCode: 'Source code',

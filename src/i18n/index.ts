@@ -27,6 +27,8 @@ export const leftToRight = (text: string): string => `⁦${text}⁩`;
 
 const isRightToLeft = language === 'ar';
 
+export const comma = isRightToLeft ? '، ' : ', ';
+
 const joinWith =
   (separator: string) =>
   (...parts: (string | undefined)[]): string => {
@@ -40,4 +42,4 @@ export const joinDetails = joinWith(' · ');
 
 export const joinFlag = joinWith('  ');
 
-export const joinPlaces = joinWith(isRightToLeft ? '، ' : ', ');
+export const joinPlaces = joinWith(comma);

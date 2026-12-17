@@ -19,7 +19,7 @@ const id: Strings = {
   recent: 'Terbaru',
   clear: 'Hapus',
   clearRecent: 'Hapus nomor terbaru',
-  clearTitle: 'Hapus semua terbaru?',
+  clearTitle: 'Hapus semua nomor terbaru?',
   clearBody: 'Ini tidak bisa dibatalkan.',
   yesterday: 'Kemarin',
   showsDetails: 'Membuka detail',
@@ -46,7 +46,7 @@ const id: Strings = {
   type: 'Jenis',
   carrier: 'Operator',
   mayHaveSwitched: 'Mungkin sudah berganti',
-  nightThere: 'Di sana malam',
+  nightThere: 'Di sana sudah malam',
   dialledLocally: 'Format lokal',
 
   typeMobile: 'Seluler',
@@ -100,7 +100,7 @@ const id: Strings = {
     'Aplikasi tidak bisa online, jadi nomor Anda tetap di ponsel ini.',
   dataTitle: 'Sumber data',
   dataBody:
-    'libphonenumber dari Google dan daftar publik telekomunikasi. Operator mungkin sudah berganti.',
+    'libphonenumber dari Google, GeoNames, Wikidata, dan daftar publik telekomunikasi. Operator mungkin sudah berganti.',
   selectTitle: 'Pakai di aplikasi apa pun',
   selectBody: 'Pilih nomor atau bagikan teks, lalu ketuk “Cek nomor”.',
   sourceCode: 'Kode sumber',

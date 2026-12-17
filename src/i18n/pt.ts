@@ -100,7 +100,7 @@ const pt: Strings = {
     'O app não acessa a internet, então seus números ficam neste celular.',
   dataTitle: 'Fontes dos dados',
   dataBody:
-    'libphonenumber do Google e registros públicos de telecomunicações. A operadora pode ter mudado.',
+    'libphonenumber do Google, GeoNames, Wikidata e registros públicos de telecomunicações. A operadora pode ter mudado.',
   selectTitle: 'Use em qualquer app',
   selectBody:
     'Selecione um número ou compartilhe um texto e toque em “Consultar número”.',

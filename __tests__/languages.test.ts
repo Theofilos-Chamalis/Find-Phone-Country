@@ -46,6 +46,50 @@ test('names areas in the local language when Google has them', () => {
   expect(lookupIn('de', '+498912345678')?.segments[1].text).toBe('89');
 });
 
+test('names areas abroad in the language of the phone', () => {
+  const areasOf = (number: string) =>
+    ['ar', 'de', 'hi', 'ru', 'tr'].map(
+      language => lookupIn(language, number)?.area,
+    );
+  expect(areasOf('+302310123456')).toEqual([
+    'سالونيك',
+    'Thessaloniki',
+    'थेसालोनिकी',
+    'Салоники',
+    'Selanik',
+  ]);
+  expect(areasOf('+13125550123')).toEqual([
+    'شيكاغو، إلينوي',
+    'Chicago, Illinois',
+    'शिकागो, इलिनॉय',
+    'Чикаго, Иллинойс',
+    'Şikago, Illinois',
+  ]);
+  expect(lookupIn('hi', '+911123456789')?.area).toBe('नई दिल्ली');
+});
+
+test('lists area codes in the alphabet of the phone', () => {
+  const {listAreaCodes, searchAreaCodes} = loadIn(
+    'ru',
+    () =>
+      require('../src/lib/areaCodes') as typeof import('../src/lib/areaCodes'),
+  );
+  const areaCodes = listAreaCodes({
+    id: 'US',
+    name: 'США',
+    code: '1',
+    portable: true,
+  });
+  const names = areaCodes.map(({name}) => name);
+  expect(names[0]).toBe('Айдахо');
+  expect(names).toContain('Нью-Йорк');
+  for (const query of ['Davenport', 'Давенпорт']) {
+    expect(searchAreaCodes(areaCodes, query).map(({code}) => code)).toContain(
+      '563',
+    );
+  }
+});
+
 test('falls back to English for other languages', () => {
   expect(lookupIn('el', '+302310123456')?.country?.name).toBe('Greece');
 });
