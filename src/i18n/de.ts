@@ -152,7 +152,7 @@ const de: Strings = {
   turnOff: 'In Einstellungen ausschalten',
   callCardBlocked: 'Letzter Schritt',
   callCardBlockedBody:
-    'Erlaube „Über anderen Apps einblenden“, damit die Karte erscheint.',
+    'Wähle Find Phone Country und erlaube „Über anderen Apps einblenden“.',
   allow: 'Einstellungen öffnen',
   stillOff: 'Noch aus. Wähle Find Phone Country.',
   shortNumber: 'Kurznummer',

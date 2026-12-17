@@ -144,7 +144,8 @@ const hi: Strings = {
   showExample: 'आज़माएँ',
   turnOff: 'सेटिंग में बंद करें',
   callCardBlocked: 'आख़िरी क़दम',
-  callCardBlockedBody: 'कार्ड दिखाने के लिए “दूसरे ऐप्लिकेशन के ऊपर दिखाएं” की अनुमति दें।',
+  callCardBlockedBody:
+    'Find Phone Country चुनें और “दूसरे ऐप्लिकेशन के ऊपर दिखाएं” की अनुमति दें।',
   allow: 'सेटिंग खोलें',
   stillOff: 'अभी भी बंद है। Find Phone Country चुनें।',
   shortNumber: 'छोटा नंबर',

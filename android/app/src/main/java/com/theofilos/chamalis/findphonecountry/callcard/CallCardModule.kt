@@ -94,6 +94,12 @@ class CallCardModule(private val context: ReactApplicationContext) : NativeCallC
           )
       )
 
+  override fun openNotificationSettings() =
+      open(
+          Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+              .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+      )
+
   override fun openDefaultApps() = open(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
 
   override fun showExample(number: String) {

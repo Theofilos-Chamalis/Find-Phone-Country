@@ -47,6 +47,7 @@ import {lookup, type Lookup} from './lib/lookup';
 import {formatTyped} from './lib/number';
 import {askForRating} from './lib/rating';
 import {nextText} from './lib/typing';
+import CallCard from './native/NativeCallCard';
 import PhoneTools from './native/NativePhoneTools';
 import {fonts, useTheme} from './theme';
 
@@ -157,6 +158,11 @@ export const HomeScreen = () => {
     }
   };
 
+  const openCallCard = () =>
+    callCard.status === 'blocked'
+      ? CallCard.openOverlaySettings()
+      : setSheet('callCard');
+
   const chatIn = (app: ChatApp, found: Lookup) => {
     closeSheet();
     if (!openChat(app, found)) {
@@ -234,7 +240,8 @@ export const HomeScreen = () => {
               {showTip && (
                 <Appear delay={45}>
                   <CallCardTip
-                    onOpen={() => setSheet('callCard')}
+                    isBlocked={callCard.status === 'blocked'}
+                    onOpen={openCallCard}
                     onHide={callCard.hideTip}
                   />
                 </Appear>

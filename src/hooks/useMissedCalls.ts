@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {Linking, PermissionsAndroid} from 'react-native';
+import {PermissionsAndroid} from 'react-native';
 
 import {ignoreError} from '../lib/ignoreError';
 import CallCard from '../native/NativeCallCard';
@@ -32,7 +32,7 @@ export const useMissedCalls = () => {
 
   const change = async () => {
     if (status === 'blocked') {
-      await Linking.openSettings();
+      CallCard.openNotificationSettings();
     } else if (status === 'on') {
       CallCard.setMissedCalls(false);
     } else {

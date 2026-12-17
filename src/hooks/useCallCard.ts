@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 
-import {isTipHidden, saveTipHidden} from '../lib/callCardTip';
+import {forgetTipHidden, isTipHidden, saveTipHidden} from '../lib/callCardTip';
 import {ignoreError} from '../lib/ignoreError';
 import CallCard from '../native/NativeCallCard';
 import {useOnResume} from './useOnResume';
@@ -20,10 +20,14 @@ export const useCallCard = () => {
 
   return {
     status,
-    showTip: status === 'off' && !tipHidden,
+    showTip: (status === 'off' || status === 'blocked') && !tipHidden,
     turnOn: async () => {
       const next = (await CallCard.turnOn()) as CallCardStatus;
       setStatus(next);
+      if (next === 'blocked') {
+        setTipHidden(false);
+        forgetTipHidden().catch(ignoreError);
+      }
       return next;
     },
     hideTip: () => {

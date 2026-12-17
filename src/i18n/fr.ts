@@ -152,7 +152,7 @@ const fr: Strings = {
   turnOff: 'Désactiver dans les paramètres',
   callCardBlocked: 'Dernière étape',
   callCardBlockedBody:
-    'Autorisez « Superposition sur d’autres applis » pour afficher la carte.',
+    'Choisissez Find Phone Country et autorisez « Superposition sur d’autres applis ».',
   allow: 'Ouvrir les paramètres',
   stillOff: 'Toujours désactivé. Choisissez Find Phone Country.',
   shortNumber: 'Numéro court',

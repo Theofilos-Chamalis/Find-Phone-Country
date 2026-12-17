@@ -145,7 +145,8 @@ const ar: Strings = {
   showExample: 'تجربة',
   turnOff: 'إيقاف من الإعدادات',
   callCardBlocked: 'الخطوة الأخيرة',
-  callCardBlockedBody: 'اسمح بـ«الظهور فوق التطبيقات الأخرى» لتظهر البطاقة.',
+  callCardBlockedBody:
+    'اختر Find Phone Country واسمح بـ«الظهور فوق التطبيقات الأخرى».',
   allow: 'فتح الإعدادات',
   stillOff: 'لا يزال متوقفاً. اختر Find Phone Country.',
   shortNumber: 'رقم قصير',

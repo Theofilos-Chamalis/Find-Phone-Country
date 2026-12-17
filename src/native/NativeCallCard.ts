@@ -11,6 +11,7 @@ export interface Spec extends TurboModule {
   setSilenceRules(rules: string): void;
   screenCall(number: string, isUnwanted: boolean): Promise<string>;
   openOverlaySettings(): void;
+  openNotificationSettings(): void;
   openDefaultApps(): void;
   showExample(number: string): void;
   hide(): void;

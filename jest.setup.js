@@ -26,6 +26,9 @@ jest.mock('@react-native-async-storage/async-storage', () => {
       getAllKeys: async () => [...data.keys()],
       getMany: async keys =>
         Object.fromEntries(keys.map(key => [key, data.get(key) ?? null])),
+      removeItem: async key => {
+        data.delete(key);
+      },
       removeMany: async keys => keys.forEach(key => data.delete(key)),
       clear: async () => data.clear(),
     },
@@ -50,6 +53,7 @@ jest.mock('./src/native/NativeCallCard', () => ({
     setSilenceRules: jest.fn(),
     screenCall: jest.fn(async () => 'ringing'),
     openOverlaySettings: jest.fn(),
+    openNotificationSettings: jest.fn(),
     openDefaultApps: jest.fn(),
     showExample: jest.fn(),
     hide: jest.fn(),

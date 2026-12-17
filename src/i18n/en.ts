@@ -142,7 +142,8 @@ const en = {
   showExample: 'Try it',
   turnOff: 'Turn off in settings',
   callCardBlocked: 'Last step',
-  callCardBlockedBody: 'Allow “Display over other apps” to show the card.',
+  callCardBlockedBody:
+    'Pick Find Phone Country and allow “Display over other apps”.',
   allow: 'Open settings',
   stillOff: 'Still off. Pick Find Phone Country.',
   shortNumber: 'Short number',

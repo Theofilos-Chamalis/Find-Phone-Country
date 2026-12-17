@@ -150,7 +150,7 @@ const pt: Strings = {
   turnOff: 'Desativar nas configurações',
   callCardBlocked: 'Último passo',
   callCardBlockedBody:
-    'Permita “Sobrepor a outros apps” para o cartão aparecer.',
+    'Escolha Find Phone Country e permita “Sobrepor a outros apps”.',
   allow: 'Abrir configurações',
   stillOff: 'Ainda desativado. Escolha Find Phone Country.',
   shortNumber: 'Número curto',

@@ -150,7 +150,7 @@ const es: Strings = {
   turnOff: 'Desactivar en ajustes',
   callCardBlocked: 'Último paso',
   callCardBlockedBody:
-    'Permite “Mostrar sobre otras aplicaciones” para que aparezca la tarjeta.',
+    'Elige Find Phone Country y permite “Mostrar sobre otras aplicaciones”.',
   allow: 'Abrir los ajustes',
   stillOff: 'Sigue desactivado. Elige Find Phone Country.',
   shortNumber: 'Número corto',

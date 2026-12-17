@@ -50,6 +50,13 @@ const LINKS: {label: string; url: string}[] = [
   },
 ];
 
+const CALL_CARD_STATES: Record<CallCardStatus, string> = {
+  unsupported: strings.off,
+  off: strings.off,
+  blocked: strings.callCardBlocked,
+  on: strings.on,
+};
+
 export const AboutSheet = ({
   visible,
   callCardStatus,
@@ -91,7 +98,7 @@ export const AboutSheet = ({
                 {strings.callCard}
               </Text>
               <Text style={[styles.status, {color: theme.accent}]}>
-                {callCardStatus === 'on' ? strings.on : strings.off}
+                {CALL_CARD_STATES[callCardStatus]}
               </Text>
             </Touchable>
           </View>

@@ -150,7 +150,7 @@ const ru: Strings = {
   turnOff: 'Выключить в настройках',
   callCardBlocked: 'Последний шаг',
   callCardBlockedBody:
-    'Разрешите «Поверх других приложений», чтобы карточка появлялась.',
+    'Выберите Find Phone Country и разрешите «Поверх других приложений».',
   allow: 'Открыть настройки',
   stillOff: 'Пока выключено. Выберите Find Phone Country.',
   shortNumber: 'Короткий номер',

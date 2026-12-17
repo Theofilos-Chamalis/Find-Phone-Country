@@ -9,26 +9,34 @@ import {RoundButton} from './RoundButton';
 import {Touchable} from './Touchable';
 
 type Props = {
+  isBlocked: boolean;
   onOpen: () => void;
   onHide: () => void;
 };
 
-export const CallCardTip = ({onOpen, onHide}: Props) => {
+const OFFER = {
+  title: strings.callCardTitle,
+  body: strings.callCardTip,
+  action: strings.turnOn,
+};
+
+const LAST_STEP = {
+  title: strings.callCardBlocked,
+  body: strings.callCardBlockedBody,
+  action: strings.allow,
+};
+
+export const CallCardTip = ({isBlocked, onOpen, onHide}: Props) => {
   const theme = useTheme();
+  const {title, body, action} = isBlocked ? LAST_STEP : OFFER;
   return (
     <Card>
       <Touchable onPress={onOpen} pressedScale={0.98} style={styles.main}>
         <CallSketch />
         <View style={styles.texts}>
-          <Text style={[styles.title, {color: theme.ink}]}>
-            {strings.callCardTitle}
-          </Text>
-          <Text style={[styles.body, {color: theme.muted}]}>
-            {strings.callCardTip}
-          </Text>
-          <Text style={[styles.action, {color: theme.accent}]}>
-            {strings.turnOn}
-          </Text>
+          <Text style={[styles.title, {color: theme.ink}]}>{title}</Text>
+          <Text style={[styles.body, {color: theme.muted}]}>{body}</Text>
+          <Text style={[styles.action, {color: theme.accent}]}>{action}</Text>
         </View>
       </Touchable>
       <RoundButton

@@ -148,7 +148,7 @@ const tr: Strings = {
   turnOff: 'Ayarlardan kapat',
   callCardBlocked: 'Son adım',
   callCardBlockedBody:
-    'Kartın görünmesi için “Diğer uygulamaların üzerinde göster” iznini verin.',
+    'Find Phone Country’yi seçin ve “Diğer uygulamaların üzerinde göster” iznini verin.',
   allow: 'Ayarları aç',
   stillOff: 'Hâlâ kapalı. Find Phone Country’yi seçin.',
   shortNumber: 'Kısa numara',

@@ -161,6 +161,22 @@ test('keeps a hidden tip hidden', async () => {
   expect(screen.queryByLabelText('Hide tip')).toBeNull();
 });
 
+test('reminds you of the last step, even after hiding the tip', async () => {
+  const first = await render(<App />);
+  await fireEvent.press(await screen.findByLabelText('Hide tip'));
+  await fireEvent.press(screen.getByLabelText('About this app'));
+  await fireEvent.press(screen.getByText('Show on calls'));
+  jest.mocked(CallCardModule.turnOn).mockResolvedValueOnce('blocked');
+  await fireEvent.press(screen.getByText('Turn on'));
+  await first.unmount();
+  setStatus('blocked');
+  await render(<App />);
+  await fireEvent.press(await screen.findByText('Open settings'));
+  expect(CallCardModule.openOverlaySettings).toHaveBeenCalledTimes(1);
+  await fireEvent.press(screen.getByLabelText('About this app'));
+  expect(screen.getAllByText('Last step')).toHaveLength(2);
+});
+
 test('offers nothing on phones that cannot do it', async () => {
   setStatus('unsupported');
   await render(<App />);
@@ -261,6 +277,6 @@ describe('missed call notifications', () => {
       screen.getByText('Tap, then allow notifications.'),
     ).toBeOnTheScreen();
     await fireEvent.press(missedCalls());
-    expect(Linking.openSettings).toHaveBeenCalledTimes(1);
+    expect(CallCardModule.openNotificationSettings).toHaveBeenCalledTimes(1);
   });
 });

@@ -62,6 +62,8 @@ Two more settings appear once the card is on. Both start off:
 
 The card is off until you turn it on. Android allows one caller ID app at a time, so it replaces apps like Truecaller and may turn off the phone's own spam filter.
 
+If you installed the APK from GitHub, Android may call “Display over other apps” a restricted setting. Open the app's info page in Android's settings, tap **⋮** and choose **Allow restricted settings**, then try again. The Google Play version doesn't need this.
+
 ## Look and languages
 
 The map at the top travels to the country behind the number and drops a pin on it. Movement follows the phone's setting for removing animations.

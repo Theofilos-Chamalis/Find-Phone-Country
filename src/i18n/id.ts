@@ -149,7 +149,7 @@ const id: Strings = {
   turnOff: 'Nonaktifkan di setelan',
   callCardBlocked: 'Langkah terakhir',
   callCardBlockedBody:
-    'Izinkan “Tampilkan menindih aplikasi lain” agar kartu muncul.',
+    'Pilih Find Phone Country dan izinkan “Tampilkan menindih aplikasi lain”.',
   allow: 'Buka setelan',
   stillOff: 'Masih nonaktif. Pilih Find Phone Country.',
   shortNumber: 'Nomor pendek',
